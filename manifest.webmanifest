@@ -1,5 +1,5 @@
 {
-  "name": "Mis Finanzas",
+  "name": "Finanzas",
   "short_name": "Finanzas",
   "description": "Mis finanzas personales, anotadas solas desde los correos del banco.",
   "start_url": "./",
@@ -10,8 +10,64 @@
   "theme_color": "#F6F1EA",
   "lang": "es",
   "icons": [
-    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icono-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icono-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icono-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Gasto en efectivo",
+      "short_name": "Efectivo",
+      "description": "Anotar un gasto pagado en efectivo",
+      "url": "./?nuevo=efectivo",
+      "icons": [
+        {
+          "src": "atajo-efectivo.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Compra de alacena",
+      "short_name": "Alacena",
+      "description": "Registrar productos de la alacena",
+      "url": "./?nuevo=alacena",
+      "icons": [
+        {
+          "src": "atajo-alacena.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Nuevo movimiento",
+      "short_name": "Nuevo",
+      "description": "Anotar cualquier gasto o ingreso",
+      "url": "./?nuevo=1",
+      "icons": [
+        {
+          "src": "atajo-nuevo.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
   ]
 }

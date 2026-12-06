@@ -1,7 +1,7 @@
 // Guarda la app en el celular para que abra rápido y sin conexión.
 // Tus datos financieros NO pasan por aquí.
-const VERSION = 'mis-finanzas-v1';
-const ARCHIVOS = ['./', 'index.html', 'chart.umd.min.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png'];
+const VERSION = 'mis-finanzas-v3';
+const ARCHIVOS = ['./', 'index.html', 'chart.umd.min.js', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'atajo-efectivo.png', 'atajo-nuevo.png', 'atajo-alacena.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
