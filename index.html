@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Mis Finanzas</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icono-192.png">
+<link rel="apple-touch-icon" href="icono-192.png">
+<meta name="theme-color" content="#F6F1EA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17130F" media="(prefers-color-scheme: dark)">
+<script src="chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #F6F1EA; --card: #FFFFFF; --soft: #EFE7DC; --text: #2B2118; --muted: #8A7F74;
+    --line: #E8DFD3; --accent: #E8734A; --accent-soft: #FBE3D8; --green: #2A9D8F; --red: #D9483B;
+    --shadow: 0 1px 2px rgba(60,40,20,.06), 0 6px 20px rgba(60,40,20,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17130F; --card: #221D18; --soft: #2D2620; --text: #F3ECE4; --muted: #A3978B;
+      --line: #352D26; --accent: #F08A63; --accent-soft: #3D2A21; --green: #4CC3B4; --red: #F06A5C;
+      --shadow: none;
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.4 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; border: 0; background: none; padding: 0; }
+  #app { max-width: 560px; margin: 0 auto; padding: 0 16px 120px; }
+
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 2px 10px; }
+  .titulo { font-size: 24px; font-weight: 750; letter-spacing: -.02em; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--card); box-shadow: var(--shadow);
+    display: grid; place-items: center; }
+  .icon-btn svg { width: 20px; height: 20px; }
+  .girando svg { animation: gira 1s linear infinite; }
+  @keyframes gira { to { transform: rotate(360deg); } }
+
+  .mes-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 14px; }
+  .mes-nav button { width: 32px; height: 32px; border-radius: 50%; background: var(--soft); font-size: 18px; }
+  .mes-nav span { font-weight: 650; min-width: 140px; text-align: center; text-transform: capitalize; }
+
+  .card { background: var(--card); border-radius: 20px; padding: 16px; box-shadow: var(--shadow); margin-bottom: 14px; }
+  .card h3 { margin: 0 0 12px; font-size: 15px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+  .card h3 a { font-size: 13px; color: var(--accent); font-weight: 600; text-decoration: none; cursor: pointer; }
+
+  .hero { background: linear-gradient(135deg, #E8734A, #D9573A); color: #fff; }
+  .hero .lbl { opacity: .85; font-size: 13px; }
+  .hero .big { font-size: 34px; font-weight: 800; letter-spacing: -.03em; margin: 2px 0 12px; }
+  .hero .fila { display: flex; gap: 10px; }
+  .hero .fila div { flex: 1; background: rgba(255,255,255,.16); border-radius: 14px; padding: 10px 12px; }
+  .hero .fila b { display: block; font-size: 16px; }
+  .hero .fila small { opacity: .85; font-size: 12px; }
+
+  .aviso { display: flex; gap: 10px; align-items: center; background: var(--accent-soft); color: var(--text);
+    border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; width: 100%; text-align: left; }
+  .aviso b { color: var(--accent); }
+
+  .cuentas-scroll { display: flex; gap: 12px; overflow-x: auto; margin: 0 -16px 14px; padding: 2px 16px 6px; scrollbar-width: none; }
+  .cuentas-scroll::-webkit-scrollbar { display: none; }
+  .cuenta-card { flex: 0 0 168px; background: var(--card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow);
+    border-top: 4px solid var(--c); text-align: left; }
+  .cuenta-card .n { font-weight: 650; font-size: 14px; }
+  .cuenta-card .t { color: var(--muted); font-size: 12px; }
+  .cuenta-card .s { font-size: 19px; font-weight: 750; margin-top: 10px; letter-spacing: -.02em; }
+  .cuenta-card .s.deuda { color: var(--red); }
+
+  .dona-wrap { display: flex; align-items: center; gap: 14px; }
+  .dona { position: relative; width: 132px; height: 132px; flex: none; }
+  .dona .centro { position: absolute; inset: 0; display: grid; place-items: center; text-align: center; pointer-events: none; }
+  .dona .centro b { font-size: 15px; display: block; }
+  .dona .centro small { color: var(--muted); font-size: 11px; }
+  .leyenda { flex: 1; min-width: 0; }
+  .ley { display: flex; align-items: center; gap: 8px; font-size: 13px; padding: 3px 0; }
+  .ley i { width: 9px; height: 9px; border-radius: 3px; flex: none; }
+  .ley span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .ley b { font-weight: 650; }
+
+  .barras { height: 150px; }
+
+  .mov { display: flex; align-items: center; gap: 12px; padding: 10px 0; width: 100%; text-align: left; }
+  .mov + .mov { border-top: 1px solid var(--line); }
+  .ico { width: 40px; height: 40px; border-radius: 13px; display: grid; place-items: center; font-size: 19px;
+    background: color-mix(in srgb, var(--c) 18%, transparent); flex: none; }
+  .mov .info { flex: 1; min-width: 0; }
+  .mov .d { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mov .m { color: var(--muted); font-size: 12.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mov .v { font-weight: 700; white-space: nowrap; text-align: right; }
+  .mov .v.in { color: var(--green); }
+  .mov .v.tr { color: var(--muted); }
+  .mov .v small { display: block; font-weight: 500; color: var(--muted); font-size: 11.5px; }
+  .tag-sin { color: var(--accent); font-weight: 600; }
+  .dia { font-size: 12.5px; color: var(--muted); font-weight: 650; margin: 16px 4px 6px; text-transform: capitalize;
+    display: flex; justify-content: space-between; }
+
+  .buscar { width: 100%; border: 0; background: var(--card); border-radius: 14px; padding: 12px 14px; box-shadow: var(--shadow); outline: none; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 12px 0 2px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { flex: none; padding: 7px 13px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow); font-size: 13px; font-weight: 600; }
+  .chip.on { background: var(--text); color: var(--bg); }
+  .resumen-filtro { display: flex; gap: 10px; margin-top: 12px; }
+  .resumen-filtro div { flex: 1; background: var(--card); border-radius: 14px; padding: 10px 12px; box-shadow: var(--shadow); }
+  .resumen-filtro small { color: var(--muted); font-size: 12px; }
+  .resumen-filtro b { display: block; }
+
+  .prog { display: flex; align-items: center; gap: 12px; padding: 10px 0; width: 100%; text-align: left; }
+  .prog + .prog { border-top: 1px solid var(--line); }
+  .prog.off { opacity: .45; }
+  .pill { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); font-weight: 600; }
+
+  .vacio { text-align: center; color: var(--muted); padding: 26px 10px; font-size: 14px; }
+  .vacio .e { font-size: 34px; margin-bottom: 6px; }
+
+  .lista-ajustes .item { display: flex; align-items: center; gap: 12px; padding: 10px 0; width: 100%; text-align: left; }
+  .lista-ajustes .item + .item { border-top: 1px solid var(--line); }
+  .grid-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .gcat { background: var(--soft); border-radius: 14px; padding: 10px 6px; text-align: center; font-size: 12.5px; font-weight: 600; }
+  .gcat .em { font-size: 22px; display: block; margin-bottom: 2px; }
+  .btn { display: block; width: 100%; padding: 14px; border-radius: 14px; font-weight: 700; text-align: center; background: var(--soft); }
+  .btn.pri { background: var(--accent); color: #fff; }
+  .btn.peligro { color: var(--red); background: transparent; }
+  .btn.peligro.seguro { background: var(--red); color: #fff; }
+  .btn + .btn { margin-top: 8px; }
+  .nota { color: var(--muted); font-size: 12.5px; margin-top: 8px; }
+
+  /* Navegación inferior */
+  nav.tabs { position: fixed; left: 0; right: 0; bottom: 0; background: color-mix(in srgb, var(--card) 92%, transparent);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line);
+    display: flex; justify-content: space-around; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); z-index: 10; }
+  nav.tabs button { flex: 1; max-width: 110px; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    color: var(--muted); font-size: 11px; font-weight: 600; padding: 4px 0; }
+  nav.tabs button svg { width: 23px; height: 23px; }
+  nav.tabs button.on { color: var(--accent); }
+  .fab { position: fixed; right: max(18px, calc(50% - 262px)); bottom: calc(78px + env(safe-area-inset-bottom)); width: 58px; height: 58px;
+    border-radius: 20px; background: var(--accent); color: #fff; font-size: 30px; line-height: 1;
+    box-shadow: 0 8px 24px rgba(232,115,74,.45); z-index: 11; }
+
+  /* Hoja inferior (formularios) */
+  .sheet-bg { position: fixed; inset: 0; background: rgba(20,12,6,.45); opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+  .sheet-bg.on { opacity: 1; pointer-events: auto; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 560px; margin: 0 auto; background: var(--card);
+    border-radius: 24px 24px 0 0; padding: 10px 18px calc(22px + env(safe-area-inset-bottom)); max-height: 92vh; overflow-y: auto;
+    transform: translateY(105%); visibility: hidden; transition: transform .25s cubic-bezier(.2,.8,.2,1), visibility 0s .25s; z-index: 21; }
+  .sheet.on { transform: none; visibility: visible; transition: transform .25s cubic-bezier(.2,.8,.2,1); }
+  .sheet .asa { width: 40px; height: 5px; border-radius: 3px; background: var(--line); margin: 0 auto 12px; }
+  .sheet h2 { margin: 0 0 14px; font-size: 19px; }
+  .seg { display: flex; background: var(--soft); border-radius: 13px; padding: 3px; margin-bottom: 14px; }
+  .seg button { flex: 1; padding: 9px 4px; border-radius: 10px; font-weight: 650; font-size: 14px; color: var(--muted); }
+  .seg button.on { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+  .monto-in { display: flex; align-items: center; gap: 8px; background: var(--soft); border-radius: 16px; padding: 6px 8px 6px 16px; margin-bottom: 12px; }
+  .monto-in input { flex: 1; min-width: 0; border: 0; background: none; font-size: 30px; font-weight: 750; outline: none; letter-spacing: -.02em; }
+  .monto-in select { border: 0; background: var(--card); border-radius: 10px; padding: 8px; font-weight: 700; }
+  label.campo { display: block; margin-bottom: 12px; }
+  label.campo > span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 600; margin: 0 0 5px 2px; }
+  label.campo input, label.campo select, label.campo textarea { width: 100%; border: 1px solid var(--line); background: var(--bg);
+    border-radius: 12px; padding: 11px 12px; outline: none; }
+  label.campo input:focus, label.campo select:focus { border-color: var(--accent); }
+  .fila2 { display: flex; gap: 10px; } .fila2 > * { flex: 1; min-width: 0; }
+  .cat-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .cat-pick button { background: var(--soft); border-radius: 12px; padding: 8px 2px; font-size: 11px; font-weight: 600; border: 2px solid transparent;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cat-pick button .em { display: block; font-size: 20px; }
+  .cat-pick button.on { border-color: var(--accent); background: var(--accent-soft); }
+  .check { display: flex; gap: 10px; align-items: flex-start; background: var(--soft); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px; font-size: 13.5px; }
+  .check input { width: 18px; height: 18px; accent-color: var(--accent); margin: 1px 0 0; flex: none; }
+  .colores { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .colores button { width: 30px; height: 30px; border-radius: 50%; border: 3px solid transparent; }
+  .colores button.on { border-color: var(--text); }
+  .info-origen { font-size: 12.5px; color: var(--muted); background: var(--soft); border-radius: 12px; padding: 9px 12px; margin-bottom: 12px; }
+
+  .toast { position: fixed; left: 50%; bottom: calc(150px + env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+    background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: 12px; font-size: 14px; font-weight: 600;
+    opacity: 0; pointer-events: none; transition: all .25s; z-index: 30; max-width: 90vw; text-align: center; }
+  .toast.on { opacity: 1; transform: translate(-50%, 0); }
+  .cargando { text-align: center; padding: 80px 0; color: var(--muted); }
+  .skel { height: 120px; border-radius: 20px; background: var(--soft); margin-bottom: 14px; animation: pulso 1.2s ease-in-out infinite; }
+  @keyframes pulso { 50% { opacity: .5; } }
+  body.sin-config nav.tabs, body.sin-config .fab, body.sin-config #btnSync { display: none; }
+  .setup { padding-top: 10px; }
+  .setup .logo { font-size: 46px; margin-bottom: 4px; }
+  .setup h2 { margin: 0 0 6px; font-size: 22px; }
+  .setup p { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+  .error-txt { color: var(--red); font-size: 13.5px; margin: 0 0 12px; min-height: 1em; }
+  .offline { text-align: center; font-size: 12.5px; color: var(--muted); margin: -4px 0 10px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="top">
+    <div><div class="titulo" id="titulo">Mis finanzas</div><div class="sub" id="subtitulo">Cargando…</div></div>
+    <button class="icon-btn" id="btnSync" aria-label="Revisar correos ahora">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+    </button>
+  </header>
+  <main id="vista"><div class="skel"></div><div class="skel" style="height:90px"></div><div class="skel" style="height:220px"></div></main>
+</div>
+
+<button class="fab" id="fab" aria-label="Agregar movimiento">+</button>
+
+<nav class="tabs">
+  <button data-tab="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
+  <button data-tab="movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Movimientos</button>
+  <button data-tab="programados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg>Programados</button>
+  <button data-tab="ajustes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Ajustes</button>
+</nav>
+
+<div class="sheet-bg" id="sheetBg"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============ Estado y utilidades ============ */
+const $ = s => document.querySelector(s);
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const COLORES = ['#E4572E','#E8734A','#F4A261','#E9C46A','#2A9D8F','#52B788','#0096C7','#457B9D','#264653','#6C5CE7','#8E44AD','#E63946','#D4A373','#9C8F84'];
+const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
+
+const st = {
+  d: null, tab: 'inicio', mes: hoyISO().slice(0, 7), filtroCuenta: '', busqueda: '',
+  cuentas: {}, cats: {}, charts: []
+};
+
+/* ---- Conexión con tu script (la clave solo vive en este dispositivo) ---- */
+const LS_CFG = 'misFinanzas.conexion', LS_DATOS = 'misFinanzas.datos';
+function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function lsSet(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+async function api(fn, ...args) {
+  const cfg = lsGet(LS_CFG);
+  if (!cfg) throw new Error('Esta app no está conectada');
+  return llamar(cfg, fn, args);
+}
+async function llamar(cfg, fn, args) {
+  let r;
+  try {
+    r = await fetch(cfg.url, { method: 'POST', redirect: 'follow',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ clave: cfg.clave, fn, args: args || [] }) });
+  } catch (e) { throw new Error('Sin conexión'); }
+  let j;
+  try { j = await r.json(); }
+  catch (e) { throw new Error('El script no respondió bien. Revisa que la implementación tenga acceso "Cualquier persona".'); }
+  if (!j.ok) throw new Error(j.error || 'Algo falló');
+  if (j.data && j.data.movimientos) { const c = Object.assign({}, j.data); delete c.sync; lsSet(LS_DATOS, c); }
+  return j.data;
+}
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
+function money(n, mon) {
+  const s = mon === 'USD' ? '$' : '₡';
+  const a = Math.abs(Number(n) || 0);
+  const dec = Math.round(a) !== a ? 2 : 0;
+  return (n < 0 ? '−' : '') + s + a.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: 2 });
+}
+function compacto(n) {
+  const a = Math.abs(n);
+  if (a >= 1e6) return '₡' + (n / 1e6).toFixed(a >= 1e7 ? 0 : 1) + 'M';
+  if (a >= 1e3) return '₡' + Math.round(n / 1e3) + 'k';
+  return '₡' + Math.round(n);
+}
+const tc = () => Number(st.d.config.tipoCambio) || 505;
+function conv(monto, de, a) { de = de || 'CRC'; a = a || 'CRC'; if (de === a) return monto; return de === 'USD' ? monto * tc() : monto / tc(); }
+const enCRC = m => conv(Number(m.monto) || 0, m.moneda, 'CRC');
+function nombreMes(ym) { const [y, m] = ym.split('-').map(Number); return MESES[m - 1] + ' ' + y; }
+function moverMes(ym, delta) { let [y, m] = ym.split('-').map(Number); m += delta; while (m < 1) { m += 12; y--; } while (m > 12) { m -= 12; y++; } return y + '-' + String(m).padStart(2, '0'); }
+function fechaBonita(iso) {
+  const f = iso.slice(0, 10), hoy = hoyISO().slice(0, 10);
+  const ayerD = new Date(); ayerD.setDate(ayerD.getDate() - 1);
+  const ayer = new Date(ayerD.getTime() - ayerD.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+  if (f === hoy) return 'hoy';
+  if (f === ayer) return 'ayer';
+  const [y, m, d] = f.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  return DIAS[dt.getDay()] + ' ' + d + ' de ' + MESES[m - 1];
+}
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600); }
+const esCredito = c => c && c.tipo === 'Crédito';
+const activa = c => !(c.activa === false || String(c.activa).toUpperCase() === 'FALSE');
+
+function cargar(d) {
+  st.d = d;
+  st.cuentas = {}; d.cuentas.forEach(c => st.cuentas[c.id] = c);
+  st.cats = {}; d.categorias.forEach(c => st.cats[c.id] = c);
+  d.movimientos.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  render();
+}
+
+/* ============ Cálculos ============ */
+function saldo(c) {
+  let s = Number(c.saldoInicial) || 0;
+  const cr = esCredito(c);
+  st.d.movimientos.forEach(m => {
+    const v = conv(Number(m.monto) || 0, m.moneda, c.moneda);
+    if (m.cuenta === c.id) {
+      if (m.tipo === 'Ingreso') s += cr ? -v : v; else s += cr ? v : -v; // Gasto y Transferencia salen
+    }
+    if (m.tipo === 'Transferencia' && m.cuentaDestino === c.id) s += cr ? -v : v;
+  });
+  return s;
+}
+const delMes = ym => st.d.movimientos.filter(m => String(m.fecha).slice(0, 7) === ym);
+function totales(lista) {
+  let g = 0, i = 0;
+  lista.forEach(m => { if (m.tipo === 'Gasto') g += enCRC(m); else if (m.tipo === 'Ingreso') i += enCRC(m); });
+  return { g, i };
+}
+
+/* ============ Render ============ */
+function render() {
+  st.charts.forEach(c => c.destroy()); st.charts = [];
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === st.tab));
+  const titulos = { inicio: 'Mis finanzas', movimientos: 'Movimientos', programados: 'Programados', ajustes: 'Ajustes' };
+  $('#titulo').textContent = titulos[st.tab];
+  const n = st.d.movimientos.filter(m => m.origen === 'Correo').length;
+  $('#subtitulo').textContent = n ? n + ' movimientos leídos de tus correos' : 'Toca ⟳ para revisar tus correos';
+  $('#fab').style.display = st.tab === 'ajustes' ? 'none' : '';
+  ({ inicio: vInicio, movimientos: vMovimientos, programados: vProgramados, ajustes: vAjustes })[st.tab]();
+  window.scrollTo(0, 0);
+}
+
+function navMes() {
+  return `<div class="mes-nav"><button data-act="mes" data-d="-1">‹</button><span>${nombreMes(st.mes)}</span><button data-act="mes" data-d="1">›</button></div>`;
+}
+
+function itemMov(m) {
+  const cat = st.cats[m.categoria];
+  const cu = st.cuentas[m.cuenta];
+  let ico = cat ? cat.emoji : '🏷️', color = cat ? cat.color : '#9C8F84';
+  if (m.tipo === 'Transferencia') { ico = '🔁'; color = '#9C8F84'; }
+  const signo = m.tipo === 'Ingreso' ? '+' : m.tipo === 'Gasto' ? '−' : '';
+  const cls = m.tipo === 'Ingreso' ? 'in' : m.tipo === 'Transferencia' ? 'tr' : '';
+  let donde = cu ? esc(cu.nombre) : `<span class="tag-sin">Sin cuenta${m.identificador ? ' •••' + esc(m.identificador) : ''}</span>`;
+  if (m.tipo === 'Transferencia' && st.cuentas[m.cuentaDestino]) donde += ' → ' + esc(st.cuentas[m.cuentaDestino].nombre);
+  const hora = String(m.fecha).slice(11, 16);
+  const extra = m.moneda === 'USD' ? `<small>${money(enCRC(m))}</small>` : '';
+  return `<button class="mov" data-act="editMov" data-id="${esc(m.id)}">
+    <div class="ico" style="--c:${esc(color)}">${esc(ico)}</div>
+    <div class="info"><div class="d">${esc(m.descripcion || (cat ? cat.nombre : m.tipo))}</div>
+      <div class="m">${donde} · ${hora}${m.origen === 'Correo' ? ' · ✉️' : m.origen === 'Programado' ? ' · 🔄' : ''}</div></div>
+    <div class="v ${cls}">${signo}${money(m.monto, m.moneda)}${extra}</div></button>`;
+}
+
+function vInicio() {
+  const lista = delMes(st.mes);
+  const { g, i } = totales(lista);
+  const sinCuenta = st.d.movimientos.filter(m => !m.cuenta).length;
+  const cuentas = st.d.cuentas.filter(activa);
+
+  // Gastos por categoría
+  const porCat = {};
+  lista.filter(m => m.tipo === 'Gasto').forEach(m => { porCat[m.categoria || ''] = (porCat[m.categoria || ''] || 0) + enCRC(m); });
+  const cats = Object.entries(porCat).sort((a, b) => b[1] - a[1]);
+
+  // Próximos programados
+  const prox = st.d.programados.filter(p => activa({ activa: p.activo }))
+    .sort((a, b) => String(a.proxima).localeCompare(String(b.proxima))).slice(0, 3);
+
+  let h = navMes();
+  h += `<div class="card hero"><div class="lbl">Gastado en ${MESES[Number(st.mes.slice(5)) - 1]}</div>
+    <div class="big">${money(g)}</div>
+    <div class="fila"><div><small>Ingresos</small><b>${money(i)}</b></div><div><small>Balance</small><b>${i - g >= 0 ? '+' : ''}${money(i - g)}</b></div></div></div>`;
+
+  if (sinCuenta) h += `<button class="aviso" data-act="verSinCuenta"><span style="font-size:20px">⚠️</span><span><b>${sinCuenta} movimiento${sinCuenta > 1 ? 's' : ''} sin cuenta.</b> Tócalo para asignarles una cuenta; la app recordará esa terminación.</span></button>`;
+  if (st.d.config.revisar) h += `<div class="aviso"><span style="font-size:20px">✉️</span><span>Hay <b>${st.d.config.revisar}</b> correo${st.d.config.revisar > 1 ? 's' : ''} del banco que no pude leer. Están en Gmail con la etiqueta <b>Finanzas-revisar</b>.</span></div>`;
+
+  h += `<div class="cuentas-scroll">` + cuentas.map(c => {
+    const s = saldo(c);
+    return `<button class="cuenta-card" style="--c:${esc(c.color)}" data-act="filtrarCuenta" data-id="${esc(c.id)}">
+      <div class="n">${esc(c.nombre)}</div><div class="t">${esc(c.tipo)}${c.identificadores ? ' · •••' + esc(String(c.identificadores).split(/[^0-9]+/).filter(Boolean)[0]) : ''}</div>
+      <div class="s ${esCredito(c) && s > 0 ? 'deuda' : ''}">${money(s, c.moneda)}</div>
+      <div class="t">${esCredito(c) ? 'Deuda' : 'Saldo'}</div></button>`;
+  }).join('') + `</div>`;
+
+  h += `<div class="card"><h3>Gastos por categoría</h3>`;
+  if (!cats.length) h += `<div class="vacio"><div class="e">🌱</div>Aún no hay gastos este mes</div>`;
+  else {
+    h += `<div class="dona-wrap"><div class="dona"><canvas id="cDona"></canvas><div class="centro"><div><b>${compacto(g)}</b><small>${cats.length} categorías</small></div></div></div><div class="leyenda">`;
+    h += cats.slice(0, 6).map(([id, v]) => { const c = st.cats[id] || { nombre: 'Sin categoría', color: '#9C8F84', emoji: '🏷️' };
+      return `<div class="ley"><i style="background:${esc(c.color)}"></i><span>${esc(c.emoji)} ${esc(c.nombre)}</span><b>${Math.round(v / g * 100)}%</b></div>`; }).join('');
+    h += `</div></div>`;
+  }
+  h += `</div>`;
+
+  h += `<div class="card"><h3>Últimos 6 meses</h3><div class="barras"><canvas id="cBarras"></canvas></div></div>`;
+
+  if (prox.length) {
+    h += `<div class="card"><h3>Próximos <a data-act="tab" data-tab="programados">Ver todos</a></h3>` + prox.map(itemProg).join('') + `</div>`;
+  }
+
+  h += `<div class="card"><h3>Últimos movimientos <a data-act="tab" data-tab="movimientos">Ver todos</a></h3>`;
+  const ult = st.d.movimientos.slice(0, 6);
+  h += ult.length ? ult.map(itemMov).join('') : `<div class="vacio"><div class="e">📭</div>Todavía no hay movimientos.<br>Toca ⟳ arriba para leer tus correos.</div>`;
+  h += `</div>`;
+
+  $('#vista').innerHTML = h;
+
+  if (window.Chart) {
+    const cs = getComputedStyle(document.documentElement);
+    const muted = cs.getPropertyValue('--muted').trim(), card = cs.getPropertyValue('--card').trim();
+    if (cats.length) {
+      st.charts.push(new Chart($('#cDona'), {
+        type: 'doughnut',
+        data: { labels: cats.map(([id]) => (st.cats[id] || {}).nombre || 'Sin categoría'),
+          datasets: [{ data: cats.map(([, v]) => v), backgroundColor: cats.map(([id]) => (st.cats[id] || {}).color || '#9C8F84'), borderColor: card, borderWidth: 3, borderRadius: 4 }] },
+        options: { cutout: '72%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => ' ' + money(x.raw) } } }, animation: { duration: 500 } }
+      }));
+    }
+    const meses = []; for (let k = 5; k >= 0; k--) meses.push(moverMes(st.mes, -k));
+    const gm = meses.map(ym => totales(delMes(ym)).g), im = meses.map(ym => totales(delMes(ym)).i);
+    st.charts.push(new Chart($('#cBarras'), {
+      type: 'bar',
+      data: { labels: meses.map(ym => MESES[Number(ym.slice(5)) - 1].slice(0, 3)),
+        datasets: [
+          { label: 'Gastos', data: gm, backgroundColor: meses.map(ym => ym === st.mes ? '#E8734A' : 'rgba(232,115,74,.35)'), borderRadius: 6, maxBarThickness: 22 },
+          { label: 'Ingresos', data: im, backgroundColor: meses.map(ym => ym === st.mes ? '#2A9D8F' : 'rgba(42,157,143,.35)'), borderRadius: 6, maxBarThickness: 22 }
+        ] },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => ' ' + x.dataset.label + ': ' + money(x.raw) } } },
+        scales: { x: { grid: { display: false }, ticks: { color: muted } }, y: { grid: { color: 'rgba(128,110,90,.12)' }, border: { display: false }, ticks: { color: muted, callback: v => compacto(v), maxTicksLimit: 4 } } } }
+    }));
+  }
+}
+
+function vMovimientos() {
+  let lista = delMes(st.mes);
+  if (st.filtroCuenta === '__sin') lista = st.d.movimientos.filter(m => !m.cuenta);
+  else if (st.filtroCuenta) lista = lista.filter(m => m.cuenta === st.filtroCuenta || m.cuentaDestino === st.filtroCuenta);
+  const q = st.busqueda.trim().toLowerCase();
+  if (q) lista = lista.filter(m => [m.descripcion, m.nota, (st.cats[m.categoria] || {}).nombre].join(' ').toLowerCase().includes(q));
+  const { g, i } = totales(lista);
+
+  let h = st.filtroCuenta === '__sin' ? '' : navMes();
+  h += `<input class="buscar" id="buscar" placeholder="🔍  Buscar comercio, categoría…" value="${esc(st.busqueda)}">`;
+  h += `<div class="chips"><button class="chip ${!st.filtroCuenta ? 'on' : ''}" data-act="chipCuenta" data-id="">Todas</button>`;
+  h += st.d.cuentas.filter(activa).map(c => `<button class="chip ${st.filtroCuenta === c.id ? 'on' : ''}" data-act="chipCuenta" data-id="${esc(c.id)}">${esc(c.nombre)}</button>`).join('');
+  if (st.d.movimientos.some(m => !m.cuenta)) h += `<button class="chip ${st.filtroCuenta === '__sin' ? 'on' : ''}" data-act="chipCuenta" data-id="__sin">⚠️ Sin cuenta</button>`;
+  h += `</div><div class="resumen-filtro"><div><small>Gastos</small><b>${money(g)}</b></div><div><small>Ingresos</small><b style="color:var(--green)">${money(i)}</b></div></div>`;
+
+  if (!lista.length) h += `<div class="vacio"><div class="e">🔎</div>No hay movimientos aquí</div>`;
+  else {
+    const grupos = {};
+    lista.forEach(m => { const k = String(m.fecha).slice(0, 10); (grupos[k] = grupos[k] || []).push(m); });
+    Object.keys(grupos).sort().reverse().forEach(k => {
+      const t = totales(grupos[k]);
+      h += `<div class="dia"><span>${fechaBonita(k)}</span><span>${t.g ? '−' + money(t.g) : ''}</span></div><div class="card" style="padding:4px 16px">${grupos[k].map(itemMov).join('')}</div>`;
+    });
+  }
+  $('#vista').innerHTML = h;
+  const b = $('#buscar');
+  b.addEventListener('input', () => { st.busqueda = b.value; const pos = b.selectionStart; vMovimientos(); const nb = $('#buscar'); nb.focus(); nb.setSelectionRange(pos, pos); });
+}
+
+function itemProg(p) {
+  const cat = st.cats[p.categoria] || {};
+  const cu = st.cuentas[p.cuenta];
+  const f = String(p.proxima).slice(0, 10);
+  const on = activa({ activa: p.activo });
+  return `<button class="prog ${on ? '' : 'off'}" data-act="editProg" data-id="${esc(p.id)}">
+    <div class="ico" style="--c:${esc(cat.color || '#9C8F84')}">${esc(cat.emoji || '🔄')}</div>
+    <div class="info" style="flex:1;min-width:0"><div class="d" style="font-weight:600">${esc(p.descripcion)}</div>
+      <div class="m" style="color:var(--muted);font-size:12.5px">${on ? fechaBonita(f) : 'Pausado'} · ${cu ? esc(cu.nombre) : 'sin cuenta'}</div></div>
+    <div style="text-align:right"><div class="v ${p.tipo === 'Ingreso' ? 'in' : ''}" style="font-weight:700">${p.tipo === 'Ingreso' ? '+' : '−'}${money(p.monto, p.moneda)}</div><span class="pill">${esc(p.frecuencia)}</span></div></button>`;
+}
+
+function vProgramados() {
+  const ps = st.d.programados.slice().sort((a, b) => String(a.proxima).localeCompare(String(b.proxima)));
+  let h = `<div class="card"><h3>Pagos e ingresos fijos</h3>`;
+  h += ps.length ? ps.map(itemProg).join('') : `<div class="vacio"><div class="e">🗓️</div>Agrega tu sueldo o pagos fijos y se anotarán solos el día que toca.</div>`;
+  h += `</div><button class="btn pri" data-act="nuevoProg">+ Nuevo programado</button>`;
+  h += `<p class="nota">💡 Los cargos que el banco ya te avisa por correo (como un cargo automático a tu tarjeta) se anotan solos; no hace falta programarlos o saldrían dos veces. Úsalo para cosas que no llegan por correo, como tu sueldo.</p>`;
+  $('#vista').innerHTML = h;
+}
+
+function vAjustes() {
+  let h = `<div class="card lista-ajustes"><h3>Cuentas y tarjetas <a data-act="nuevaCuenta">+ Agregar</a></h3>`;
+  h += st.d.cuentas.map(c => `<button class="item" data-act="editCuenta" data-id="${esc(c.id)}" style="${activa(c) ? '' : 'opacity:.45'}">
+      <div class="ico" style="--c:${esc(c.color)}">${c.tipo === 'Crédito' ? '💳' : c.tipo === 'Efectivo' ? '💵' : c.tipo === 'Ahorro' ? '🐷' : '🏦'}</div>
+      <div style="flex:1;min-width:0"><div style="font-weight:600">${esc(c.nombre)}</div>
+      <div style="color:var(--muted);font-size:12.5px">${esc(c.tipo)} · ${c.identificadores ? 'termina en ' + esc(c.identificadores) : 'sin terminaciones'}</div></div>
+      <div style="font-weight:700">${money(saldo(c), c.moneda)}</div></button>`).join('');
+  h += `<p class="nota">Las <b>terminaciones</b> son los últimos 4 dígitos que aparecen en los correos del banco. Una cuenta puede tener varias: por ejemplo, tu tarjeta de débito (0356) y el número de cuenta que sale en los SINPE (4688).</p></div>`;
+
+  h += `<div class="card"><h3>Categorías <a data-act="nuevaCat">+ Agregar</a></h3><div class="grid-cats">`;
+  h += st.d.categorias.map(c => `<button class="gcat" data-act="editCat" data-id="${esc(c.id)}" style="box-shadow: inset 0 -3px 0 ${esc(c.color)}"><span class="em">${esc(c.emoji)}</span>${esc(c.nombre)}</button>`).join('');
+  h += `</div><p class="nota">Cada categoría tiene palabras clave. Si el comercio del correo contiene una, se clasifica solo. Cuando cambias la categoría de un movimiento, la app la aprende.</p></div>`;
+
+  h += `<div class="card"><h3>Dólares</h3><label class="campo"><span>Tipo de cambio (₡ por $1) para sumar movimientos en dólares</span>
+      <input id="tcInput" type="number" inputmode="decimal" value="${tc()}"></label><button class="btn" data-act="guardarTC">Guardar tipo de cambio</button></div>`;
+
+  h += `<div class="card"><h3>Correos</h3><button class="btn" data-act="importar">Volver a revisar los últimos 90 días</button>
+      <p class="nota">La app revisa tu Gmail sola cada 10 minutos. Los correos que no reconoce quedan con la etiqueta <b>Finanzas-revisar</b> en Gmail para que puedas ver qué formato tienen.</p></div>`;
+  h += `<div class="card"><h3>Este dispositivo</h3><button class="btn peligro" data-act="desconectar">Desconectar y borrar datos de este celular</button>
+      <p class="nota">Úsalo si vas a cambiar de celular o si cambiaste la clave. Tus datos siguen seguros en tu hoja de Google.</p></div>`;
+  $('#vista').innerHTML = h;
+}
+
+/* ============ Hoja inferior ============ */
+function abrirSheet(html) {
+  $('#sheet').innerHTML = '<div class="asa"></div>' + html;
+  $('#sheet').scrollTop = 0;
+  $('#sheet').classList.add('on'); $('#sheetBg').classList.add('on');
+}
+function cerrarSheet() { $('#sheet').classList.remove('on'); $('#sheetBg').classList.remove('on'); }
+$('#sheetBg').addEventListener('click', cerrarSheet);
+
+function opcionesCuentas(sel, permitirVacio) {
+  return (permitirVacio ? `<option value="">— Sin cuenta —</option>` : '') +
+    st.d.cuentas.filter(c => activa(c) || c.id === sel).map(c => `<option value="${esc(c.id)}" ${c.id === sel ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('');
+}
+function pickerCats(tipo, sel) {
+  return st.d.categorias.filter(c => c.tipo === tipo).map(c =>
+    `<button type="button" data-cat="${esc(c.id)}" class="${c.id === sel ? 'on' : ''}"><span class="em">${esc(c.emoji)}</span>${esc(c.nombre)}</button>`).join('');
+}
+function botonesBorrar(act, id) {
+  return id ? `<button class="btn peligro" data-act="${act}" data-id="${esc(id)}">Eliminar</button>` : '';
+}
+
+/* --- Movimiento --- */
+function formMov(m) {
+  const nuevo = !m;
+  m = m || { tipo: 'Gasto', monto: '', moneda: 'CRC', cuenta: st.filtroCuenta && st.filtroCuenta !== '__sin' ? st.filtroCuenta : (st.d.cuentas.find(activa) || {}).id, categoria: '', descripcion: '', fecha: hoyISO(), nota: '' };
+  const f = { ...m };
+  let h = `<h2>${nuevo ? 'Nuevo movimiento' : 'Editar movimiento'}</h2>`;
+  if (m.origen === 'Correo') h += `<div class="info-origen">✉️ Leído de un correo del banco${m.identificador ? ' · terminación •••' + esc(m.identificador) : ''}${m.nota ? ' · ' + esc(m.nota) : ''}</div>`;
+  if (m.origen === 'Programado') h += `<div class="info-origen">🔄 Anotado automáticamente por un programado</div>`;
+  h += `<div class="seg" id="fTipo">${['Gasto', 'Ingreso', 'Transferencia'].map(t => `<button type="button" data-t="${t}" class="${f.tipo === t ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div class="monto-in"><input id="fMonto" type="number" inputmode="decimal" step="0.01" placeholder="0" value="${esc(f.monto)}">
+      <select id="fMoneda"><option value="CRC" ${f.moneda !== 'USD' ? 'selected' : ''}>₡ CRC</option><option value="USD" ${f.moneda === 'USD' ? 'selected' : ''}>$ USD</option></select></div>
+    <label class="campo"><span>Descripción</span><input id="fDesc" value="${esc(f.descripcion)}" placeholder="Ej: Super, almuerzo, Sandra…"></label>
+    <div id="fCatWrap"><label class="campo" style="margin-bottom:6px"><span>Categoría</span></label><div class="cat-pick" id="fCats">${pickerCats(f.tipo, f.categoria)}</div></div>
+    <div class="fila2"><label class="campo"><span id="fCuentaLbl">${f.tipo === 'Transferencia' ? 'Desde' : 'Cuenta'}</span><select id="fCuenta">${opcionesCuentas(f.cuenta, true)}</select></label>
+      <label class="campo" id="fDestWrap" style="${f.tipo === 'Transferencia' ? '' : 'display:none'}"><span>Hacia</span><select id="fDest">${opcionesCuentas(f.cuentaDestino, true)}</select></label></div>
+    <label class="campo"><span>Fecha y hora</span><input id="fFecha" type="datetime-local" value="${esc(String(f.fecha).slice(0, 16))}"></label>
+    <div id="fChecks"></div>
+    <button class="btn pri" data-act="guardarMov">Guardar</button>${botonesBorrar('borrarMov', m.id)}`;
+  abrirSheet(h);
+
+  const estado = { tipo: f.tipo, categoria: f.categoria };
+  const pintarChecks = () => {
+    let c = '';
+    const desc = $('#fDesc').value.trim();
+    if (!nuevo && m.origen === 'Correo' && estado.categoria && estado.categoria !== m.categoria && desc && estado.tipo !== 'Transferencia')
+      c += `<label class="check"><input type="checkbox" id="fRecCat" checked><span>Usar siempre <b>${esc((st.cats[estado.categoria] || {}).nombre)}</b> para «${esc(desc)}»</span></label>`;
+    if (m.identificador && $('#fCuenta').value && $('#fCuenta').value !== m.cuenta)
+      c += `<label class="check"><input type="checkbox" id="fRecCuenta" checked><span>Todo lo que llegue con terminación <b>•••${esc(m.identificador)}</b> va a <b>${esc((st.cuentas[$('#fCuenta').value] || {}).nombre)}</b></span></label>`;
+    $('#fChecks').innerHTML = c;
+  };
+  $('#fTipo').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    estado.tipo = b.dataset.t;
+    $('#fTipo').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('#fCatWrap').style.display = estado.tipo === 'Transferencia' ? 'none' : '';
+    $('#fDestWrap').style.display = estado.tipo === 'Transferencia' ? '' : 'none';
+    $('#fCuentaLbl').textContent = estado.tipo === 'Transferencia' ? 'Desde' : 'Cuenta';
+    if (estado.tipo !== 'Transferencia') { estado.categoria = ''; $('#fCats').innerHTML = pickerCats(estado.tipo, ''); }
+    pintarChecks();
+  });
+  $('#fCatWrap').style.display = f.tipo === 'Transferencia' ? 'none' : '';
+  $('#fCats').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    estado.categoria = b.dataset.cat;
+    $('#fCats').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    pintarChecks();
+  });
+  $('#fCuenta').addEventListener('change', pintarChecks);
+  $('#fDesc').addEventListener('input', pintarChecks);
+  pintarChecks();
+  if (nuevo) setTimeout(() => $('#fMonto').focus(), 250);
+
+  formMov.leer = () => ({
+    id: m.id, tipo: estado.tipo, monto: $('#fMonto').value, moneda: $('#fMoneda').value, descripcion: $('#fDesc').value,
+    categoria: estado.categoria, cuenta: $('#fCuenta').value, cuentaDestino: $('#fDest').value, fecha: $('#fFecha').value,
+    nota: m.nota || '', identificador: m.identificador || '',
+    recordarCategoria: !!($('#fRecCat') && $('#fRecCat').checked), recordarCuenta: !!($('#fRecCuenta') && $('#fRecCuenta').checked)
+  });
+}
+
+/* --- Programado --- */
+function formProg(p) {
+  const nuevo = !p;
+  p = p || { tipo: 'Ingreso', descripcion: '', monto: '', moneda: 'CRC', cuenta: (st.d.cuentas.find(activa) || {}).id, categoria: '', frecuencia: 'Semanal', proxima: hoyISO().slice(0, 10), activo: true };
+  const estado = { tipo: p.tipo, categoria: p.categoria };
+  let h = `<h2>${nuevo ? 'Nuevo programado' : 'Editar programado'}</h2>
+    <div class="seg" id="pTipo">${['Gasto', 'Ingreso'].map(t => `<button type="button" data-t="${t}" class="${p.tipo === t ? 'on' : ''}">${t}</button>`).join('')}</div>
+    <div class="monto-in"><input id="pMonto" type="number" inputmode="decimal" step="0.01" placeholder="0" value="${esc(p.monto)}">
+      <select id="pMoneda"><option value="CRC" ${p.moneda !== 'USD' ? 'selected' : ''}>₡ CRC</option><option value="USD" ${p.moneda === 'USD' ? 'selected' : ''}>$ USD</option></select></div>
+    <label class="campo"><span>Descripción</span><input id="pDesc" value="${esc(p.descripcion)}" placeholder="Ej: Sueldo"></label>
+    <label class="campo" style="margin-bottom:6px"><span>Categoría</span></label><div class="cat-pick" id="pCats">${pickerCats(p.tipo, p.categoria)}</div>
+    <label class="campo"><span>Cuenta</span><select id="pCuenta">${opcionesCuentas(p.cuenta, false)}</select></label>
+    <div class="fila2"><label class="campo"><span>Se repite</span><select id="pFrec">${['Semanal', 'Quincenal', 'Mensual', 'Anual'].map(x => `<option ${x === p.frecuencia ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label class="campo"><span>Próxima vez</span><input id="pProx" type="date" value="${esc(String(p.proxima).slice(0, 10))}"></label></div>
+    <label class="check"><input type="checkbox" id="pActivo" ${activa({ activa: p.activo }) ? 'checked' : ''}><span>Activo</span></label>
+    <button class="btn pri" data-act="guardarProg">Guardar</button>${botonesBorrar('borrarProg', p.id)}`;
+  abrirSheet(h);
+  $('#pTipo').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    estado.tipo = b.dataset.t; estado.categoria = '';
+    $('#pTipo').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+    $('#pCats').innerHTML = pickerCats(estado.tipo, '');
+  });
+  $('#pCats').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    estado.categoria = b.dataset.cat;
+    $('#pCats').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  });
+  formProg.leer = () => ({
+    id: p.id, tipo: estado.tipo, monto: $('#pMonto').value, moneda: $('#pMoneda').value, descripcion: $('#pDesc').value,
+    categoria: estado.categoria, cuenta: $('#pCuenta').value, frecuencia: $('#pFrec').value, proxima: $('#pProx').value, activo: $('#pActivo').checked
+  });
+}
+
+/* --- Cuenta --- */
+function selectorColor(sel) { return `<div class="colores" id="colores">${COLORES.map(c => `<button type="button" data-color="${c}" class="${c === sel ? 'on' : ''}" style="background:${c}"></button>`).join('')}</div>`; }
+function activarColores(estado) {
+  $('#colores').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    estado.color = b.dataset.color;
+    $('#colores').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  });
+}
+function formCuenta(c) {
+  const nuevo = !c;
+  c = c || { nombre: '', tipo: 'Débito', identificadores: '', moneda: 'CRC', saldoInicial: 0, color: COLORES[st.d.cuentas.length % COLORES.length], activa: true };
+  const estado = { color: c.color };
+  const actual = nuevo ? 0 : saldo(c);
+  let h = `<h2>${nuevo ? 'Nueva cuenta' : esc(c.nombre)}</h2>
+    <label class="campo"><span>Nombre</span><input id="cNombre" value="${esc(c.nombre)}" placeholder="Ej: BAC Ahorros"></label>
+    <div class="fila2"><label class="campo"><span>Tipo</span><select id="cTipo">${['Débito', 'Crédito', 'Ahorro', 'Efectivo'].map(x => `<option ${x === c.tipo ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
+      <label class="campo"><span>Moneda</span><select id="cMoneda"><option value="CRC" ${c.moneda !== 'USD' ? 'selected' : ''}>₡ Colones</option><option value="USD" ${c.moneda === 'USD' ? 'selected' : ''}>$ Dólares</option></select></label></div>
+    <label class="campo"><span>Terminaciones (últimos 4 dígitos, separadas por coma)</span><input id="cIdent" inputmode="numeric" value="${esc(c.identificadores)}" placeholder="Ej: 0356, 4688"></label>
+    <label class="campo"><span>${esCredito(c) ? 'Deuda actual real' : 'Saldo actual real'} (la app ajusta el saldo inicial para que cuadre)</span>
+      <input id="cSaldo" type="number" inputmode="decimal" step="0.01" value="${Math.round(actual * 100) / 100}"></label>
+    <label class="campo" style="margin-bottom:6px"><span>Color</span></label>${selectorColor(c.color)}
+    <label class="check"><input type="checkbox" id="cActiva" ${activa(c) ? 'checked' : ''}><span>Cuenta activa</span></label>
+    <button class="btn pri" data-act="guardarCuenta">Guardar</button>`;
+  abrirSheet(h);
+  activarColores(estado);
+  formCuenta.leer = () => {
+    const real = Number($('#cSaldo').value) || 0;
+    const inicial = (Number(c.saldoInicial) || 0) + (real - actual);
+    return { id: c.id, nombre: $('#cNombre').value.trim() || 'Cuenta', tipo: $('#cTipo').value, moneda: $('#cMoneda').value,
+      identificadores: $('#cIdent').value.split(/[^0-9]+/).filter(Boolean).join(', '), saldoInicial: Math.round(inicial * 100) / 100,
+      color: estado.color, activa: $('#cActiva').checked };
+  };
+}
+
+/* --- Categoría --- */
+function formCat(c) {
+  const nuevo = !c;
+  c = c || { nombre: '', tipo: 'Gasto', emoji: '🏷️', color: COLORES[st.d.categorias.length % COLORES.length], palabras: '' };
+  const estado = { color: c.color };
+  let h = `<h2>${nuevo ? 'Nueva categoría' : esc(c.emoji + ' ' + c.nombre)}</h2>
+    <div class="fila2"><label class="campo" style="flex:0 0 74px"><span>Emoji</span><input id="kEmoji" value="${esc(c.emoji)}" style="text-align:center;font-size:20px"></label>
+      <label class="campo"><span>Nombre</span><input id="kNombre" value="${esc(c.nombre)}"></label></div>
+    <label class="campo"><span>Tipo</span><select id="kTipo"><option ${c.tipo === 'Gasto' ? 'selected' : ''}>Gasto</option><option ${c.tipo === 'Ingreso' ? 'selected' : ''}>Ingreso</option></select></label>
+    <label class="campo"><span>Palabras clave del comercio (separadas por coma)</span><textarea id="kPal" rows="3">${esc(c.palabras)}</textarea></label>
+    <label class="campo" style="margin-bottom:6px"><span>Color</span></label>${selectorColor(c.color)}
+    <button class="btn pri" data-act="guardarCat">Guardar</button>`;
+  abrirSheet(h);
+  activarColores(estado);
+  formCat.leer = () => ({ id: c.id, nombre: $('#kNombre').value.trim() || 'Categoría', tipo: $('#kTipo').value, emoji: $('#kEmoji').value.trim() || '🏷️', color: estado.color, palabras: $('#kPal').value });
+}
+
+/* ============ Acciones ============ */
+async function ejecutar(fn, args, msg, boton) {
+  if (boton) { boton.disabled = true; boton.dataset.txt = boton.textContent; boton.textContent = 'Guardando…'; }
+  try {
+    const d = await api(fn, ...args);
+    cerrarSheet(); cargar(d); if (msg) toast(typeof msg === 'function' ? msg(d) : msg);
+  } catch (e) {
+    toast('⚠️ ' + (e && e.message ? e.message : 'Algo falló'));
+    if (boton) { boton.disabled = false; boton.textContent = boton.dataset.txt; }
+  }
+}
+
+function confirmarBorrado(b, fn) {
+  if (!b.classList.contains('seguro')) { b.classList.add('seguro'); b.textContent = '¿Seguro? Toca otra vez'; setTimeout(() => { b.classList.remove('seguro'); b.textContent = 'Eliminar'; }, 3000); return; }
+  fn();
+}
+
+async function sincronizar(fn) {
+  const b = $('#btnSync'); if (b.classList.contains('girando')) return;
+  b.classList.add('girando');
+  try {
+    const d = await api(fn || 'sincronizar');
+    cargar(d);
+    const r = d.sync || {};
+    toast(r.ocupado ? 'Ya se estaba revisando, intenta en un momento' : r.nuevos ? `✅ ${r.nuevos} movimiento${r.nuevos > 1 ? 's' : ''} nuevo${r.nuevos > 1 ? 's' : ''}` : 'Todo al día ✨');
+  } catch (e) { toast('⚠️ ' + (e && e.message ? e.message : 'No se pudo revisar')); }
+  b.classList.remove('girando');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act], nav.tabs button'); if (!b) return;
+  if (b.dataset.tab && !b.dataset.act) { st.tab = b.dataset.tab; render(); return; }
+  const id = b.dataset.id;
+  switch (b.dataset.act) {
+    case 'tab': st.tab = b.dataset.tab; render(); break;
+    case 'mes': st.mes = moverMes(st.mes, Number(b.dataset.d)); render(); break;
+    case 'verSinCuenta': st.tab = 'movimientos'; st.filtroCuenta = '__sin'; render(); break;
+    case 'filtrarCuenta': st.tab = 'movimientos'; st.filtroCuenta = id; render(); break;
+    case 'chipCuenta': st.filtroCuenta = id; render(); break;
+    case 'editMov': formMov(st.d.movimientos.find(m => m.id === id)); break;
+    case 'editProg': formProg(st.d.programados.find(p => p.id === id)); break;
+    case 'nuevoProg': formProg(); break;
+    case 'editCuenta': formCuenta(st.cuentas[id]); break;
+    case 'nuevaCuenta': formCuenta(); break;
+    case 'editCat': formCat(st.cats[id]); break;
+    case 'nuevaCat': formCat(); break;
+    case 'guardarMov': {
+      const m = formMov.leer();
+      if (!(Number(m.monto) > 0)) return toast('Escribe un monto');
+      if (m.tipo === 'Transferencia' && (!m.cuenta || !m.cuentaDestino)) return toast('Elige de qué cuenta a qué cuenta');
+      ejecutar('guardarMovimiento', [m], 'Guardado ✓', b); break;
+    }
+    case 'borrarMov': confirmarBorrado(b, () => ejecutar('eliminarMovimiento', [id], 'Eliminado', b)); break;
+    case 'guardarProg': {
+      const p = formProg.leer();
+      if (!(Number(p.monto) > 0) || !p.descripcion.trim()) return toast('Falta descripción o monto');
+      ejecutar('guardarProgramado', [p], 'Programado guardado ✓', b); break;
+    }
+    case 'borrarProg': confirmarBorrado(b, () => ejecutar('eliminarProgramado', [id], 'Eliminado', b)); break;
+    case 'guardarCuenta': ejecutar('guardarCuenta', [formCuenta.leer()], 'Cuenta guardada ✓', b); break;
+    case 'guardarCat': ejecutar('guardarCategoria', [formCat.leer()], 'Categoría guardada ✓', b); break;
+    case 'guardarTC': ejecutar('guardarTipoCambio', [Number($('#tcInput').value) || 505], 'Tipo de cambio guardado ✓', b); break;
+    case 'importar': sincronizar('importarHistorial'); break;
+    case 'desconectar': confirmarBorrado(b, () => { lsSet(LS_CFG, null); lsSet(LS_DATOS, null); location.reload(); }); break;
+  }
+});
+$('#fab').addEventListener('click', () => formMov());
+$('#btnSync').addEventListener('click', () => sincronizar());
+
+/* ============ Arranque ============ */
+function pantallaConexion() {
+  document.body.classList.add('sin-config');
+  $('#titulo').textContent = 'Mis finanzas';
+  $('#subtitulo').textContent = '';
+  $('#vista').innerHTML = `<form class="setup card" id="fSetup" autocomplete="on">
+    <div class="logo">👛</div><h2>Conecta tu app</h2>
+    <p>Pega la URL de tu script y tu clave secreta. Se guardan solo en este dispositivo.</p>
+    <label class="campo"><span>URL del script (termina en /exec)</span>
+      <input id="sUrl" name="username" autocomplete="username" inputmode="url" placeholder="https://script.google.com/macros/s/…/exec" required></label>
+    <label class="campo"><span>Clave secreta</span>
+      <input id="sClave" name="password" type="password" autocomplete="current-password" required></label>
+    <div class="error-txt" id="sError"></div>
+    <button class="btn pri" type="submit" id="sBtn">Conectar</button></form>`;
+  $('#fSetup').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const cfg = { url: $('#sUrl').value.trim(), clave: $('#sClave').value.trim() };
+    if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(cfg.url)) { $('#sError').textContent = 'La URL debe empezar con https://script.google.com/ y terminar en /exec'; return; }
+    $('#sBtn').disabled = true; $('#sBtn').textContent = 'Conectando…'; $('#sError').textContent = '';
+    try {
+      const d = await llamar(cfg, 'obtenerDatos');
+      lsSet(LS_CFG, cfg);
+      document.body.classList.remove('sin-config');
+      cargar(d); toast('¡Conectado! 🎉');
+    } catch (e) {
+      $('#sError').textContent = e.message; $('#sBtn').disabled = false; $('#sBtn').textContent = 'Conectar';
+    }
+  });
+}
+
+(function arrancar() {
+  if (!lsGet(LS_CFG)) return pantallaConexion();
+  const guardado = lsGet(LS_DATOS);
+  if (guardado) cargar(guardado);           // muestra al instante lo último que viste
+  api('obtenerDatos').then(cargar).catch(e => {
+    if (/Clave incorrecta/.test(e.message)) { lsSet(LS_CFG, null); lsSet(LS_DATOS, null); pantallaConexion(); toast('La clave cambió. Vuelve a conectar.'); return; }
+    if (guardado) { toast('Sin conexión: mostrando tus últimos datos'); return; }
+    $('#vista').innerHTML = `<div class="vacio"><div class="e">😕</div>No pude cargar tus datos.<br><small>${esc(e.message)}</small></div>`;
+    $('#subtitulo').textContent = '';
+  });
+})();
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
