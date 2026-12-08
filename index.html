@@ -7,7 +7,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icono-192.png">
 <link rel="apple-touch-icon" href="icono-192.png">
-<meta name="theme-color" content="#F6F1EA" id="metaTema">
+<meta name="theme-color" content="#F7EDF4" id="metaTema">
 <script>
   /* Tema: se aplica antes de pintar para que no parpadee */
   (function () {
@@ -19,25 +19,31 @@
 <script src="chart.umd.min.js"></script>
 <style>
   :root {
-    --bg: #F6F1EA; --card: #FFFFFF; --soft: #EFE7DC; --text: #2B2118; --muted: #8A7F74;
-    --line: #E8DFD3; --accent: #E8734A; --accent-soft: #FBE3D8; --green: #2A9D8F; --red: #D9483B;
-    --shadow: 0 1px 2px rgba(60,40,20,.06), 0 6px 20px rgba(60,40,20,.06);
-    --hero: linear-gradient(135deg, #E8734A, #D9573A); --hero-inv: linear-gradient(135deg, #2A9D8F, #1F7A6F);
-    --hero-borde: transparent; --grid: rgba(128,110,90,.12); --fab-sombra: 0 8px 24px rgba(232,115,74,.45);
-    --gasto: #E8734A; --ingreso: #2A9D8F; --borde-card: transparent;
+    /* Claro: lila rosado con ciruela, verde menta y coral */
+    --bg: #F7EDF4; --card: #FFFFFF; --soft: #F3E4EE; --text: #3A1634; --muted: #8C7085;
+    --line: #EEDCE8; --accent: #E35F55; --accent-soft: #FCE3E0; --green: #2F8A55; --red: #D2453D;
+    --shadow: 0 1px 2px rgba(90,30,80,.06), 0 6px 20px rgba(90,30,80,.07);
+    --hero: linear-gradient(135deg, #6A2F5C, #43183C); --hero-inv: linear-gradient(135deg, #3E9A63, #2B7049);
+    --hero-borde: transparent; --grid: rgba(90,40,80,.10); --fab-sombra: 0 8px 24px rgba(227,95,85,.42);
+    --gasto: #E35F55; --ingreso: #3E9A63; --borde-card: transparent; --rosa: #C25FA0;
   }
-  /* AMOLED: negro puro (los píxeles se apagan) con acentos neón */
+  /* Oscuro: ciruela profundo con verde menta y coral */
   :root[data-tema="amoled"] {
-    --bg: #000000; --card: #0A0C11; --soft: #141821; --text: #EEF2F8; --muted: #8790A0;
-    --line: #1A1F29; --accent: #3D8BFF; --accent-soft: rgba(61,139,255,.14); --green: #2EE6A6; --red: #FF5C7A;
-    --shadow: none; --borde-card: rgba(120,150,255,.08);
-    --hero: radial-gradient(120% 140% at 0% 0%, #1550C8 0%, #0A2466 45%, #030914 100%);
-    --hero-inv: radial-gradient(120% 140% at 0% 0%, #0B8F78 0%, #06463C 45%, #010C0A 100%);
-    --hero-borde: rgba(120,170,255,.25); --grid: rgba(140,160,200,.08); --fab-sombra: 0 0 24px rgba(61,139,255,.55);
-    --gasto: #3D8BFF; --ingreso: #2EE6A6;
+    --bg: #1C0A17; --card: #2E1329; --soft: #3B1A35; --text: #F7ECF4; --muted: #B898AF;
+    --line: #4A2442; --accent: #F0776A; --accent-soft: rgba(240,119,106,.16); --green: #6FD08F; --red: #FF7A85;
+    --shadow: 0 6px 20px rgba(0,0,0,.25); --borde-card: rgba(255,200,235,.06);
+    --hero: linear-gradient(135deg, #6A2F5E 0%, #3E1638 100%);
+    --hero-inv: linear-gradient(135deg, #2F7A52 0%, #1B4630 100%);
+    --hero-borde: rgba(255,200,235,.12); --grid: rgba(255,220,240,.07); --fab-sombra: 0 8px 24px rgba(240,119,106,.4);
+    --gasto: #C94A44; --ingreso: #52B676; --rosa: #D678AE;
     color-scheme: dark;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  /* Como una app y no como una página web: sin selección de texto ni menú "Buscar en Google" al mantener presionado.
+     Se puede seguir escribiendo, seleccionando y pegando en los campos, y el texto de los correos por revisar se puede copiar. */
+  body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+  input, textarea, select, .texto-correo { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+  img { -webkit-user-drag: none; }
   html, body { margin: 0; background: var(--bg); color: var(--text);
     font: 15px/1.4 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
   button, input, select, textarea { font: inherit; color: inherit; }
@@ -46,11 +52,19 @@
 
   header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 2px 10px; }
   .titulo { font-size: 24px; font-weight: 750; letter-spacing: -.02em; }
+  /* Saludo de Inicio (letra Pacifico, licencia libre OFL, incluida aquí para que funcione sin internet) */
+  @font-face { font-family: 'Saludo'; font-display: swap; src: url(data:font/woff2;base64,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) format('woff2'); }
+  .titulo.hola { font-family: 'Saludo', cursive; font-weight: 400; font-size: 31px; letter-spacing: 0; line-height: 1.25;
+    background: linear-gradient(90deg, var(--accent), var(--rosa)); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 4px; }
   .sub { color: var(--muted); font-size: 13px; }
   .icon-btn { width: 40px; height: 40px; border-radius: 50%; background: var(--card); box-shadow: var(--shadow);
     display: grid; place-items: center; }
   .icon-btn svg { width: 20px; height: 20px; }
   .girando svg { animation: gira 1s linear infinite; }
+  #btnSync { position: relative; }
+  #btnSync .badge { position: absolute; top: -3px; right: -3px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px;
+    background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 800; line-height: 18px; text-align: center; }
+  #btnSync .badge.err { background: var(--red); }
   @keyframes gira { to { transform: rotate(360deg); } }
 
   .mes-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 4px 0 14px; }
@@ -73,6 +87,19 @@
     border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; font-size: 14px; width: 100%; text-align: left; }
   .aviso b { color: var(--accent); }
 
+  .cuentas-lista { padding: 6px 16px; }
+  .dias-pago { display: flex; align-items: center; gap: 14px; background: var(--accent-soft); border-radius: 16px; padding: 12px 14px; margin-bottom: 14px; }
+  .dias-pago b { font-size: 30px; font-weight: 800; color: var(--accent); line-height: 1; min-width: 40px; text-align: center; }
+  .dias-pago span { font-weight: 650; font-size: 14px; }
+  .dias-pago small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
+  .cta-fila { display: flex; align-items: center; gap: 12px; width: 100%; padding: 11px 0; text-align: left; }
+  .cta-fila + .cta-fila { border-top: 1px solid var(--line); }
+  .cta-fila .punto { width: 10px; height: 10px; border-radius: 50%; background: var(--c); flex: none; }
+  .cta-fila .n { flex: 1; min-width: 0; font-weight: 650; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cta-fila small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; }
+  .cta-fila .s { text-align: right; font-weight: 750; font-size: 15px; white-space: nowrap; }
+  .cta-fila .s.deuda { color: var(--red); }
+  .cta-fila .s small.pronto { color: var(--accent); font-weight: 700; }
   .cuentas-scroll { display: flex; gap: 12px; overflow-x: auto; margin: 0 -16px 14px; padding: 2px 16px 6px; scrollbar-width: none; }
   .cuentas-scroll::-webkit-scrollbar { display: none; }
   .cuenta-card { flex: 0 0 168px; background: var(--card); border-radius: 18px; padding: 14px; box-shadow: var(--shadow);
@@ -228,6 +255,44 @@
   .flujo { height: 190px; }
   .ley-flujo { display: flex; gap: 14px; font-size: 12px; color: var(--muted); font-weight: 600; }
   .ley-flujo i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 5px; }
+  /* Salud financiera */
+  :root { --ambar: #E9A23B; }
+  .card h3 .estado-salud { margin-left: auto; }
+  .estado-salud { font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px; color: var(--text); white-space: nowrap;
+    background: color-mix(in srgb, var(--c) 18%, transparent); }
+  .hero-num { font-size: 30px; font-weight: 800; letter-spacing: -.03em; margin: 2px 0 8px; }
+  .hero-num small { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: 0; }
+  .medidor { position: relative; margin: 6px 0 22px; }
+  .medidor .zonas { display: flex; gap: 2px; height: 8px; border-radius: 6px; overflow: hidden; opacity: .55; }
+  .medidor .aguja { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--card); }
+  .medidor .marcas span { position: absolute; top: 12px; transform: translateX(-50%); font-size: 10.5px; color: var(--muted); }
+  .tags-salud { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .tag-salud { font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: var(--soft); }
+  .tag-salud.editar { color: var(--accent); background: transparent; border: 1.5px dashed var(--line); }
+  .tag-salud.vacio-tag { color: var(--muted); }
+  .regla-fila { margin: 12px 0; }
+  .regla-top { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; font-weight: 600; }
+  .regla-top i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .regla-top small { color: var(--muted); font-weight: 600; }
+  .regla-barra { position: relative; height: 10px; border-radius: 6px; background: var(--soft); margin: 6px 0 4px; }
+  .regla-barra i { display: block; height: 100%; border-radius: 6px; }
+  .regla-barra .meta { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--text); border-radius: 1px; }
+  .regla-txt { font-size: 12.5px; color: var(--muted); }
+  .aviso-mini { font-size: 12.5px; background: var(--accent-soft); border-radius: 12px; padding: 9px 11px; margin: 8px 0; }
+  .cat-dona { flex-direction: column; align-items: stretch; }
+  .cat-dona .dona { align-self: center; width: 150px; height: 150px; margin-bottom: 8px; }
+  .cat-leyenda { display: flex; flex-direction: column; gap: 2px; }
+  .cat-fila { display: grid; grid-template-columns: 1fr auto 48px; gap: 8px; align-items: center; width: 100%; text-align: left; font-size: 13px; padding: 5px 6px; border-radius: 9px; }
+  .cat-fila .nom { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .cat-fila i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 7px; }
+  .cat-fila .pc { color: var(--muted); font-weight: 600; }
+  .cat-fila .v { font-weight: 700; text-align: right; }
+  .cat-fila.on { background: var(--accent-soft); }
+  .cat-detalle { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 12px; animation: abrir .25s ease; }
+  .cat-detalle-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+  .cat-detalle-top small { display: block; color: var(--muted); font-size: 12.5px; }
+  .cat-detalle-top .cerrar { width: 32px; height: 32px; border-radius: 50%; background: var(--soft); font-size: 13px; }
+  @keyframes abrir { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
   .desglose { display: grid; grid-template-columns: 1fr auto auto; gap: 7px 12px; font-size: 13px; align-items: center; }
   .desglose span:nth-child(3n+2) { color: var(--muted); font-weight: 600; text-align: right; }
   .desglose span:nth-child(3n) { font-weight: 700; text-align: right; }
@@ -306,7 +371,7 @@
 <div id="app">
   <header class="top">
     <div><div class="titulo" id="titulo">Mis finanzas</div><div class="sub" id="subtitulo">Cargando…</div></div>
-    <button class="icon-btn" id="btnSync" aria-label="Revisar correos ahora">
+    <button class="icon-btn" id="btnSync" aria-label="Sincronizar ahora">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
     </button>
   </header>
@@ -337,6 +402,7 @@ const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábad
 const COLORES = ['#E4572E','#E8734A','#F4A261','#E9C46A','#2A9D8F','#52B788','#0096C7','#457B9D','#264653','#6C5CE7','#8E44AD','#E63946','#D4A373','#9C8F84'];
 const hoyISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 16); };
 
+const NOMBRE_SALUDO = 'Andy';
 const st = {
   d: null, tab: 'inicio', mes: hoyISO().slice(0, 7), filtroCuenta: '', busqueda: '',
   cuentas: {}, cats: {}, charts: []
@@ -354,15 +420,19 @@ async function api(fn, ...args) {
 }
 async function llamar(cfg, fn, args) {
   let r;
+  const body = JSON.stringify({ clave: cfg.clave, fn, args: args || [] });
+  const ctl = window.AbortController ? new AbortController() : null;
+  const limite = ctl ? setTimeout(() => ctl.abort(), 120000) : 0;
   try {
-    r = await fetch(cfg.url, { method: 'POST', redirect: 'follow',
-      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ clave: cfg.clave, fn, args: args || [] }) });
+    r = await fetch(cfg.url, { method: 'POST', redirect: 'follow', signal: ctl ? ctl.signal : undefined,
+      keepalive: !!llamar.keepalive && body.length < 60000,
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
   } catch (e) { throw new Error('Sin conexión'); }
+  finally { clearTimeout(limite); }
   let j;
   try { j = await r.json(); }
   catch (e) { throw new Error('El script no respondió bien. Revisa que la implementación tenga acceso "Cualquier persona".'); }
   if (!j.ok) throw new Error(j.error || 'Algo falló');
-  if (j.data && j.data.movimientos) { const c = Object.assign({}, j.data); delete c.sync; lsSet(LS_DATOS, c); }
   return j.data;
 }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -402,16 +472,20 @@ function aplicarTema(pref) {
   pref = lsGet('misFinanzas.temaPref') || 'auto';
   const oscuro = pref === 'amoled' || (pref === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
   document.documentElement.dataset.tema = oscuro ? 'amoled' : 'claro';
-  $('#metaTema').setAttribute('content', oscuro ? '#000000' : '#F6F1EA');
+  $('#metaTema').setAttribute('content', oscuro ? '#1C0A17' : '#F7EDF4');
 }
 aplicarTema();
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { aplicarTema(); if (st.d) render(); });
 
-function cargar(d) {
+function indexar(d) {
   st.d = d;
   st.cuentas = {}; d.cuentas.forEach(c => st.cuentas[c.id] = c);
   st.cats = {}; d.categorias.forEach(c => st.cats[c.id] = c);
   d.movimientos.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+}
+function cargar(d) {
+  indexar(d);
+  st.renderPendiente = false;
   render();
 }
 
@@ -466,16 +540,16 @@ function totales(lista) {
 /* ============ Render ============ */
 function render() {
   st.charts.forEach(c => c.destroy()); st.charts = [];
-  const enMas = ['mas', 'notas', 'tarjetas', 'programados', 'ajustes', 'revisar'].includes(st.tab);
+  const enMas = ['mas', 'notas', 'tarjetas', 'programados', 'ajustes', 'revisar', 'salud'].includes(st.tab);
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === (enMas ? 'mas' : st.tab)));
-  const titulos = { inicio: 'Finanzas', movimientos: 'Movimientos', inversiones: 'Inversiones', programados: 'Programados', ajustes: 'Ajustes',
-    revisar: 'Por revisar', alacena: 'Alacena', mas: 'Más', notas: 'Notas', tarjetas: 'Tarjetas' };
+  const titulos = { inicio: 'Hello ' + NOMBRE_SALUDO, movimientos: 'Movimientos', inversiones: 'Inversiones', programados: 'Programados', ajustes: 'Ajustes',
+    revisar: 'Por revisar', alacena: 'Alacena', mas: 'Más', notas: 'Notas', tarjetas: 'Tarjetas', salud: 'Salud financiera' };
   $('#titulo').textContent = titulos[st.tab];
-  const n = st.d.movimientos.filter(m => m.origen === 'Correo').length;
-  $('#subtitulo').textContent = n ? n + ' movimientos leídos de tus correos' : 'Toca ⟳ para revisar tus correos';
-  $('#fab').style.display = ['ajustes', 'revisar', 'mas'].includes(st.tab) ? 'none' : '';
+  $('#titulo').classList.toggle('hola', st.tab === 'inicio');
+  pintarEstado();
+  $('#fab').style.display = ['ajustes', 'revisar', 'mas', 'salud'].includes(st.tab) ? 'none' : '';
   ({ inicio: vInicio, movimientos: vMovimientos, inversiones: vInversiones, programados: vProgramados, ajustes: vAjustes, revisar: vRevisar,
-     alacena: vAlacena, mas: vMas, notas: vNotas, tarjetas: vTarjetas })[st.tab]();
+     alacena: vAlacena, mas: vMas, notas: vNotas, tarjetas: vTarjetas, salud: vSalud })[st.tab]();
   window.scrollTo(0, 0);
 }
 
@@ -487,7 +561,10 @@ function itemMov(m) {
   const cat = st.cats[m.categoria];
   const cu = st.cuentas[m.cuenta];
   let ico = cat ? cat.emoji : '🏷️', color = cat ? cat.color : '#9C8F84';
-  if (m.tipo === 'Transferencia') { ico = '🔁'; color = '#9C8F84'; }
+  if (m.tipo === 'Transferencia') {
+    const ct = cat || (esCredito(st.cuentas[m.cuentaDestino]) && st.cats[CAT_PAGO_TARJETA]);   // pagos a la tarjeta sin categoría
+    ico = ct ? ct.emoji : '🔁'; color = ct ? ct.color : '#9C8F84';
+  }
   const signo = m.tipo === 'Ingreso' ? '+' : m.tipo === 'Gasto' ? '−' : '';
   const cls = m.tipo === 'Ingreso' ? 'in' : m.tipo === 'Transferencia' ? 'tr' : '';
   let donde = cu ? esc(cu.nombre) : `<span class="tag-sin">Sin cuenta${m.identificador ? ' •••' + esc(m.identificador) : ''}</span>`;
@@ -525,6 +602,13 @@ function itemProximo(x) {
     <div class="v ${x.monto > 0 ? 'in' : ''}">${x.monto == null ? '' : (x.monto > 0 ? '+' : '−') + money(Math.abs(x.monto), x.mon)}</div></button>`;
 }
 
+/** Abre o cierra el historial de una categoría debajo del gráfico de pastel. */
+function abrirCat(id) {
+  st.catAbierta = st.catAbierta === id ? null : id;
+  const y = window.scrollY; render(); window.scrollTo(0, y);
+  if (st.catAbierta != null) { const el = $('.cat-detalle'); if (el && el.getBoundingClientRect().top > innerHeight - 120) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+
 function vInicio() {
   const lista = delMes(st.mes);
   const { g, i } = totales(lista);
@@ -556,13 +640,17 @@ function vInicio() {
   if (np) h += `<button class="aviso" data-act="tab" data-tab="revisar"><span style="font-size:20px">✉️</span><span><b>${np} correo${np > 1 ? 's' : ''} por revisar.</b> No reconocí su formato. Tócalo para anotarlos o descartarlos.</span></button>`;
   if (sinCuenta) h += `<button class="aviso" data-act="verSinCuenta"><span style="font-size:20px">⚠️</span><span><b>${sinCuenta} movimiento${sinCuenta > 1 ? 's' : ''} sin cuenta.</b> Tócalo para asignarles una cuenta; la app recordará esa terminación.</span></button>`;
 
-  h += `<div class="cuentas-scroll">` + cuentas.map(c => {
+  h += `<div class="card cuentas-lista">` + cuentas.map(c => {
     const s = saldo(c), lim = Number(c.limite) || 0, uso = lim ? Math.min(100, Math.max(0, s / lim * 100)) : null;
-    return `<button class="cuenta-card" style="--c:${esc(c.color)}" data-act="${esCredito(c) ? 'tab' : 'filtrarCuenta'}" data-tab="tarjetas" data-id="${esc(c.id)}">
-      <div class="n">${esc(c.nombre)}</div><div class="t">${esc(c.tipo)}${c.identificadores ? ' · •••' + esc(String(c.identificadores).split(/[^0-9]+/).filter(Boolean)[0]) : ''}</div>
-      <div class="s ${esCredito(c) && s > 0 ? 'deuda' : ''}">${money(s, c.moneda)}</div>
-      <div class="t">${esCredito(c) ? (uso != null ? `Deuda · ${Math.round(100 - uso)}% libre` : 'Deuda') : 'Saldo'}</div>
-      ${uso != null ? `<div class="mini-uso"><i style="width:${uso}%;--c:${uso > 70 ? 'var(--red)' : 'var(--green)'}"></i></div>` : ''}</button>`;
+    const term = c.identificadores ? ' · •••' + esc(String(c.identificadores).split(/[^0-9]+/).filter(Boolean)[0]) : '';
+    let sub = 'Saldo';
+    if (esCredito(c)) {
+      const p = pagoTarjeta(c);
+      sub = `<small class="${p.dias <= 3 ? 'pronto' : ''}">Pagar ${p.texto}</small>`;
+    } else sub = `<small>Saldo</small>`;
+    return `<button class="cta-fila" style="--c:${esc(c.color)}" data-act="${esCredito(c) ? 'tab' : 'filtrarCuenta'}" data-tab="tarjetas" data-id="${esc(c.id)}">
+      <i class="punto"></i><div class="n">${esc(c.nombre)}<small>${esc(c.tipo)}${term}${uso != null ? ` · ${Math.round(100 - uso)}% libre` : ''}</small></div>
+      <div class="s ${esCredito(c) && s > 0 ? 'deuda' : ''}">${money(s, c.moneda)}${sub}</div></button>`;
   }).join('') + `</div>`;
 
   h += `<div class="card"><h3>Flujo del mes <span class="ley-flujo"><span><i style="background:var(--ingreso)"></i>Ingresos</span><span><i style="background:var(--gasto)"></i>Gastos</span></span></h3>
@@ -571,10 +659,18 @@ function vInicio() {
   h += `<div class="card"><h3>Gastos por categoría</h3>`;
   if (!cats.length) h += `<div class="vacio"><div class="e">🌱</div>Aún no hay gastos este mes</div>`;
   else {
-    h += `<div class="dona-wrap" style="margin-bottom:14px"><div class="dona"><canvas id="cDona"></canvas><div class="centro"><div><b>${compacto(g)}</b><small>gastos</small></div></div></div><div class="leyenda desglose">`;
-    h += cats.slice(0, 7).map(([id, v]) => { const c = st.cats[id] || { nombre: 'Sin categoría', color: '#9C8F84', emoji: '🏷️' };
-      return `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><i style="background:${esc(c.color)}"></i>${esc(c.nombre)}</span><span>${Math.round(v / g * 100)}%</span><span>${compacto(v)}</span>`; }).join('');
-    h += `</div></div>`;
+    if (st.catAbierta != null && !porCat.hasOwnProperty(st.catAbierta)) st.catAbierta = null;
+    h += `<div class="dona-wrap cat-dona"><div class="dona"><canvas id="cDona"></canvas><div class="centro"><div><b>${compacto(g)}</b><small>gastos</small></div></div></div><div class="leyenda cat-leyenda">`;
+    h += cats.map(([id, v]) => { const c = st.cats[id] || { nombre: 'Sin categoría', color: '#9C8F84', emoji: '🏷️' };
+      return `<button class="cat-fila ${st.catAbierta === id ? 'on' : ''}" data-act="verCat" data-id="${esc(id)}"><span class="nom"><i style="background:${esc(c.color)}"></i>${esc(c.nombre)}</span><span class="pc">${Math.round(v / g * 100)}%</span><span class="v">${compacto(v)}</span></button>`; }).join('');
+    h += `</div></div><p class="nota" style="margin:8px 0 0">Toca una categoría para ver sus movimientos.</p>`;
+    if (st.catAbierta != null) {
+      const id = st.catAbierta, c = st.cats[id] || { nombre: 'Sin categoría', emoji: '🏷️' };
+      const movs = lista.filter(m => m.tipo === 'Gasto' && (m.categoria || '') === id);
+      h += `<div class="cat-detalle"><div class="cat-detalle-top"><div><b>${esc(c.emoji)} ${esc(c.nombre)}</b><small>${movs.length} movimiento${movs.length === 1 ? '' : 's'} · ${money(porCat[id])}</small></div>
+        <button class="cerrar" data-act="verCat" data-id="${esc(id)}" aria-label="Cerrar">✕</button></div>
+        <p class="nota" style="margin:0 0 4px">¿Alguno no va aquí? Tócalo y cámbiale la categoría.</p>${movs.map(itemMov).join('')}</div>`;
+    }
   }
   h += `</div>`;
 
@@ -614,7 +710,8 @@ function vInicio() {
       type: 'doughnut',
       data: { labels: cats.map(([id]) => (st.cats[id] || {}).nombre || 'Sin categoría'),
         datasets: [{ data: cats.map(([, v]) => v), backgroundColor: cats.map(([id]) => (st.cats[id] || {}).color || '#9C8F84'), borderColor: pal.card, borderWidth: 3, borderRadius: 4 }] },
-      options: { cutout: '72%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => ' ' + money(x.raw) } } }, animation: { duration: 500 } }
+      options: { cutout: '72%', plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => ' ' + money(x.raw) } } }, animation: { duration: 500 },
+        onClick: (ev, els) => { if (els.length) abrirCat(cats[els[0].index][0]); } }
     }));
   }
   const meses = []; for (let k = 5; k >= 0; k--) meses.push(moverMes(st.mes, -k));
@@ -908,9 +1005,9 @@ function verAviso(av) {
 
 function vAjustes() {
   const tema = lsGet('misFinanzas.temaPref') || 'auto';
-  let h = volverMas() + `<div class="card"><h3>Apariencia</h3><div class="seg" style="margin:0">${[['auto', 'Automático'], ['claro', 'Claro'], ['amoled', 'AMOLED']].map(([k, t]) =>
+  let h = volverMas() + `<div class="card"><h3>Apariencia</h3><div class="seg" style="margin:0">${[['auto', 'Automático'], ['claro', 'Claro'], ['amoled', 'Oscuro']].map(([k, t]) =>
     `<button type="button" data-act="tema" data-v="${k}" class="${tema === k ? 'on' : ''}">${t}</button>`).join('')}</div>
-    <p class="nota">AMOLED usa negro puro: en pantallas AMOLED esos píxeles se apagan y gastan menos batería.</p></div>`;
+    <p class="nota">Automático sigue el modo claro u oscuro de tu celular.</p></div>`;
   h += `<div class="card lista-ajustes"><h3>Cuentas y tarjetas <a data-act="nuevaCuenta">+ Agregar</a></h3>`;
   h += st.d.cuentas.map(c => `<button class="item" data-act="editCuenta" data-id="${esc(c.id)}" style="${activa(c) ? '' : 'opacity:.45'}">
       <div class="ico" style="--c:${esc(c.color)}">${c.tipo === 'Crédito' ? '💳' : c.tipo === 'Efectivo' ? '💵' : c.tipo === 'Ahorro' ? '🐷' : '🏦'}</div>
@@ -932,10 +1029,11 @@ function vAjustes() {
       <button class="btn" data-act="guardarFx">Guardar tipos de cambio</button>
       <p class="nota">Si los cambias a mano, desmarca la casilla para que no se sobrescriban.</p></div>`;
 
+  h += tarjetaSync();
   h += `<div class="card"><h3>Correos</h3><button class="btn" data-act="importar">Volver a revisar los últimos 90 días</button>
       <p class="nota">Tu script revisa Gmail solo cada 10 minutos. Los correos del banco que no reconoce aparecen en Inicio como <b>por revisar</b>.</p></div>`;
   h += `<div class="card"><h3>Este dispositivo</h3><button class="btn peligro" data-act="desconectar">Desconectar y borrar datos de este celular</button>
-      <p class="nota">Úsalo si vas a cambiar de celular o si cambiaste la clave. Tus datos siguen seguros en tu hoja de Google.</p></div>`;
+      <p class="nota">Úsalo si vas a cambiar de celular o si cambiaste la clave. Tus datos siguen seguros en tu hoja de Google.${sync.cola.length ? ` <b>Ojo: hay ${sync.cola.length} cambio${sync.cola.length > 1 ? 's' : ''} que todavía no subieron y se perderían.</b>` : ''}</p></div>`;
   $('#vista').innerHTML = h;
 }
 
@@ -949,11 +1047,188 @@ function vMas() {
     ${it('notas', '📝', 'Notas', 'Pagos futuros y recordatorios', nn)}
     ${it('tarjetas', '💳', 'Tarjetas', 'Crédito libre y cuotas', nq)}
     ${it('programados', '🗓️', 'Programados', 'Sueldo y pagos fijos', 0)}
+    ${it('salud', '🩺', 'Salud financiera', 'Deudas, gastos fijos y 50/30/20', 0)}
     ${it('revisar', '✉️', 'Por revisar', 'Correos sin reconocer', np)}
     ${it('ajustes', '⚙️', 'Ajustes', 'Cuentas, categorías, tema', 0)}
   </div>`;
 }
 const volverMas = () => `<button class="volver" data-act="tab" data-tab="mas">‹ Más</button>`;
+
+/* ============ Salud financiera (solo análisis: no cambia movimientos ni saldos) ============ */
+const SALUD_DEFAULT = {
+  ingreso: ['salario'],
+  recurrentes: ['comida', 'servicios'],
+  deuda: [],
+  necesidades: ['super', 'servicios', 'transporte', 'salud', 'seguros', 'mascotas'],
+  gustos: ['comida', 'suscripciones', 'compras', 'ocio', 'personas', 'otros-gasto']
+};
+const GRUPOS_SALUD = {
+  ingreso: { t: 'Ingreso (base de todo)', tipo: 'Ingreso', ayuda: 'Ingresos que cuentan como tu sueldo. Todo se compara contra esto.' },
+  recurrentes: { t: 'Pagos recurrentes', tipo: 'Gasto', ayuda: 'Gastos que se repiten cada mes.' },
+  deuda: { t: 'Pagos de deuda', tipo: 'Gasto', ayuda: 'Además de tus compras a cuotas (Tarjetas), suma los gastos con estas etiquetas: préstamos, abonos, etc.' },
+  necesidades: { t: 'Necesidades (50 %)', tipo: 'Gasto', ayuda: 'Lo básico: comida del súper, servicios, transporte, salud…' },
+  gustos: { t: 'Gustos (30 %)', tipo: 'Gasto', ayuda: 'Lo prescindible: salir a comer, suscripciones, compras, ocio…' }
+};
+const COLORES_503020 = { claro: ['#8E4A86', '#E35F55', '#3E9A63'], amoled: ['#A88AE6', '#C94A44', '#52B676'] };
+function confSalud() {
+  const s = (st.d.config && st.d.config.salud) || {};
+  const out = {};
+  Object.keys(SALUD_DEFAULT).forEach(k => { out[k] = Array.isArray(s[k]) ? s[k] : SALUD_DEFAULT[k]; });
+  return out;
+}
+const porc = (a, b) => b > 0 ? a / b * 100 : 0;
+const fmtPct = v => (Math.round(v * 10) / 10).toLocaleString('es-CR', { maximumFractionDigits: 1 }) + ' %';
+
+/** Suma de un período: meses = lista 'yyyy-MM'. Devuelve promedios mensuales. */
+function datosSalud(meses, cf) {
+  const set = k => new Set(cf[k]);
+  const S = { ingreso: set('ingreso'), recurrentes: set('recurrentes'), deuda: set('deuda'), necesidades: set('necesidades'), gustos: set('gustos') };
+  const r = { ingreso: 0, recurrentes: 0, deudaTags: 0, necesidades: 0, gustos: 0, sinRubro: 0, gastos: 0, sinRubroCats: {} };
+  const en = new Set(meses);
+  st.d.movimientos.forEach(m => {
+    if (!en.has(String(m.fecha).slice(0, 7))) return;
+    const v = enCRC(m), c = m.categoria || '';
+    if (m.tipo === 'Ingreso') { if (S.ingreso.has(c)) r.ingreso += v; return; }
+    if (m.tipo !== 'Gasto') return;
+    r.gastos += v;
+    if (S.recurrentes.has(c)) r.recurrentes += v;
+    if (S.deuda.has(c)) r.deudaTags += v;
+    if (S.necesidades.has(c)) r.necesidades += v;
+    else if (S.gustos.has(c)) r.gustos += v;
+    else { r.sinRubro += v; r.sinRubroCats[c] = (r.sinRubroCats[c] || 0) + v; }
+  });
+  const n = meses.length;
+  ['ingreso', 'recurrentes', 'deudaTags', 'necesidades', 'gustos', 'sinRubro', 'gastos'].forEach(k => { r[k] /= n; });
+  Object.keys(r.sinRubroCats).forEach(k => { r.sinRubroCats[k] /= n; });
+  // cuotas mensuales de compras a plazos que siguen activas
+  r.cuotas = (st.d.cuotas || []).reduce((s, q) => { const x = calcCuota(q); return x.proxima ? s + conv(x.c, q.moneda, 'CRC') : s; }, 0);
+  r.deudaMes = r.cuotas + r.deudaTags;
+  r.deudaTarjetas = st.d.cuentas.filter(c => activa(c) && esCredito(c)).reduce((s, c) => s + Math.max(0, conv(saldo(c), c.moneda, 'CRC')), 0);
+  r.ahorro = r.ingreso - r.necesidades - r.gustos - r.sinRubro;
+  return r;
+}
+
+/** Estado con ícono + texto (nunca solo color) */
+function chipEstado(nivel, txt) {
+  const m = { bien: ['✅', 'var(--green)'], ojo: ['⚠️', 'var(--ambar)'], mal: ['🔴', 'var(--red)'] }[nivel];
+  return `<span class="estado-salud" style="--c:${m[1]}">${m[0]} ${esc(txt)}</span>`;
+}
+function chipsEtiquetas(grupo, cf) {
+  const ids = cf[grupo];
+  const h = ids.length ? ids.map(id => { const c = st.cats[id]; return `<span class="tag-salud">${c ? esc(c.emoji) + ' ' + esc(c.nombre) : esc(id)}</span>`; }).join('')
+    : `<span class="tag-salud vacio-tag">Ninguna</span>`;
+  return `<div class="tags-salud">${h}<button class="tag-salud editar" data-act="editSalud" data-id="${grupo}">✏️ Editar</button></div>`;
+}
+
+function vSalud() {
+  st.periodoSalud = st.periodoSalud || 1;
+  const cf = confSalud();
+  const meses = []; for (let k = st.periodoSalud - 1; k >= 0; k--) meses.push(moverMes(st.mes, -k));
+  const r = datosSalud(meses, cf);
+  const actual = meses.includes(hoyISO().slice(0, 7));
+  const prom = st.periodoSalud > 1 ? ' (promedio por mes)' : '';
+  let h = volverMas() + navMes();
+  h += `<div class="seg" style="margin-bottom:10px">${[[1, 'Este mes'], [3, '3 meses'], [6, '6 meses']].map(([v, t]) =>
+    `<button type="button" data-act="periodoSalud" data-v="${v}" class="${st.periodoSalud === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  h += `<p class="nota" style="margin:0 0 12px">Solo es un análisis: no cambia tus movimientos ni tus saldos.${actual ? ' El mes actual todavía está en curso.' : ''}</p>`;
+
+  h += `<div class="card"><h3>Ingreso de referencia</h3><div class="hero-num">${money(r.ingreso)}<small>${prom || ' en el mes'}</small></div>${chipsEtiquetas('ingreso', cf)}</div>`;
+  if (r.ingreso <= 0) {
+    h += `<div class="card"><div class="vacio"><div class="e">🩺</div>No hay ingresos con estas etiquetas en este período, así que no puedo calcular los porcentajes.<br><small>Prueba con 3 o 6 meses, o cambia las etiquetas de ingreso.</small></div></div>`;
+    $('#vista').innerHTML = h; return;
+  }
+
+  // 1. Deuda vs ingresos
+  const dti = porc(r.deudaMes, r.ingreso);
+  const nDti = dti < 20 ? ['bien', 'Saludable'] : dti <= 36 ? ['ojo', 'Atención'] : ['mal', 'Alta'];
+  h += `<div class="card"><h3>Deuda vs ingresos ${chipEstado(...nDti)}</h3>
+    <div class="hero-num">${fmtPct(dti)}<small>de tu ingreso se va en pagar deudas</small></div>
+    ${medidor(dti, [20, 36], 60)}
+    <div class="historial-item"><span>Cuotas de compras a plazos activas</span><b>${money(r.cuotas)}</b></div>
+    <div class="historial-item"><span>Otros pagos de deuda (etiquetas)</span><b>${money(r.deudaTags)}</b></div>
+    <div class="historial-item"><span>Deuda de tarjetas hoy<small>${r.ingreso > 0 ? 'equivale a ' + fmtPct(porc(r.deudaTarjetas, r.ingreso)) + ' de un mes de ingreso' : ''}</small></span><b>${money(r.deudaTarjetas)}</b></div>
+    ${chipsEtiquetas('deuda', cf)}
+    <p class="nota">Menos de 20 % es saludable; de 20 a 36 % pide atención; más de 36 % es alto. Cuenta lo que pagas cada mes por deudas, no lo que gastas con la tarjeta.</p></div>`;
+
+  // 2. Pagos recurrentes vs ingresos
+  const rec = porc(r.recurrentes, r.ingreso);
+  const nRec = rec < 35 ? ['bien', 'Holgado'] : rec <= 50 ? ['ojo', 'Atención'] : ['mal', 'Pesado'];
+  h += `<div class="card"><h3>Pagos recurrentes vs ingresos ${chipEstado(...nRec)}</h3>
+    <div class="hero-num">${fmtPct(rec)}<small>${money(r.recurrentes)} de ${money(r.ingreso)}${prom}</small></div>
+    ${medidor(rec, [35, 50], 80)}
+    <div class="barras" style="height:150px;margin-top:10px"><canvas id="cRecurrentes"></canvas></div>
+    ${chipsEtiquetas('recurrentes', cf)}</div>`;
+
+  // 3. Regla 50/30/20
+  const pal = COLORES_503020[document.documentElement.dataset.tema === 'amoled' ? 'amoled' : 'claro'];
+  const pN = porc(r.necesidades, r.ingreso), pG = porc(r.gustos, r.ingreso), pS = porc(r.sinRubro, r.ingreso), pA = porc(r.ahorro, r.ingreso);
+  const fila = (nombre, color, real, meta, esAhorro) => {
+    const dif = real - meta;
+    const ok = esAhorro ? dif >= 0 : dif <= 0;
+    const txt = esAhorro ? (ok ? `Cumple (+${fmtPct(dif)})` : `Faltan ${fmtPct(-dif)}`) : (ok ? `Cumple (${fmtPct(-dif)} de margen)` : `Te pasas ${fmtPct(dif)}`);
+    const ancho = Math.max(0, Math.min(100, real));
+    return `<div class="regla-fila">
+      <div class="regla-top"><span><i style="background:${color}"></i>${nombre}</span><b>${fmtPct(real)} <small>/ ${meta} %</small></b></div>
+      <div class="regla-barra"><i style="width:${ancho}%;background:${color}"></i><span class="meta" style="left:${meta}%"></span></div>
+      <div class="regla-txt">${ok ? '✅' : esAhorro ? '⚠️' : '🔴'} ${txt}</div></div>`;
+  };
+  const cumple = pN <= 50 && pG <= 30 && pA >= 20;
+  h += `<div class="card"><h3>Regla 50 / 30 / 20 ${cumple ? chipEstado('bien', 'Se cumple') : chipEstado('ojo', 'No se cumple')}</h3>
+    ${fila('Necesidades', pal[0], pN, 50)}
+    ${fila('Gustos', pal[1], pG, 30)}
+    ${fila('Ahorro o deudas', pal[2], pA, 20, true)}
+    ${r.sinRubro > 0 ? `<div class="aviso-mini">🏷️ ${money(r.sinRubro)} (${fmtPct(pS)}) en gastos sin rubro: ${Object.keys(r.sinRubroCats).map(id => esc((st.cats[id] || {}).nombre || 'Sin categoría')).join(', ')}. Cuentan como gasto, pero no en necesidades ni gustos. Agrégalos abajo.</div>` : ''}
+    <p class="nota">"Ahorro o deudas" es lo que te queda del ingreso después de todos tus gastos (incluye lo que mandaste a ahorro, a XTB o a pagar deudas).</p>
+    <div class="barras" style="height:190px;margin-top:6px"><canvas id="c503020"></canvas></div>
+    <div class="ley-flujo" style="justify-content:center;margin-top:6px"><span><i style="background:${pal[0]}"></i>Necesidades</span><span><i style="background:${pal[1]}"></i>Gustos</span><span><i style="background:${pal[2]}"></i>Ahorro</span></div>
+    <h3 style="margin-top:14px;font-size:14px">Necesidades</h3>${chipsEtiquetas('necesidades', cf)}
+    <h3 style="margin-top:10px;font-size:14px">Gustos</h3>${chipsEtiquetas('gustos', cf)}</div>`;
+  $('#vista').innerHTML = h;
+  if (!window.Chart) return;
+
+  // Tendencia: últimos 6 meses, mes por mes
+  const p = paleta();
+  const seis = []; for (let k = 5; k >= 0; k--) seis.push(moverMes(st.mes, -k));
+  const porMes = seis.map(ym => datosSalud([ym], cf));
+  const etiquetas = seis.map(ym => MESES[Number(ym.slice(5)) - 1].slice(0, 3));
+  const ejeY = { grid: { color: p.grid }, border: { display: false }, ticks: { color: p.muted, maxTicksLimit: 4, callback: v => v + ' %' } };
+  const recData = porMes.map(x => x.ingreso > 0 ? Math.round(porc(x.recurrentes, x.ingreso) * 10) / 10 : null);
+  st.charts.push(new Chart($('#cRecurrentes'), {
+    type: 'line',
+    data: { labels: etiquetas, datasets: [{ label: 'Recurrentes', data: recData, borderColor: p.accent, backgroundColor: degradado(p.accent, .25), fill: true, tension: .3,
+      borderWidth: 2, pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: p.accent, pointBorderColor: p.card, pointBorderWidth: 2, spanGaps: true }] },
+    options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => ' ' + fmtPct(x.raw) + ' del ingreso' } } },
+      scales: { x: { grid: { display: false }, ticks: { color: p.muted } }, y: Object.assign({ beginAtZero: true }, ejeY) } }
+  }));
+  const serie = (k, i, lbl) => ({ label: lbl, data: porMes.map(x => x.ingreso > 0 ? Math.max(0, Math.round(porc(k === 'ahorro' ? x.ahorro : x[k], x.ingreso) * 10) / 10) : null),
+    backgroundColor: pal[i], borderColor: p.card, borderWidth: { top: 2 }, borderSkipped: false, borderRadius: 4, maxBarThickness: 26 });
+  st.charts.push(new Chart($('#c503020'), {
+    type: 'bar',
+    data: { labels: etiquetas, datasets: [serie('necesidades', 0, 'Necesidades'), serie('gustos', 1, 'Gustos'), serie('ahorro', 2, 'Ahorro')] },
+    options: { maintainAspectRatio: false, interaction: { mode: 'index', intersect: false },
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: x => ' ' + x.dataset.label + ': ' + (x.raw == null ? 'sin ingreso' : fmtPct(x.raw)) } } },
+      scales: { x: { stacked: true, grid: { display: false }, ticks: { color: p.muted } }, y: Object.assign({ stacked: true, beginAtZero: true }, ejeY) } }
+  }));
+}
+
+/** Barra con zonas: verde hasta a, amarillo hasta b, rojo después */
+function medidor(v, [a, b], max) {
+  const pos = x => Math.min(100, x / max * 100);
+  return `<div class="medidor"><div class="zonas"><i style="width:${pos(a)}%;background:var(--green)"></i><i style="width:${pos(b) - pos(a)}%;background:var(--ambar)"></i><i style="flex:1;background:var(--red)"></i></div>
+    <span class="aguja" style="left:${pos(v)}%"></span><div class="marcas"><span style="left:${pos(a)}%">${a} %</span><span style="left:${pos(b)}%">${b} %</span></div></div>`;
+}
+
+function formSalud(grupo) {
+  const g = GRUPOS_SALUD[grupo], cf = confSalud();
+  const sel = new Set(cf[grupo]);
+  const cats = st.d.categorias.filter(c => c.tipo === g.tipo || !c.tipo);
+  abrirSheet(`<h2>${esc(g.t)}</h2><p class="nota" style="margin-top:0">${esc(g.ayuda)} Toca para agregar o quitar etiquetas.</p>
+    <div class="cat-pick multi" id="sCats">${cats.map(c => `<button type="button" data-cat="${esc(c.id)}" class="${sel.has(c.id) ? 'on' : ''}"><span class="em">${esc(c.emoji)}</span>${esc(c.nombre)}</button>`).join('')}</div>
+    <button class="btn pri" data-act="guardarSalud" data-id="${grupo}">Guardar</button>
+    <button class="btn" data-act="restaurarSalud" data-id="${grupo}">Volver a las etiquetas de fábrica</button>`);
+  $('#sCats').addEventListener('click', e => { const b = e.target.closest('button'); if (b) b.classList.toggle('on'); });
+}
 
 /* ============ Tarjetas y cuotas ============ */
 function calcCuota(q) {
@@ -997,6 +1272,18 @@ function itemCuota(q) {
     <div class="m">${estado}${r.proxima ? ` · faltan ${money(r.restante, q.moneda)}` : ''}</div></button>`;
 }
 
+/** Próximo día de pago de una tarjeta (día configurable en la cuenta; por defecto el 15). */
+function pagoTarjeta(c) {
+  const dia = Math.min(31, Math.max(1, Number(c.diaPago) || 15));
+  const hoy = hoyISO().slice(0, 10), [y, m, d] = hoy.split('-').map(Number);
+  const fechaDe = (yy, mm) => { const max = new Date(yy, mm, 0).getDate(); return yy + '-' + String(mm).padStart(2, '0') + '-' + String(Math.min(dia, max)).padStart(2, '0'); };
+  let f = fechaDe(y, m);
+  if (f < hoy) f = m === 12 ? fechaDe(y + 1, 1) : fechaDe(y, m + 1);
+  const dias = diasEntre(hoy, f);
+  const texto = dias === 0 ? 'hoy' : dias === 1 ? 'mañana' : `en ${dias} días`;
+  return { dia, fecha: f, dias, texto };
+}
+
 function vTarjetas() {
   const tarjetas = st.d.cuentas.filter(c => esCredito(c) && activa(c));
   let h = volverMas();
@@ -1016,6 +1303,8 @@ function vTarjetas() {
     const intereses = activas.reduce((s, q) => s + conv(calcCuota(q).interesRestante, q.moneda, c.moneda), 0);
 
     h += `<div class="card"><h3>${esc(c.nombre)} <a data-act="editCuenta" data-id="${esc(c.id)}">Editar</a></h3>`;
+    const pg = pagoTarjeta(c);
+    h += `<div class="dias-pago ${pg.dias <= 3 ? 'pronto' : ''}"><b>${pg.dias === 0 ? '¡Hoy!' : pg.dias}</b><span>${pg.dias === 0 ? 'Hoy es el día de pagar la tarjeta' : `día${pg.dias === 1 ? '' : 's'} para pagar la tarjeta`}<small>Día de pago: ${fechaBonita(pg.fecha)}</small></span></div>`;
     if (lim) {
       h += `<div class="gauge-wrap"><div class="gauge"><canvas id="g-${esc(c.id)}"></canvas><div class="centro"><b>${Math.max(0, Math.round(100 - uso))}%</b><small>libre</small></div></div>
         <div style="flex:1"><div class="stats" style="grid-template-columns:1fr;margin:0">
@@ -1398,13 +1687,18 @@ function abrirSheet(html) {
   $('#sheet').scrollTop = 0;
   $('#sheet').classList.add('on'); $('#sheetBg').classList.add('on');
 }
-function cerrarSheet() { $('#sheet').classList.remove('on'); $('#sheetBg').classList.remove('on'); }
+function cerrarSheet() {
+  $('#sheet').classList.remove('on'); $('#sheetBg').classList.remove('on');
+  if (st.renderPendiente && st.d) { st.renderPendiente = false; const y = window.scrollY; render(); window.scrollTo(0, y); } // llegaron datos nuevos mientras estaba abierto
+}
 $('#sheetBg').addEventListener('click', cerrarSheet);
 
 function opcionesCuentas(sel, permitirVacio) {
   return (permitirVacio ? `<option value="">— Sin cuenta —</option>` : '') +
     st.d.cuentas.filter(c => activa(c) || c.id === sel).map(c => `<option value="${esc(c.id)}" ${c.id === sel ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('');
 }
+const CAT_PAGO_TARJETA = 'pago-tarjeta';
+const hayCats = tipo => st.d.categorias.some(c => c.tipo === tipo);
 function pickerCats(tipo, sel) {
   return st.d.categorias.filter(c => c.tipo === tipo).map(c =>
     `<button type="button" data-cat="${esc(c.id)}" class="${c.id === sel ? 'on' : ''}"><span class="em">${esc(c.emoji)}</span>${esc(c.nombre)}</button>`).join('');
@@ -1438,8 +1732,11 @@ function formMov(m, preset) {
   const pintarChecks = () => {
     let c = '';
     const desc = $('#fDesc').value.trim();
-    if (!nuevo && m.origen === 'Correo' && estado.categoria && estado.categoria !== m.categoria && desc && estado.tipo !== 'Transferencia')
-      c += `<label class="check"><input type="checkbox" id="fRecCat" checked><span>Usar siempre <b>${esc((st.cats[estado.categoria] || {}).nombre)}</b> para «${esc(desc)}»</span></label>`;
+    if (!nuevo && m.origen === 'Correo' && estado.categoria && estado.categoria !== m.categoria && desc && estado.tipo !== 'Transferencia') {
+      // si la descripción es genérica (ej. todos los SINPE), no marcar por defecto: cambiaría muchos movimientos
+      const k = fichas(desc), otros = st.d.movimientos.filter(x => x.id !== m.id && fichas(x.descripcion) === k && x.categoria !== estado.categoria).length;
+      c += `<label class="check"><input type="checkbox" id="fRecCat" ${otros > 3 ? '' : 'checked'}><span>Usar siempre <b>${esc((st.cats[estado.categoria] || {}).nombre)}</b> para «${esc(desc)}»${otros ? `<small style="display:block;color:var(--muted)">También cambiaría ${otros} movimiento${otros > 1 ? 's' : ''} con la misma descripción.</small>` : ''}</span></label>`;
+    }
     if (m.identificador && $('#fCuenta').value && $('#fCuenta').value !== m.cuenta)
       c += `<label class="check"><input type="checkbox" id="fRecCuenta" checked><span>Todo lo que llegue con terminación <b>•••${esc(m.identificador)}</b> va a <b>${esc((st.cuentas[$('#fCuenta').value] || {}).nombre)}</b></span></label>`;
     $('#fChecks').innerHTML = c;
@@ -1448,13 +1745,22 @@ function formMov(m, preset) {
     const b = e.target.closest('button'); if (!b) return;
     estado.tipo = b.dataset.t;
     $('#fTipo').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-    $('#fCatWrap').style.display = estado.tipo === 'Transferencia' ? 'none' : '';
     $('#fDestWrap').style.display = estado.tipo === 'Transferencia' ? '' : 'none';
     $('#fCuentaLbl').textContent = estado.tipo === 'Transferencia' ? 'Desde' : 'Cuenta';
-    if (estado.tipo !== 'Transferencia') { estado.categoria = ''; $('#fCats').innerHTML = pickerCats(estado.tipo, ''); }
+    estado.categoria = ''; $('#fCats').innerHTML = pickerCats(estado.tipo, '');
+    $('#fCatWrap').style.display = estado.tipo === 'Transferencia' && !hayCats('Transferencia') ? 'none' : '';
+    sugerirPagoTarjeta();
     pintarChecks();
   });
-  $('#fCatWrap').style.display = f.tipo === 'Transferencia' ? 'none' : '';
+  // Transferencia hacia una tarjeta de crédito → "Pago de tarjeta de crédito"
+  const sugerirPagoTarjeta = () => {
+    if (estado.tipo !== 'Transferencia' || estado.categoria || !st.cats[CAT_PAGO_TARJETA] || !esCredito(st.cuentas[$('#fDest').value])) return;
+    estado.categoria = CAT_PAGO_TARJETA;
+    $('#fCats').querySelectorAll('button').forEach(x => x.classList.toggle('on', x.dataset.cat === CAT_PAGO_TARJETA));
+  };
+  $('#fDest').addEventListener('change', sugerirPagoTarjeta);
+  $('#fCatWrap').style.display = f.tipo === 'Transferencia' && !hayCats('Transferencia') ? 'none' : '';
+  sugerirPagoTarjeta();
   $('#fCats').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     estado.categoria = b.dataset.cat;
@@ -1567,7 +1873,8 @@ function formCuenta(c) {
     <div class="fila2"><label class="campo"><span>Tipo</span><select id="cTipo">${['Débito', 'Crédito', 'Ahorro', 'Efectivo'].map(x => `<option ${x === c.tipo ? 'selected' : ''}>${x}</option>`).join('')}</select></label>
       <label class="campo"><span>Moneda</span><select id="cMoneda"><option value="CRC" ${c.moneda !== 'USD' ? 'selected' : ''}>₡ Colones</option><option value="USD" ${c.moneda === 'USD' ? 'selected' : ''}>$ Dólares</option></select></label></div>
     <label class="campo"><span>Terminaciones (últimos 4 dígitos, separadas por coma)</span><input id="cIdent" inputmode="numeric" value="${esc(c.identificadores)}" placeholder="Ej: 0356, 4688"></label>
-    <label class="campo" id="cLimWrap" style="${c.tipo === 'Crédito' ? '' : 'display:none'}"><span>Límite de crédito</span><input id="cLimite" type="number" inputmode="decimal" step="0.01" value="${esc(c.limite || '')}" placeholder="Ej: 1500000"></label>
+    <div class="fila2" id="cLimWrap" style="${c.tipo === 'Crédito' ? '' : 'display:none'}"><label class="campo"><span>Límite de crédito</span><input id="cLimite" type="number" inputmode="decimal" step="0.01" value="${esc(c.limite || '')}" placeholder="Ej: 1500000"></label>
+      <label class="campo"><span>Día en que la pagas</span><input id="cDiaPago" type="number" inputmode="numeric" min="1" max="31" value="${esc(c.diaPago || 15)}"></label></div>
     <label class="campo"><span>${esCredito(c) ? 'Deuda actual real' : 'Saldo actual real'} (la app ajusta el saldo inicial para que cuadre)</span>
       <input id="cSaldo" type="number" inputmode="decimal" step="0.01" value="${Math.round(actual * 100) / 100}"></label>
     <label class="campo" style="margin-bottom:6px"><span>Color</span></label>${selectorColor(c.color)}
@@ -1581,7 +1888,8 @@ function formCuenta(c) {
     const inicial = (Number(c.saldoInicial) || 0) + (real - actual);
     return { id: c.id, nombre: $('#cNombre').value.trim() || 'Cuenta', tipo: $('#cTipo').value, moneda: $('#cMoneda').value,
       identificadores: $('#cIdent').value.split(/[^0-9]+/).filter(Boolean).join(', '), saldoInicial: Math.round(inicial * 100) / 100,
-      color: estado.color, activa: $('#cActiva').checked, limite: $('#cTipo').value === 'Crédito' ? $('#cLimite').value : '' };
+      color: estado.color, activa: $('#cActiva').checked, limite: $('#cTipo').value === 'Crédito' ? $('#cLimite').value : '',
+      diaPago: $('#cTipo').value === 'Crédito' ? Math.min(31, Math.max(1, Number($('#cDiaPago').value) || 15)) : '' };
   };
 }
 
@@ -1593,7 +1901,7 @@ function formCat(c) {
   let h = `<h2>${nuevo ? 'Nueva categoría' : esc(c.emoji + ' ' + c.nombre)}</h2>
     <div class="fila2"><label class="campo" style="flex:0 0 74px"><span>Emoji</span><input id="kEmoji" value="${esc(c.emoji)}" style="text-align:center;font-size:20px"></label>
       <label class="campo"><span>Nombre</span><input id="kNombre" value="${esc(c.nombre)}"></label></div>
-    <label class="campo"><span>Tipo</span><select id="kTipo"><option ${c.tipo === 'Gasto' ? 'selected' : ''}>Gasto</option><option ${c.tipo === 'Ingreso' ? 'selected' : ''}>Ingreso</option></select></label>
+    <label class="campo"><span>Tipo</span><select id="kTipo"><option ${c.tipo === 'Gasto' ? 'selected' : ''}>Gasto</option><option ${c.tipo === 'Ingreso' ? 'selected' : ''}>Ingreso</option><option ${c.tipo === 'Transferencia' ? 'selected' : ''}>Transferencia</option></select></label>
     <label class="campo"><span>Palabras clave del comercio (separadas por coma)</span><textarea id="kPal" rows="3">${esc(c.palabras)}</textarea></label>
     <label class="campo" style="margin-bottom:6px"><span>Color</span></label>${selectorColor(c.color)}
     <button class="btn pri" data-act="guardarCat">Guardar</button>`;
@@ -1602,14 +1910,402 @@ function formCat(c) {
   formCat.leer = () => ({ id: c.id, nombre: $('#kNombre').value.trim() || 'Categoría', tipo: $('#kTipo').value, emoji: $('#kEmoji').value.trim() || '🏷️', color: estado.color, palabras: $('#kPal').value });
 }
 
+/* ============ Sincronización ============
+ * Como Anki: todo se guarda AL INSTANTE en este celular y se sube a la hoja en
+ * segundo plano. Se sincroniza al abrir, al salir de la app, con el botón ⟳ y
+ * cada vez que guardas algo. Si no hay internet, los cambios esperan en una cola
+ * y se reintentan solos. */
+const LS_COLA = 'misFinanzas.cola', LS_SYNC = 'misFinanzas.sync', LS_FALLIDOS = 'misFinanzas.fallidos';
+const TABLAS = ['cuentas', 'categorias', 'movimientos', 'programados', 'pendientes', 'activos', 'operaciones', 'avisosXtb',
+  'historialCartera', 'cuotas', 'notas', 'productos', 'comprasAlacena'];
+const TABLAS_REEMPLAZO = ['cuentas', 'categorias', 'movimientos', 'programados', 'activos', 'operaciones', 'cuotas', 'notas', 'productos', 'comprasAlacena'];
+const meta0 = lsGet(LS_SYNC) || {};
+const sync = {
+  cola: lsGet(LS_COLA) || [], fallidos: lsGet(LS_FALLIDOS) || [],
+  huella: meta0.huella || '', ultima: meta0.ultima || 0,
+  enCurso: null, timer: 0, intentos: 0, error: ''
+};
+const guardarCola = () => { lsSet(LS_COLA, sync.cola); lsSet(LS_FALLIDOS, sync.fallidos); };
+const guardarMeta = () => lsSet(LS_SYNC, { huella: sync.huella, ultima: sync.ultima });
+function guardarLocal() {
+  if (!st.d) return;
+  const c = Object.assign({}, st.d); delete c.sync; delete c.precios; delete c.pasados; delete c.respaldo; delete c.huella;
+  lsSet(LS_DATOS, c);
+}
+const nuevoId = () => 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+const clonar = o => JSON.parse(JSON.stringify(o));
+const ordenarMovs = d => d.movimientos.sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+
+/* ---- Cómo se ve cada cambio en este celular, sin esperar al script ---- */
+const fechaLocal = (v, hora) => { let f = String(v || '').replace(' ', 'T').trim(); if (!f) return ''; if (f.length === 10) f += 'T' + (hora || '12:00'); return f.slice(0, 16); };
+const absNum = v => Math.abs(Number(v)) || 0;
+const fichas = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().replace(/[^A-Z0-9]+/g, ' ').trim();
+const term4 = v => String(v || '').padStart(4, '0');
+function upsertLocal(lista, o) {
+  const i = lista.findIndex(x => x.id === o.id);
+  if (i >= 0) { lista[i] = Object.assign({}, lista[i], o); return false; }
+  lista.push(o); return true;
+}
+function quitarLocal(lista, id) { const i = lista.findIndex(x => x.id === id); if (i >= 0) lista.splice(i, 1); }
+function asegurar(d) { TABLAS.forEach(k => { if (!Array.isArray(d[k])) d[k] = []; }); d.config = d.config || {}; return d; }
+
+function movLocal(d, m, extra) {
+  const o = {
+    id: m.id, fecha: fechaLocal(m.fecha), tipo: m.tipo, monto: absNum(m.monto), moneda: m.moneda || 'CRC', cuenta: m.cuenta || '',
+    cuentaDestino: m.tipo === 'Transferencia' ? (m.cuentaDestino || '') : '', categoria: m.categoria || '',
+    descripcion: String(m.descripcion || '').trim(), nota: m.nota || ''
+  };
+  const previo = d.movimientos.find(x => x.id === o.id);
+  if (previo) Object.assign(previo, o);
+  else d.movimientos.push(Object.assign({ identificador: '', origen: 'Manual', referencia: 'MAN-' + o.id }, extra || {}, o));
+  if (m.recordarCategoria && o.categoria && o.descripcion) {
+    const k = fichas(o.descripcion);
+    d.movimientos.forEach(x => { if (fichas(x.descripcion) === k) x.categoria = o.categoria; });
+  }
+  if (m.recordarCuenta && o.cuenta && m.identificador) d.movimientos.forEach(x => { if (x.identificador !== '' && term4(x.identificador) === term4(m.identificador)) x.cuenta = o.cuenta; });
+}
+
+const LOCAL = {
+  guardarMovimiento(d, m) {
+    movLocal(d, m);
+    const n = m.notaId && d.notas.find(x => x.id === m.notaId); if (n) n.estado = 'Pagado';
+  },
+  eliminarMovimiento(d, id) { quitarLocal(d.movimientos, id); },
+  resolverPendiente(d, id, m) {
+    const p = d.pendientes.find(x => x.id === id);
+    movLocal(d, m, { origen: 'Correo', referencia: p ? 'CORREO-' + p.correo : '' });
+    quitarLocal(d.pendientes, id);
+  },
+  descartarPendiente(d, id) { quitarLocal(d.pendientes, id); },
+  guardarCuenta(d, c) {
+    const o = { id: c.id, nombre: c.nombre, tipo: c.tipo, identificadores: c.identificadores || '', moneda: c.moneda || 'CRC',
+      saldoInicial: Number(c.saldoInicial) || 0, color: c.color || '#9C8F84', activa: c.activa !== false, limite: Number(c.limite) || '', diaPago: Number(c.diaPago) || '' };
+    upsertLocal(d.cuentas, o);
+    String(o.identificadores).split(/[^0-9]+/).filter(Boolean).forEach(i =>
+      d.movimientos.forEach(x => { if (x.identificador !== '' && term4(x.identificador) === term4(i) && !x.cuenta) x.cuenta = o.id; }));
+  },
+  guardarCategoria(d, c) { upsertLocal(d.categorias, { id: c.id, nombre: c.nombre, tipo: c.tipo, emoji: c.emoji || '🏷️', color: c.color || '#9C8F84', palabras: c.palabras || '' }); },
+  guardarProgramado(d, p) {
+    const prox = String(p.proxima).slice(0, 10);
+    upsertLocal(d.programados, { id: p.id, descripcion: p.descripcion, tipo: p.tipo, monto: absNum(p.monto), moneda: p.moneda || 'CRC', cuenta: p.cuenta || '',
+      categoria: p.categoria || '', frecuencia: p.frecuencia || 'Mensual', dia: Number(prox.slice(8, 10)), proxima: prox + 'T12:00', activo: p.activo !== false });
+  },
+  eliminarProgramado(d, id) { quitarLocal(d.programados, id); },
+  guardarTipoCambio(d, v) { d.config.tipoCambio = Number(v) || d.config.tipoCambio; },
+  guardarTiposCambio(d, t) {
+    if (Number(t.crc) > 0) d.config.tipoCambio = Number(t.crc);
+    if (Number(t.eur) > 0) d.config.eur = Number(t.eur);
+    if (Number(t.gbp) > 0) d.config.gbp = Number(t.gbp);
+    d.config.autoFx = t.auto !== false;
+  },
+  guardarActivo(d, a) {
+    const o = { id: a.id, ticker: String(a.ticker || '').toUpperCase().trim(), nombre: a.nombre || a.ticker, tipo: a.tipo || 'ETF', emisor: a.emisor || '',
+      moneda: a.moneda || 'USD', color: a.color || '#9C8F84' };
+    if (a.yahoo) o.yahoo = a.yahoo;
+    if (a.google) o.google = a.google;
+    if (Number(a.precioManual) > 0) Object.assign(o, { precio: Number(a.precioManual), monedaPrecio: o.moneda, fuente: 'Manual', actualizado: hoyISO() });
+    upsertLocal(d.activos, o);
+  },
+  guardarOperacion(d, op, avisoId) {
+    upsertLocal(d.operaciones, { id: op.id, activo: op.activo, tipo: op.tipo === 'Venta' ? 'Venta' : 'Compra', fecha: String(op.fecha).slice(0, 10) + 'T12:00',
+      cantidad: absNum(op.cantidad), precio: absNum(op.precio), totalUSD: absNum(op.totalUSD), orden: op.orden ? String(op.orden) : '', nota: op.nota || '' });
+    if (avisoId) quitarLocal(d.avisosXtb, avisoId);
+  },
+  eliminarOperacion(d, id) { quitarLocal(d.operaciones, id); },
+  descartarAviso(d, id) { quitarLocal(d.avisosXtb, id); },
+  guardarCuota(d, q) {
+    upsertLocal(d.cuotas, { id: q.id, cuenta: q.cuenta || '', descripcion: String(q.descripcion || '').trim(), fechaCompra: fechaLocal(q.fechaCompra),
+      monto: absNum(q.monto), moneda: q.moneda || 'CRC', cuotas: Math.max(1, Math.round(Number(q.cuotas) || 1)), primera: fechaLocal(q.primera),
+      tasa: absNum(q.tasa), estado: q.estado || 'Activa',
+      fechaCancelacion: q.estado === 'Cancelada' ? fechaLocal(q.fechaCancelacion || hoyISO().slice(0, 10)) : '', nota: q.nota || '' });
+  },
+  eliminarCuota(d, id) { quitarLocal(d.cuotas, id); },
+  guardarNota(d, n) {
+    const o = { id: n.id, titulo: String(n.titulo || '').trim() || 'Nota', descripcion: n.descripcion || '', precio: Number(n.precio) > 0 ? Number(n.precio) : '',
+      moneda: n.moneda || 'CRC', cuenta: n.cuenta || '', recordatorio: n.recordatorio ? fechaLocal(n.recordatorio, '09:00') : '',
+      fotos: JSON.stringify(n.fotos || []), estado: n.estado || 'Pendiente' };
+    if (!d.notas.some(x => x.id === o.id)) o.creado = hoyISO();
+    upsertLocal(d.notas, o);
+  },
+  eliminarNota(d, id) { quitarLocal(d.notas, id); },
+  guardarProducto(d, p) {
+    upsertLocal(d.productos, { id: p.id, nombre: String(p.nombre || '').trim() || 'Producto', categoria: p.categoria || 'Alimento', unidad: p.unidad || 'uds',
+      emoji: p.emoji || '🛒', foto: p.foto ? JSON.stringify(p.foto) : '', nota: p.nota || '' });
+  },
+  eliminarProducto(d, id) { quitarLocal(d.productos, id); d.comprasAlacena = d.comprasAlacena.filter(c => c.producto !== id); },
+  guardarCompraAlacena(d, c) {
+    const prod = d.productos.find(p => p.id === c.producto);
+    const o = { id: c.id, producto: c.producto, fecha: fechaLocal(c.fecha), cantidad: absNum(c.cantidad) || 1, unidad: c.unidad || (prod && prod.unidad) || 'uds',
+      precio: absNum(c.precio), moneda: c.moneda || 'CRC', nota: c.nota || '' };
+    const nueva = !d.comprasAlacena.some(x => x.id === o.id);
+    if (c.anotarGasto && nueva && o.precio > 0 && c.movimientoId) {
+      const cat = (prod && prod.categoria === 'Mascotas' && d.categorias.find(k => /mascota/i.test(k.nombre))) || d.categorias.find(k => k.id === 'super') || {};
+      upsertLocal(d.movimientos, { id: c.movimientoId, fecha: o.fecha, tipo: 'Gasto', monto: o.precio, moneda: o.moneda, cuenta: c.cuenta || '', cuentaDestino: '',
+        categoria: cat.id || '', descripcion: prod ? prod.nombre : 'Alacena', identificador: '', origen: 'Manual', referencia: 'ALA-' + o.id, nota: o.nota || 'Alacena' });
+      o.movimiento = c.movimientoId;
+    }
+    upsertLocal(d.comprasAlacena, o);
+  },
+  eliminarCompraAlacena(d, id) {
+    const c = d.comprasAlacena.find(x => x.id === id);
+    if (c && c.movimiento) quitarLocal(d.movimientos, c.movimiento);
+    quitarLocal(d.comprasAlacena, id);
+  },
+  marcarAcabado(d, id, fecha) { const c = d.comprasAlacena.find(x => x.id === id); if (c) c.acabado = fecha ? fechaLocal(fecha) : ''; },
+  guardarSalud(d, cf) { d.config.salud = cf; }
+};
+
+/** Pone los IDs de las cosas nuevas aquí mismo, para que el cambio se pueda repetir sin duplicar. */
+function prepararIds(op) {
+  const a = op.args;
+  switch (op.fn) {
+    case 'guardarMovimiento': case 'guardarCuenta': case 'guardarCategoria': case 'guardarProgramado': case 'guardarCuota':
+    case 'guardarNota': case 'guardarProducto': case 'guardarOperacion':
+      a[0].id = a[0].id || nuevoId(); break;
+    case 'resolverPendiente': a[1].id = a[1].id || nuevoId(); break;
+    case 'guardarActivo': a[0].id = a[0].id || String(a[0].ticker || '').toLowerCase().trim().replace(/\W/g, '-') || nuevoId(); break;
+    case 'guardarCompraAlacena':
+      if (!a[0].id) { a[0].id = nuevoId(); if (a[0].anotarGasto) a[0].movimientoId = nuevoId(); }
+      break;
+  }
+}
+function aplicarOp(d, op) { asegurar(d); LOCAL[op.fn](d, ...clonar(op.args)); }
+
+/** Cambio automático (sin cerrar formularios ni mostrar mensajes). */
+function encolarSilencioso(fn, args) {
+  const op = { id: nuevoId(), fn, args: clonar(args), t: Date.now() };
+  prepararIds(op); aplicarOp(st.d, op);
+  sync.cola.push(op); guardarCola(); guardarLocal();
+  if ($('#sheet').classList.contains('on')) { indexar(st.d); st.renderPendiente = true; } else { const y = window.scrollY; cargar(st.d); window.scrollTo(0, y); }
+  programarSync(1500);
+}
+/** Crea la categoría "Pago de tarjeta de crédito" (para transferencias) si todavía no existe. */
+function asegurarCatPagoTarjeta() {
+  if (!st.d || st.d.categorias.some(c => c.id === CAT_PAGO_TARJETA)) return;
+  if (sync.cola.some(op => op.fn === 'guardarCategoria' && op.args[0].id === CAT_PAGO_TARJETA)) return;
+  encolarSilencioso('guardarCategoria', [{ id: CAT_PAGO_TARJETA, nombre: 'Pago de tarjeta de crédito', tipo: 'Transferencia', emoji: '💳', color: '#C25FA0', palabras: '' }]);
+}
+
+/** Guarda un cambio: se ve al instante y queda en la cola para subirlo. */
+function registrar(fn, args, msg, despues) {
+  const op = { id: nuevoId(), fn, args: clonar(args), t: Date.now() };
+  prepararIds(op);
+  aplicarOp(st.d, op);
+  sync.cola.push(op); guardarCola(); guardarLocal();
+  const y = window.scrollY; cargar(st.d); cerrarSheet(); window.scrollTo(0, y);   // te deja donde estabas
+  if (msg) toast(typeof msg === 'function' ? msg(st.d) : msg);
+  if (despues) setTimeout(() => despues(st.d, op), 280);
+  programarSync(1200);
+  return op;
+}
+
+/** Datos completos que llegan del script: se les vuelven a aplicar los cambios que aún no han subido. */
+function recibirDatos(d) {
+  d = asegurar(Object.assign({}, d));
+  ['sync', 'precios', 'pasados', 'respaldo', 'huella'].forEach(k => delete d[k]);
+  sync.cola.forEach(op => { try { aplicarOp(d, op); } catch (e) { console.warn('No se pudo reaplicar', op, e); } });
+  ordenarMovs(d);
+  const igual = st.d && JSON.stringify(d) === JSON.stringify(st.d);
+  st.d = d; guardarLocal();
+  if (igual) return;
+  if ($('#sheet').classList.contains('on')) { indexar(d); st.renderPendiente = true; return; } // no redibujar debajo de un formulario abierto
+  const y = window.scrollY; cargar(d); window.scrollTo(0, y);
+}
+
+function programarSync(ms) { clearTimeout(sync.timer); sync.timer = setTimeout(() => sincronizarAhora().catch(() => {}), ms); }
+
+/** opc: { correos: revisar Gmail también, completo: descargar todo aunque nada haya cambiado, salida: el usuario está saliendo de la app } */
+async function sincronizarAhora(opc = {}) {
+  if (!lsGet(LS_CFG)) return null;
+  if (sync.enCurso) { try { await sync.enCurso; } catch (e) { } return sincronizarAhora(opc); }
+  clearTimeout(sync.timer);
+  const lote = sync.cola.slice(0, 150);
+  sync.enCurso = (async () => {
+    llamar.keepalive = !!opc.salida;   // al salir de la app, el envío sigue aunque Android la congele
+    try {
+      const r = await api('sincronizarCambios', lote.map(({ id, fn, args }) => ({ id, fn, args })),
+        { correos: !!opc.correos, huella: opc.completo || !st.d ? '' : sync.huella });
+      procesarRespuesta(lote, r);
+      sync.intentos = 0; sync.error = ''; sync.ultima = Date.now(); guardarMeta();
+      if (sync.cola.some(op => !op.fallos)) programarSync(400);        // llegaron más cambios mientras tanto
+      else if (sync.cola.length) programarSync(30000);                  // reintento de lo que dio error
+      return r;
+    } catch (e) {
+      sync.intentos++;
+      sync.error = /Acción no permitida/.test(e.message) ? 'Falta publicar la versión nueva del script (Code.gs)' : e.message;
+      if (sync.cola.length && !/Clave incorrecta/.test(e.message)) programarSync(Math.min(300000, 5000 * Math.pow(2, sync.intentos - 1)));
+      throw e;
+    } finally {
+      llamar.keepalive = false;
+      sync.enCurso = null; pintarEstado();
+    }
+  })();
+  pintarEstado();
+  return sync.enCurso;
+}
+
+function procesarRespuesta(lote, r) {
+  const res = {}; (r.resultados || []).forEach(x => { res[x.id] = x; });
+  const enviados = new Set(lote.map(o => o.id));
+  const nuevosFallidos = [];
+  sync.cola = sync.cola.filter(op => {
+    if (!enviados.has(op.id) || !res[op.id]) return true;
+    const x = res[op.id];
+    if (x.ok) { avisoTrasSync(op, x.extra); return false; }
+    op.fallos = (op.fallos || 0) + 1; op.error = x.error;
+    if (op.fallos >= 3) { nuevosFallidos.push(op); return false; }
+    return true;
+  });
+  if (nuevosFallidos.length) {
+    sync.fallidos.push(...nuevosFallidos);
+    toast('⚠️ No se pudo guardar: ' + describirOp(nuevosFallidos[0]) + ' · ' + nuevosFallidos[0].error);
+  }
+  guardarCola();
+  if (r.huella !== undefined) sync.huella = r.huella || '';
+  if (r.datos) recibirDatos(r.datos);
+}
+
+function avisoTrasSync(op, extra) {
+  if (op.fn === 'guardarProgramado' && extra && extra.pasados) toast(`🔄 ${extra.pasados} pagos pasados anotados`);
+}
+
+function describirOp(op) {
+  const a = op.args[0] || {}, b = op.args[1] || {};
+  const nombres = { guardarMovimiento: 'Movimiento', eliminarMovimiento: 'Borrar movimiento', resolverPendiente: 'Correo anotado', descartarPendiente: 'Descartar correo',
+    guardarCuenta: 'Cuenta', guardarCategoria: 'Categoría', guardarProgramado: 'Programado', eliminarProgramado: 'Borrar programado',
+    guardarTipoCambio: 'Tipo de cambio', guardarTiposCambio: 'Tipos de cambio', guardarActivo: 'Activo', guardarOperacion: 'Operación',
+    eliminarOperacion: 'Borrar operación', descartarAviso: 'Quitar aviso', guardarCuota: 'Cuota', eliminarCuota: 'Borrar cuota', guardarNota: 'Nota',
+    eliminarNota: 'Borrar nota', guardarProducto: 'Etiqueta', eliminarProducto: 'Borrar etiqueta', guardarCompraAlacena: 'Compra de alacena',
+    eliminarCompraAlacena: 'Borrar compra', marcarAcabado: 'Se acabó', guardarSalud: 'Etiquetas de salud financiera' };
+  const det = a.descripcion || a.nombre || a.titulo || a.ticker || b.descripcion || '';
+  const monto = a.monto ? ' ' + money(a.monto, a.moneda) : b.monto ? ' ' + money(b.monto, b.moneda) : '';
+  return (nombres[op.fn] || op.fn) + (det ? ': ' + det : '') + monto;
+}
+
+function haceCuanto(t) {
+  if (!t) return 'nunca';
+  const s = Math.round((Date.now() - t) / 1000);
+  if (s < 60) return 'hace un momento';
+  if (s < 3600) return 'hace ' + Math.round(s / 60) + ' min';
+  if (s < 86400) return 'hace ' + Math.round(s / 3600) + ' h';
+  return 'hace ' + Math.round(s / 86400) + ' d';
+}
+
+/** Estado en el encabezado: subtítulo + numerito en el botón ⟳ */
+function pintarEstado() {
+  const b = $('#btnSync'), sub = $('#subtitulo');
+  if (!b || !sub) return;
+  b.classList.toggle('girando', !!sync.enCurso);
+  const n = sync.cola.length, f = sync.fallidos.length;
+  let badge = b.querySelector('.badge');
+  if (!badge) { badge = document.createElement('span'); badge.className = 'badge'; b.appendChild(badge); }
+  badge.textContent = n + f; badge.style.display = n + f ? '' : 'none';
+  badge.classList.toggle('err', f > 0 || (n > 0 && !!sync.error));
+  if (!st.d || document.body.classList.contains('sin-config')) return;
+  const s = n === 1 ? '' : 's';
+  let t;
+  if (f) t = `⚠️ ${f} cambio${f === 1 ? '' : 's'} sin guardar · mira Ajustes`;
+  else if (n && sync.enCurso) t = `⏫ Guardando ${n} cambio${s}…`;
+  else if (n && sync.error) t = `📴 ${n} cambio${s} esperando · ${/conexi/i.test(sync.error) ? 'sin conexión' : 'se reintentará'}`;
+  else if (n) t = `⏳ ${n} cambio${s} por subir`;
+  else if (sync.enCurso) t = '⟳ Sincronizando…';
+  else if (sync.ultima) t = '✓ Al día · ' + haceCuanto(sync.ultima);
+  else t = 'Toca ⟳ para sincronizar';
+  sub.textContent = t;
+}
+setInterval(pintarEstado, 60000);
+
+/* Sincronizar al volver a la app y al salir de ella (como Anki) */
+document.addEventListener('visibilitychange', () => {
+  if (!lsGet(LS_CFG) || !st.d) return;
+  if (document.visibilityState === 'hidden') { if (sync.cola.length) sincronizarAhora({ salida: true }).catch(() => {}); }
+  else if (Date.now() - sync.ultima > 20000 || sync.cola.length) sincronizarAhora().catch(() => {});
+});
+window.addEventListener('online', () => { if (sync.cola.length) sincronizarAhora().catch(() => {}); });
+
+/** Botón ⟳: sube lo pendiente, revisa los correos y descarga todo. */
+async function sincronizarManual() {
+  try {
+    const r = await sincronizarAhora({ correos: true, completo: true });
+    if (!r) return;
+    const c = r.sync || {};
+    const malos = (r.resultados || []).filter(x => !x.ok).length;
+    toast(malos ? `⚠️ ${malos} cambio${malos > 1 ? 's' : ''} no se pudieron guardar, se reintentará` : c.ocupado ? 'Sincronizado ✓ (los correos se estaban revisando, intenta en un momento)'
+      : c.nuevos ? `✅ ${c.nuevos} movimiento${c.nuevos > 1 ? 's' : ''} nuevo${c.nuevos > 1 ? 's' : ''}` : 'Todo al día ✨');
+  } catch (e) { toast('⚠️ ' + (sync.error || e.message || 'No se pudo sincronizar')); }
+}
+
+/** Para acciones que necesitan al script en el momento (revisar 90 días, precios): primero sube lo pendiente. */
+async function llamarAlScript(fn, ...args) {
+  if (sync.cola.length) await sincronizarAhora();
+  const d = await api(fn, ...args);
+  recibirDatos(d);
+  return d;
+}
+
+/* ---- Reemplazo completo (como "Subir a AnkiWeb" / "Descargar de AnkiWeb") ---- */
+async function reemplazarDispositivo(b) {
+  b.disabled = true; b.textContent = 'Descargando…';
+  try {
+    if (sync.enCurso) { try { await sync.enCurso; } catch (e) { } }
+    const r = await api('sincronizarCambios', [], { huella: '' });
+    sync.cola = []; sync.fallidos = []; guardarCola();
+    sync.huella = r.huella || ''; sync.ultima = Date.now(); sync.error = ''; guardarMeta();
+    st.d = null; recibirDatos(r.datos);
+    toast('Este dispositivo ahora es igual a tu hoja ✓');
+  } catch (e) { toast('⚠️ ' + e.message); b.disabled = false; b.textContent = '⬇️ Reemplazar este dispositivo con la hoja'; }
+  pintarEstado();
+}
+
+async function reemplazarHojaConDispositivo(b) {
+  b.disabled = true; b.textContent = 'Subiendo… (puede tardar)';
+  try {
+    if (sync.enCurso) { try { await sync.enCurso; } catch (e) { } }
+    const incluidos = new Set(sync.cola.map(op => op.id).concat(sync.fallidos.map(op => op.id)));
+    const datos = {}; TABLAS_REEMPLAZO.forEach(k => { datos[k] = st.d[k] || []; });
+    const d = await api('reemplazarHoja', datos);
+    sync.cola = sync.cola.filter(op => !incluidos.has(op.id)); sync.fallidos = []; guardarCola();
+    sync.huella = d.huella || ''; sync.ultima = Date.now(); sync.error = ''; guardarMeta();
+    recibirDatos(d);
+    toast('Tu hoja ahora es igual a este dispositivo ✓' + (d.respaldo ? ' · respaldo en Drive' : ''));
+  } catch (e) { toast('⚠️ ' + e.message); b.disabled = false; b.textContent = '⬆️ Reemplazar la hoja con este dispositivo'; }
+  pintarEstado();
+}
+
+function tarjetaSync() {
+  const n = sync.cola.length, f = sync.fallidos;
+  let h = `<div class="card"><h3>Sincronización</h3>
+    <p class="nota" style="margin-top:0">Lo que guardas aparece al instante y se sube a tu hoja en segundo plano: al abrir la app, al salir, con el botón ⟳ y después de cada cambio. Sin internet, los cambios esperan aquí y se suben solos cuando vuelva la conexión.</p>
+    <div class="historial-item"><span>Última sincronización</span><b>${haceCuanto(sync.ultima)}</b></div>
+    <div class="historial-item"><span>Cambios por subir</span><b>${n}</b></div>
+    ${sync.error && n ? `<div class="historial-item"><span>Último error</span><b style="color:var(--red);text-align:right">${esc(sync.error)}</b></div>` : ''}
+    <button class="btn" data-act="syncAhora" style="margin-top:10px">⟳ Sincronizar ahora</button>`;
+  if (f.length) {
+    h += `<h3 style="margin-top:16px">No se pudieron guardar</h3>` + f.map((op, i) => `<div class="historial-item"><span>${esc(describirOp(op))}<small>${esc(op.error || '')}</small></span>
+      <span style="white-space:nowrap"><a data-act="reintentarFallido" data-k="${i}">Reintentar</a> · <a data-act="descartarFallido" data-k="${i}" style="color:var(--red)">Descartar</a></span></div>`).join('');
+  }
+  h += `<h3 style="margin-top:16px">Reemplazo completo</h3>
+    <button class="btn peligro" data-act="reemplazarDispositivo">⬇️ Reemplazar este dispositivo con la hoja</button>
+    <p class="nota">Borra la copia de este celular${n ? ` <b>y los ${n} cambios que no han subido</b>` : ''} y descarga todo de tu hoja de Google.</p>
+    <button class="btn peligro" data-act="reemplazarHoja">⬆️ Reemplazar la hoja con este dispositivo</button>
+    <p class="nota">Escribe en tu hoja exactamente lo que ves aquí (movimientos, cuentas, categorías, programados, inversiones, cuotas, notas y alacena). Lo que solo esté en la hoja se pierde. Antes se guarda una copia completa de la hoja en tu Google Drive.</p></div>`;
+  return h;
+}
+
 /* ============ Acciones ============ */
+/** Guardar: se ve al instante y se sube a la hoja en segundo plano. */
 async function ejecutar(fn, args, msg, boton, despues) {
+  if (LOCAL[fn]) {
+    try { registrar(fn, args, msg, despues); }
+    catch (e) { console.error(e); toast('⚠️ ' + (e && e.message ? e.message : 'Algo falló')); }
+    return;
+  }
+  // (respaldo) acciones que necesitan al script en el momento
   if (boton) { boton.disabled = true; boton.dataset.txt = boton.textContent; boton.textContent = 'Guardando…'; }
   try {
-    const previo = st.d;
-    const d = await api(fn, ...args);
-    cerrarSheet(); cargar(d); if (msg) toast(typeof msg === 'function' ? msg(d) : msg);
-    if (despues) setTimeout(() => despues(d, previo), 280);
+    const d = await llamarAlScript(fn, ...args);
+    cerrarSheet(); if (msg) toast(typeof msg === 'function' ? msg(d) : msg);
+    if (despues) setTimeout(() => despues(st.d), 280);
   } catch (e) {
     toast('⚠️ ' + (e && e.message ? e.message : 'Algo falló'));
     if (boton) { boton.disabled = false; boton.textContent = boton.dataset.txt; }
@@ -1621,16 +2317,15 @@ function confirmarBorrado(b, fn) {
   fn();
 }
 
-async function sincronizar(fn) {
-  const b = $('#btnSync'); if (b.classList.contains('girando')) return;
-  b.classList.add('girando');
+/** Volver a revisar los últimos 90 días de correos (Ajustes). */
+async function importarCorreos(b) {
+  b.disabled = true; const txt = b.textContent; b.textContent = 'Revisando correos…';
   try {
-    const d = await api(fn || 'sincronizar');
-    cargar(d);
+    const d = await llamarAlScript('importarHistorial');
     const r = d.sync || {};
     toast(r.ocupado ? 'Ya se estaba revisando, intenta en un momento' : r.nuevos ? `✅ ${r.nuevos} movimiento${r.nuevos > 1 ? 's' : ''} nuevo${r.nuevos > 1 ? 's' : ''}` : 'Todo al día ✨');
   } catch (e) { toast('⚠️ ' + (e && e.message ? e.message : 'No se pudo revisar')); }
-  b.classList.remove('girando');
+  b.disabled = false; b.textContent = txt;
 }
 
 document.addEventListener('click', e => {
@@ -1693,11 +2388,31 @@ document.addEventListener('click', e => {
     case 'descartarAviso': confirmarBorrado(b, () => ejecutar('descartarAviso', [id], 'Aviso quitado', b)); break;
     case 'actualizarPrecios': {
       b.disabled = true; b.textContent = 'Buscando…';
-      api('actualizarPrecios').then(d => { cargar(d); const p = d.precios || {}; toast(p.ok ? `Precios al día (${p.ok} de ${p.total}) ✓` : 'No encontré precios, intenta más tarde'); })
+      llamarAlScript('actualizarPrecios').then(d => { const p = d.precios || {}; toast(p.ok ? `Precios al día (${p.ok} de ${p.total}) ✓` : 'No encontré precios, intenta más tarde'); })
         .catch(e => { toast('⚠️ ' + e.message); b.disabled = false; b.textContent = '⟳ Precios'; });
       break;
     }
-    case 'importar': sincronizar('importarHistorial'); break;
+    case 'importar': importarCorreos(b); break;
+    case 'verCat': abrirCat(id); break;
+    case 'periodoSalud': st.periodoSalud = Number(b.dataset.v); render(); break;
+    case 'editSalud': formSalud(id); break;
+    case 'guardarSalud': case 'restaurarSalud': {
+      const cf = confSalud();
+      cf[id] = b.dataset.act === 'restaurarSalud' ? SALUD_DEFAULT[id].slice() : [...document.querySelectorAll('#sCats button.on')].map(x => x.dataset.cat);
+      // una etiqueta es necesidad o gusto, no las dos
+      const otro = { necesidades: 'gustos', gustos: 'necesidades' }[id];
+      if (otro) cf[otro] = cf[otro].filter(x => !cf[id].includes(x));
+      ejecutar('guardarSalud', [cf], 'Etiquetas guardadas ✓', b); break;
+    }
+    case 'syncAhora': sincronizarManual().then(() => { if (st.tab === 'ajustes') render(); }); break;
+    case 'reemplazarDispositivo': confirmarBorrado(b, () => reemplazarDispositivo(b)); break;
+    case 'reemplazarHoja': confirmarBorrado(b, () => reemplazarHojaConDispositivo(b)); break;
+    case 'reintentarFallido': {
+      const op = sync.fallidos.splice(Number(b.dataset.k), 1)[0];
+      if (op) { op.fallos = 0; op.error = ''; sync.cola.push(op); guardarCola(); try { aplicarOp(st.d, op); } catch (e) { } guardarLocal(); cargar(st.d); programarSync(300); }
+      break;
+    }
+    case 'descartarFallido': confirmarBorrado(b, () => { sync.fallidos.splice(Number(b.dataset.k), 1); guardarCola(); render(); }); break;
     case 'tema': aplicarTema(b.dataset.v); render(); break;
     /* --- Tarjetas y cuotas --- */
     case 'verCuota': verCuota(st.d.cuotas.find(q => q.id === id)); break;
@@ -1746,10 +2461,9 @@ document.addEventListener('click', e => {
     case 'guardarProducto': {
       const p = formProducto.leer(), vuelta = formProducto.opciones.volverACompra;
       if (!p.nombre) return toast('Ponle un nombre');
-      ejecutar('guardarProducto', [p], 'Etiqueta guardada ✓', b, (d, previo) => {
-        const ids = new Set((previo.productos || []).map(x => x.id));
-        const nuevo = d.productos.find(x => !ids.has(x.id));
-        if (vuelta && nuevo) formCompraAlacena(null, { producto: nuevo.id, fecha: vuelta.fecha });
+      ejecutar('guardarProducto', [p], 'Etiqueta guardada ✓', b, (d, op) => {
+        const pid = op && op.args[0].id;
+        if (vuelta && !p.id && pid) formCompraAlacena(null, { producto: pid, fecha: vuelta.fecha });
         else if (p.id) verProducto(d.productos.find(x => x.id === p.id));
       });
       break;
@@ -1785,11 +2499,13 @@ document.addEventListener('click', e => {
       break;
     }
     case 'descartarPend': confirmarBorrado(b, () => ejecutar('descartarPendiente', [id], 'Descartado', b)); break;
-    case 'desconectar': confirmarBorrado(b, () => { lsSet(LS_CFG, null); lsSet(LS_DATOS, null); location.reload(); }); break;
+    case 'desconectar': confirmarBorrado(b, () => { [LS_CFG, LS_DATOS, LS_COLA, LS_SYNC, LS_FALLIDOS].forEach(k => lsSet(k, null)); location.reload(); }); break;
   }
 });
 $('#fab').addEventListener('click', () => ({ inversiones: formOperacion, alacena: formCompraAlacena, notas: formNota, tarjetas: formCuota, programados: formProg })[st.tab] ? ({ inversiones: formOperacion, alacena: formCompraAlacena, notas: formNota, tarjetas: formCuota, programados: formProg })[st.tab]() : formMov());
-$('#btnSync').addEventListener('click', () => sincronizar());
+$('#btnSync').addEventListener('click', () => sincronizarManual());
+// Mantener presionado fuera de un campo de texto no abre ningún menú del navegador
+document.addEventListener('contextmenu', e => { if (!e.target.closest('input, textarea, .texto-correo')) e.preventDefault(); });
 
 /* ============ Arranque ============ */
 function pantallaConexion() {
@@ -1811,10 +2527,13 @@ function pantallaConexion() {
     if (!/^https:\/\/script\.google\.com\/.+\/exec$/.test(cfg.url)) { $('#sError').textContent = 'La URL debe empezar con https://script.google.com/ y terminar en /exec'; return; }
     $('#sBtn').disabled = true; $('#sBtn').textContent = 'Conectando…'; $('#sError').textContent = '';
     try {
-      const d = await llamar(cfg, 'obtenerDatos');
+      const r = await llamar(cfg, 'sincronizarCambios', [[], { huella: '' }]);
       lsSet(LS_CFG, cfg);
       document.body.classList.remove('sin-config');
-      cargar(d); toast('¡Conectado! 🎉');
+      sync.huella = r.huella || ''; sync.ultima = Date.now(); guardarMeta();
+      st.d = null; recibirDatos(r.datos); if (!st.d) return;
+      toast('¡Conectado! 🎉');
+      if (sync.cola.length) programarSync(500);
     } catch (e) {
       $('#sError').textContent = e.message; $('#sBtn').disabled = false; $('#sBtn').textContent = 'Conectar';
     }
@@ -1837,10 +2556,11 @@ function abrirAtajo() {
 (function arrancar() {
   if (!lsGet(LS_CFG)) return pantallaConexion();
   const guardado = lsGet(LS_DATOS);
-  if (guardado) { cargar(guardado); abrirAtajo(); }  // muestra al instante lo último que viste
-  api('obtenerDatos').then(d => { const abierto = $('#sheet').classList.contains('on'); if (!abierto) cargar(d); else { st.d = d; } abrirAtajo(); }).catch(e => {
-    if (/Clave incorrecta/.test(e.message)) { lsSet(LS_CFG, null); lsSet(LS_DATOS, null); pantallaConexion(); toast('La clave cambió. Vuelve a conectar.'); return; }
-    if (guardado) { toast('Sin conexión: mostrando tus últimos datos'); return; }
+  if (guardado) { cargar(asegurar(guardado)); abrirAtajo(); }  // muestra al instante lo último que viste (con tus cambios sin subir)
+  sincronizarAhora({ completo: !guardado }).then(() => { abrirAtajo(); asegurarCatPagoTarjeta(); }).catch(e => {
+    // la cola de cambios NO se borra: se sube cuando vuelvas a conectar
+    if (/Clave incorrecta/.test(e.message)) { lsSet(LS_CFG, null); lsSet(LS_DATOS, null); st.d = null; pantallaConexion(); toast('La clave cambió. Vuelve a conectar.'); return; }
+    if (guardado) { toast(sync.cola.length ? 'Sin conexión: tus cambios se subirán cuando vuelva' : 'Sin conexión: mostrando tus últimos datos'); return; }
     $('#vista').innerHTML = `<div class="vacio"><div class="e">😕</div>No pude cargar tus datos.<br><small>${esc(e.message)}</small></div>`;
     $('#subtitulo').textContent = '';
   });
