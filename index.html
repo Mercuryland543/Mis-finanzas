@@ -550,8 +550,9 @@
 
   .lista-ajustes .item { display: flex; align-items: center; gap: 12px; padding: 10px 0; width: 100%; text-align: left; }
   .lista-ajustes .item + .item { border-top: 1px solid var(--line); }
-  .grid-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-  .gcat { background: var(--soft); border-radius: 14px; padding: 10px 6px; text-align: center; font-size: 12.5px; font-weight: 600; }
+  .grid-cats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .gcat { min-width: 0; overflow-wrap: anywhere; background: var(--soft); border-radius: 14px; padding: 10px 3px; text-align: center; font-size: 12.5px; font-weight: 600; }
+  .gcat .nom { display: block; overflow-wrap: normal; }
   .gcat .em { font-size: 22px; display: block; margin-bottom: 2px; }
   .btn { display: block; width: 100%; padding: 14px; border-radius: 14px; font-weight: 700; text-align: center; background: var(--soft); }
   .btn.pri { background: var(--accent); color: var(--sobre-accent); }
@@ -593,7 +594,7 @@
     border-radius: 12px; padding: 11px 12px; outline: none; }
   label.campo input:focus, label.campo select:focus { border-color: var(--accent); }
   .fila2 { display: flex; gap: 10px; } .fila2 > * { flex: 1; min-width: 0; }
-  .cat-pick { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px; }
+  .cat-pick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
   .cat-pick button { background: var(--soft); border-radius: 12px; padding: 8px 2px; font-size: 11px; font-weight: 600; border: 2px solid transparent;
     overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .cat-pick button .em { display: block; font-size: 20px; }
@@ -947,7 +948,7 @@
   .cal-sem { display: grid; grid-template-columns: 1fr auto; align-items: center; width: 100%; text-align: left; padding: 9px 0; font-weight: 650; font-size: 14px; } .cal-sem small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; } .cal-sem > .barra { grid-column: 1 / -1; display: block; margin: 6px 0 0; height: 5px; box-shadow: none; background: var(--soft); }
   .cal-sem-d { padding: 0 0 10px; border-bottom: 1px solid var(--line); } .cal-sem-d .btn { margin-top: 8px; }
   .li-fila { display: flex; align-items: center; gap: 10px; padding: 9px 0; } .li-fila + .li-fila { border-top: 1px solid var(--line); }
-  .li-check { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--muted); color: transparent; font-weight: 800; font-size: 15px; line-height: 1; } .li-check::before { content: ''; position: absolute; inset: -10px; }
+  .li-check { position: relative; flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--muted); color: transparent; font-weight: 800; font-size: 15px; line-height: 1; } .li-check::before { content: ''; position: absolute; inset: -10px; }
   .li-fila.ok .li-check { background: var(--green); border-color: var(--green); color: var(--card); }
   .li-que { flex: 1; min-width: 0; text-align: left; display: flex; align-items: center; gap: 9px; } .li-que > span:last-child { min-width: 0; } .li-que b { display: block; font-weight: 650; overflow-wrap: anywhere; line-height: 1.25; } .li-que small { display: block; color: var(--muted); font-size: 12px; } .li-que .pp-img { width: 34px; height: 34px; border-radius: 10px; object-fit: cover; display: grid; place-items: center; font-size: 20px; background: var(--soft); flex: none; }
   .li-fila.ok .li-que b { text-decoration: line-through; opacity: .6; }
@@ -955,7 +956,13 @@
   .li-grupo { padding: 4px 14px; } .li-v { font-weight: 700; font-size: 13.5px; white-space: nowrap; } .li-mas { flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 800; display: grid; place-items: center; } .li-mas.ya { background: none; color: var(--green); }
   .li-top { display: flex; justify-content: space-between; gap: 12px; } .li-top small { display: block; color: var(--muted); font-size: 12px; } .li-top b { font-size: 21px; letter-spacing: -.02em; }
   .li-rec { display: block; width: 100%; text-align: left; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); color: var(--accent); font-weight: 650; font-size: 13.5px; }
-  #liForm { display: flex; gap: 8px; } #liForm .buscar { flex: 1; min-width: 0; background: var(--soft); box-shadow: none; } #liForm .btn { width: 52px; flex: none; margin: 0; padding: 0; font-size: 20px; } #liSug:empty { display: none; } .li-pegar { color: var(--accent); font-weight: 650; font-size: 13.5px; padding: 12px 0 0; }
+  .li-pegar { color: var(--accent); font-weight: 650; font-size: 13.5px; padding: 12px 0 0; }
+  .li-sel { display: flex; justify-content: space-between; align-items: center; width: 100%; text-align: left; font-weight: 700; font-size: 15px; padding: 2px 0; } .li-sel i { font-style: normal; color: var(--accent); font-size: 13px; transition: transform .2s; } .li-sel[aria-expanded="true"] i { transform: rotate(180deg); }
+  .li-menu { margin-top: 10px; } .li-menu[hidden] { display: none; } .li-op { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 12px 0; border-top: 1px solid var(--line); font-weight: 600; } .li-op span { flex: 1; min-width: 0; overflow-wrap: anywhere; } .li-op small { color: var(--accent); font-weight: 650; font-size: 12.5px; }
+  .li-linea { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); } .li-linea input { flex: 1; min-width: 0; border: 0; outline: none; background: none; color: var(--text); font-size: 15px; padding: 8px 0; } .li-linea .li-mas { border-radius: 11px; }
+  .li-hueco { flex: none; width: 28px; height: 28px; border-radius: 8px; border: 2px dashed var(--line); } .li-sug { flex-wrap: wrap; padding: 0 0 10px; } .li-sug:empty { display: none; }
+  .li-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); } .li-cab b { font-size: 16px; overflow-wrap: anywhere; } .li-cab small { color: var(--muted); font-size: 12.5px; text-align: right; } .li-cab + .li-linea { border-top: 0; }
+  .pro { background: var(--soft); border-radius: 14px; padding: 10px 12px; margin-bottom: 10px; } .pro > b { font-size: 13.5px; } .pro .li-fila { padding: 7px 0; } .pro .li-precio { background: var(--card); } .pro .li-que small { overflow-wrap: anywhere; } .pro-pie { font-size: 12.5px; color: var(--muted); padding-top: 6px; }
   .li-pie { padding: 8px; } .li-pie .btn { margin: 0; }
   .t-g { border: 1px solid var(--line); border-radius: 16px; padding: 12px; margin-bottom: 12px; } .t-g .fila2 { margin-top: 8px; } .t-g .campo { margin-bottom: 8px; }
   .t-op { display: block; width: 100%; text-align: left; padding: 10px 12px; border-radius: 12px; background: var(--soft); border: 2px solid transparent; margin-bottom: 6px; } .t-op b { display: block; font-size: 13.5px; } .t-op small { color: var(--muted); font-size: 12px; } .t-op.on { border-color: var(--accent); background: var(--accent-soft); }
@@ -1122,6 +1129,11 @@ function ajustarNumeros(donde) {
     return [e, r.getBoundingClientRect().width, e.clientWidth, parseFloat(getComputedStyle(e).fontSize)];
   }).forEach(([e, ancho, cabe, px]) => { if (cabe && ancho > cabe) e.style.fontSize = Math.max(14, Math.floor(px * cabe / ancho * 10) / 10 - .2) + 'px'; });
 }
+/** Achica un poco los nombres largos de las categorías ("Entretenimiento") para que quepan en su recuadro con cualquier letra. */
+function ajustarNombres() {
+  const els = [...document.querySelectorAll('.gcat > .nom')]; els.forEach(e => { e.style.fontSize = ''; });
+  els.map(e => [e, e.scrollWidth, e.clientWidth, parseFloat(getComputedStyle(e).fontSize)]).forEach(([e, ancho, cabe, px]) => { if (cabe && ancho > cabe) e.style.fontSize = Math.max(9, Math.floor(px * cabe / ancho * 10) / 10 - .1) + 'px'; });
+}
 function elegirPaleta(id) {
   const p = PALETAS.find(x => x.id === id); if (!p) return;
   try { localStorage.setItem('misFinanzas.paleta', p.id); localStorage.setItem('misFinanzas.paletaSolo', p.solo || ''); } catch (e) {}
@@ -1217,10 +1229,10 @@ const AYUDA = {
       mejora: ['Si pasaste la rayita, baja el ritmo en esa categoría unos días.', 'Si una categoría se pasa todos los meses, el tope no es realista: súbelo y bájale a otra.'] };
   },
   tarjeta(id) {
-    const c = st.cuentas[id], x = aPagar(c), P = periodoCorte(c, 0), despues = noVenceAun(c, P.hasta);
+    const c = st.cuentas[id], x = aPagar(c), P = periodoCorte(c, 0), despues = noVenceAun(c, P.hasta), R = restoCorte(c);
     return { t: 'Lo que toca pagar de la tarjeta', n: x.esPend ? [['Corte del ' + fechaCorta(x.corte) + ', sin pagar', m0(x.monto)], x.programado ? ['Pago ya programado', m0(x.programado)] : 0, ['Va para el corte siguiente', m0(x.siguiente)], ['Deuda total', m0(x.deuda)]]
-      : [['Deuda total hoy', m0(x.deuda)], P.programado >= .5 ? ['+ Lo que se cobra antes del corte', m0(P.programado)] : 0, despues >= .5 ? ['− Cuotas que se cobran después', '−' + m0(despues)] : 0, x.programado ? ['− Pagos programados', '−' + m0(x.programado)] : 0, ['= Estimado al corte del ' + fechaCorta(x.corte), m0(x.monto)]],
-      mide: `Es lo que tendrías que pagar ${elFecha(x.fecha)} para quedar de contado. Hasta el corte es un estimado; del corte al día de pago es lo que falta de ese corte. La deuda total es distinta: incluye compras a cuotas que se cobran más adelante.`,
+      : [['Deuda total hoy', m0(x.deuda)], P.programado >= .5 ? ['+ Lo que se cobra antes del corte', m0(P.programado)] : 0, despues >= .5 ? ['− Cuotas que se cobran después', '−' + m0(despues)] : 0, x.programado ? ['− Pagos programados', '−' + m0(x.programado)] : 0, ['= Proyección al corte del ' + fechaCorta(x.corte), m0(x.monto)]],
+      mide: `Es lo que tendrías que pagar ${elFecha(x.fecha)} para quedar de contado. Hasta el corte es un estimado; del corte al día de pago es lo que falta de ese corte. La deuda total es distinta: incluye compras a cuotas que se cobran más adelante. El «saldo» que ves en la app del banco solo trae lo que ya procesó, sin los cargos que faltan de este corte.${R.cubierto && R.resto > 1 ? ` El corte del ${fechaCorta(corteDe(c, -1))} cuenta como pagado: los ${m0(R.resto)} que sobran son cargos de ese mismo día o diferencia del tipo de cambio, y ya están en esta proyección.` : ''}`,
       mejora: ['Lo que compres después del corte se paga hasta el mes siguiente.', 'Anota las compras que ya sabes que vienen con «¿Lo pago con la tarjeta?» y el estimado será más exacto.'] };
   },
   uso(id) {
@@ -1596,7 +1608,7 @@ function vInicio() {
     const term = c.identificadores ? ' · •••' + esc(String(c.identificadores).split(/[^0-9]+/).filter(Boolean)[0]) : '';
     if (esCredito(c)) { const x = aPagar(c);   // junto a la fecha va lo que toca pagar, no la deuda total
       return `<button class="cta-fila cred" style="--c:${esc(c.color)}" data-act="tab" data-tab="tarjetas" data-id="${esc(c.id)}"><i class="punto"></i>
-        <div class="n">${conI(esc(c.nombre), 'tarjeta', c.id)}<small>${x.esPend ? `Falta del corte del ${fechaCorta(x.corte)}` : `Estimado al corte del ${fechaCorta(x.corte)}`}</small><small>${x.deuda < -.5 ? `Saldo a favor ${m0(-x.deuda)}` : `Deuda total ${m0(x.deuda)}`}${uso != null ? ` · ${Math.round(100 - uso)}% libre` : ''}</small></div>
+        <div class="n">${conI(esc(c.nombre), 'tarjeta', c.id)}<small>${x.esPend ? `Falta del corte del ${fechaCorta(x.corte)}` : `Proyección al corte del ${fechaCorta(x.corte)}`}</small><small>${x.deuda < -.5 ? `Saldo a favor ${m0(-x.deuda)}` : `Deuda total ${m0(x.deuda)}`}${uso != null ? ` · ${Math.round(100 - uso)}% libre` : ''}</small></div>
         <div class="s ${x.monto > .5 ? 'deuda' : ''}">${m0(x.monto)}<small class="${x.monto > .5 && x.dias <= 3 ? 'pronto' : ''}">${x.monto > .5 ? x.cuando : 'nada por pagar'}</small></div></button>`; }
     const sub = `<small>Saldo</small>`;
     return `<button class="cta-fila" style="--c:${esc(c.color)}" data-act="filtrarCuenta" data-id="${esc(c.id)}">
@@ -2000,7 +2012,7 @@ function vAjustes() {
   h += `<p class="nota">Las <b>terminaciones</b> son los últimos 4 dígitos que aparecen en los correos del banco. Una cuenta puede tener varias: por ejemplo, tu tarjeta de débito (1234) y el número de cuenta que sale en los SINPE (5678).</p></div>`;
 
   h += `<div class="card"><h3>Categorías <a data-act="nuevaCat">+ Agregar</a></h3><div class="grid-cats">`;
-  h += st.d.categorias.map(c => `<button class="gcat" data-act="editCat" data-id="${esc(c.id)}" style="box-shadow: inset 0 -3px 0 ${esc(c.color)}"><span class="em">${esc(c.emoji)}</span>${esc(c.nombre)}</button>`).join('');
+  h += st.d.categorias.map(c => `<button class="gcat" data-act="editCat" data-id="${esc(c.id)}" style="box-shadow: inset 0 -3px 0 ${esc(c.color)}"><span class="em">${esc(c.emoji)}</span><span class="nom">${esc(c.nombre)}</span></button>`).join('');
   h += `</div><p class="nota">Cada categoría tiene palabras clave. Si el comercio del correo contiene una, se clasifica solo. Cuando cambias la categoría de un movimiento, la app la aprende.</p></div>`;
 
   const cf = st.d.config;
@@ -2018,7 +2030,7 @@ function vAjustes() {
       <p class="nota">Tu script revisa Gmail solo cada 10 minutos. Los correos del banco que no reconoce aparecen en Inicio como <b>por revisar</b>.</p></div>`;
   h += `<div class="card"><h3>Este dispositivo</h3><button class="btn peligro" data-act="desconectar">Desconectar y borrar datos de este celular</button>
       <p class="nota">Úsalo si vas a cambiar de celular o si cambiaste la clave. Tus datos siguen seguros en tu hoja de Google.${sync.cola.length ? ` <b>Ojo: hay ${sync.cola.length} cambio${sync.cola.length > 1 ? 's' : ''} que todavía no subieron y se perderían.</b>` : ''}</p></div>`;
-  $('#vista').innerHTML = h;
+  $('#vista').innerHTML = h; ajustarNombres(); document.fonts.ready.then(ajustarNombres);
 }
 
 /* ============ Más ============ */
@@ -4331,9 +4343,15 @@ function automaticos(c, hasta) {
   }));
 }
 /** Lo que falta pagar del corte anterior: lo que había que cancelar ese día menos lo que se ha pagado desde entonces. */
-function pendienteAnterior(c) {
-  const f = corteDe(c, -1), debia = conv(saldo(c, f + 'T23:59'), c.moneda, 'CRC') - noVenceAun(c, f);
-  return Math.max(0, debia + conv(st.d.movimientos.reduce((s, m) => s + (String(m.fecha).slice(0, 10) > f ? Math.min(0, efecto(m, c)) : 0), 0), c.moneda, 'CRC'));
+function pendienteAnterior(c) { const r = restoCorte(c); return r.cubierto ? 0 : r.resto; }
+/** Resta del corte anterior sin interpretar. cubierto = ya hubo un pago y lo que queda se explica solo: cargos con fecha del mismo día del corte
+ *  (el banco suele pasarlos al corte siguiente) o la diferencia del tipo de cambio al pagar en colones algo que se cobró en dólares.
+ *  Ese resto no se pierde: sigue en la deuda y por eso entra en la proyección del próximo corte. */
+function restoCorte(c) {
+  const f = corteDe(c, -1), aCRC = v => conv(v, c.moneda, 'CRC'), debia = aCRC(saldo(c, f + 'T23:59')) - noVenceAun(c, f); let pagado = 0, delDia = 0;
+  st.d.movimientos.forEach(m => { const d = String(m.fecha).slice(0, 10), e = d < f ? 0 : efecto(m, c); if (d > f) pagado -= Math.min(0, e); else if (d === f) delDia += Math.max(0, e); });
+  pagado = aCRC(pagado); delDia = aCRC(delDia); const resto = Math.max(0, debia - pagado);
+  return { resto, delDia, cubierto: pagado > 0 && resto <= delDia + Math.max(100, Math.min(2000, debia * .01)) };
 }
 const lineasDe = c => (st.d.cuotas || []).filter(q => q.cuenta === c.id && q.clase === 'Línea');
 /** De las compras a cuotas (la compra completa ya está en el saldo): lo que se cobra después del corte y por eso todavía no se paga. */
@@ -4557,7 +4575,7 @@ function vTarjetas() {
     h += `<div class="card"><h3>${lim ? conI(esc(c.nombre), 'uso', c.id) : esc(c.nombre)} <a data-act="editCuenta" data-id="${esc(c.id)}">Editar</a></h3>`;
     const x = aPagar(c);
     if (x.monto <= .5) h += `<div class="dias-pago"><b>✓</b><span>No tienes nada por pagar<small>Próximo corte: ${fechaBonita(x.corte0)}</small></span></div>`;
-    else h += `<div class="dias-pago ${x.dias <= 3 ? 'pronto' : ''}"><b>${x.dias < 0 ? '!' : x.dias === 0 ? '¡Hoy!' : x.dias}</b><span>${x.dias < 0 ? `Falta pagar ${m0(x.monto)}` : x.dias === 0 ? `Hoy toca pagar ${m0(x.monto)}` : `día${x.dias === 1 ? '' : 's'} para pagar ${x.esPend ? '' : 'cerca de '}${m0(x.monto)}`} ${ico('tarjeta', c.id)}<small>${x.esPend ? 'Lo que falta del corte del' : 'Estimado al corte del'} ${fechaCorta(x.corte)} · ${x.dias < 0 ? 'el día de pago era el' : 'se paga el'} ${fechaCorta(x.fecha)}${x.esPend && x.programado ? ' · ya tienes un pago programado' : ''}</small></span></div>`;
+    else h += `<div class="dias-pago ${x.dias <= 3 ? 'pronto' : ''}"><b>${x.dias < 0 ? '!' : x.dias === 0 ? '¡Hoy!' : x.dias}</b><span>${x.dias < 0 ? `Falta pagar ${m0(x.monto)}` : x.dias === 0 ? `Hoy toca pagar ${m0(x.monto)}` : `día${x.dias === 1 ? '' : 's'} para pagar ${x.esPend ? '' : 'cerca de '}${m0(x.monto)}`} ${ico('tarjeta', c.id)}<small>${x.esPend ? 'Lo que falta del corte del' : 'Proyección al corte del'} ${fechaCorta(x.corte)} · ${x.dias < 0 ? 'el día de pago era el' : 'se paga el'} ${fechaCorta(x.fecha)}${x.esPend && x.programado ? ' · ya tienes un pago programado' : ''}</small></span></div>`;
     if (lim) {
       h += `<div class="gauge-wrap"><div class="gauge"><canvas id="g-${esc(c.id)}"></canvas><div class="centro"><b>${Math.max(0, Math.round(100 - uso))}%</b><small>libre</small></div></div>
         <div style="flex:1"><div class="stats" style="grid-template-columns:1fr;margin:0">
@@ -5169,7 +5187,7 @@ function pestAlacena() {
 function ultimaCompra(id) {
   const cs = comprasDe(id), c = cs.filter(x => Number(x.precio) > 0).pop(); if (!c) return null;
   const raiz = c.lote || c.id, l = cs.filter(x => x.id === raiz || x.lote === raiz);
-  return { precio: precioLote(c, cs), n: l.reduce((s, x) => s + (Number(x.cantidad) || 0), 0) || 1, u: c.unidad, fecha: c.fecha };
+  return { precio: precioLote(c, cs), n: l.reduce((s, x) => s + (Number(x.cantidad) || 0), 0) || 1, u: c.unidad, fecha: c.fecha, aprox: /precio aproximado/.test(c.nota || '') };
 }
 /** nivel: 0 = aún aprendiendo, 1 a 3 = qué tan confiable es la fecha, -1 = conviene revisarlo (parece que ya no se compra o faltó anotar algo). */
 function pronostico(p) {
@@ -5235,7 +5253,7 @@ const AVISOS_LISTA = [[5, '5 min'], [10, '10 min'], [20, '20 min'], [30, '30 min
 const avisosDe = l => String(l.aviso || '').split('|').map(Number).filter(Boolean);
 /** Guarda la lista sin redibujar (para no perder lo que se está escribiendo). Los toques seguidos se juntan en un solo envío. */
 function guardarLista(l, sinPintar) {
-  const arg = { id: l.id, titulo: l.titulo, estado: l.estado || 'Activa', recordatorio: l.recordatorio || '', aviso: l.aviso || '', items: l.items, gastos: l.gastos || [], terminada: l.terminada || '', creado: l.creado || hoyISO() }, u = sync.cola[sync.cola.length - 1];
+  const arg = { id: l.id, titulo: l.titulo, estado: l.estado || 'Activa', recordatorio: l.recordatorio || '', aviso: l.aviso || '', items: l.items, gastos: l.estado === 'Terminada' ? l.gastos || [] : bloquesDe(l).filter(Boolean).map(s => ({ s })), terminada: l.terminada || '', creado: l.creado || hoyISO() }, u = sync.cola[sync.cola.length - 1];
   if (!sync.enCurso && u && u.fn === 'guardarLista' && u.args[0].id === l.id && !u.fallos) { u.args = [clonar(arg)]; aplicarOp(st.d, u); }
   else { const op = { id: nuevoId(), fn: 'guardarLista', args: [clonar(arg)], t: Date.now() }; aplicarOp(st.d, op); sync.cola.push(op); }
   guardarCola(); guardarLocal(); pintarEstado(); programarSync(2500);
@@ -5249,7 +5267,7 @@ function guardarVarios(ops) {
 const nuevaLista = (items, titulo) => ({ id: nuevoId(), titulo: titulo || 'Compra del ' + fechaCorta(hoyISO()), estado: 'Activa', items: items || [], gastos: [], creado: hoyISO() });
 
 /* ---- Entender lo que se escribe ---- */
-const RE_TIENDA = /^(mi )?(super|supermercado|pali|maxi ?pali|mas ?x ?menos|mas por menos|walmart|auto ?mercado|pricesmart|price smart|mega ?super|chino|el chino|pulperia|minisuper|carniceria|verduleria|feria|farmacia|panaderia|ferreteria|veterinaria|mercado|macrobiotica|polleria|pescaderia|otros?)$/;
+const RE_TIENDA = /^(mi )?(super|supermercado|pali|maxi ?pali|mas ?x ?menos|mas por menos|walmart|auto ?mercado|pricesmart|price smart|mega ?super|chino|el chino|pulperia|minisuper|carniceria|verduleria|feria|farmacia|panaderia|ferreteria|veterinaria|mercado|macrobiotica|polleria|pescaderia|(tienda de )?mascotas|pet ?shop|otros?)$/;
 const singular = s => enTokens(s).split(' ').map(w => w.length > 4 ? w.replace(/(?<=[LRNDJ])ES$|S$/, '') : w).join(' ');
 /** Producto de la alacena que corresponde a un texto. Solo si no hay duda: mismo nombre, o el único que lo contiene. */
 function productoDe(t) {
@@ -5293,15 +5311,30 @@ function entenderLista(texto, tienda) {
 }
 /** Tiendas que ya has usado, las más recientes primero, y las básicas. */
 function tiendasUsadas() {
-  const v = []; todasListas().sort((a, b) => String(b.creado).localeCompare(String(a.creado))).forEach(l => l.items.forEach(i => { if (i.s && !v.some(x => enTokens(x) === enTokens(i.s))) v.push(i.s); }));
-  ['Supermercado', 'Verdulería', 'Carnicería'].forEach(x => { if (!v.some(y => enTokens(y) === enTokens(x))) v.push(x); });
+  const v = []; todasListas().sort((a, b) => String(b.creado).localeCompare(String(a.creado))).forEach(l => l.items.concat(l.gastos).forEach(i => { if (i.s && !v.some(x => enTokens(x) === enTokens(i.s))) v.push(i.s); }));
+  TIENDAS_BASE.forEach(x => { if (!v.some(y => enTokens(y) === enTokens(x))) v.push(x); });
   return v;
 }
+const TIENDAS_BASE = ['Palí', 'Chino', 'Verdulería', 'Carnicería', 'Tienda de Mascotas'];
+const emojiTienda = s => /verduler|feria/i.test(s) ? '🥬' : /carnicer/i.test(s) ? '🥩' : /poller/i.test(s) ? '🍗' : /pescader/i.test(s) ? '🐟' : /mascota|veterinari|pet ?shop/i.test(s) ? '🐾' : /chino/i.test(s) ? '🏮' : /farmacia/i.test(s) ? '💊' : /panader/i.test(s) ? '🥖' : /pal[ií]|super|walmart|mercado|pricesmart|mas ?x/i.test(s) ? '🛒' : '🏬';
+/** Recuadros de una lista activa, en orden. Se guardan en `gastos` como {s: tienda}; al terminar la compra ese campo pasa a tener los gastos. */
+function bloquesDe(l) {
+  const v = []; (l.gastos || []).concat(l.items).forEach(x => { const s = x.s || ''; if (s && !v.some(y => enTokens(y) === enTokens(s))) v.push(s); });
+  return v.concat(l.items.some(i => !i.s) ? [''] : []);
+}
+/** Abre (o encuentra) el recuadro de una tienda y deja el cursor listo para escribir. */
+function abrirBloque(t) {
+  if (st.faltaV8) return toast('Primero publica el script nuevo (Code.gs)');
+  const l = listaActual() || nuevaLista(), s = nombreTienda(t); st.listaId = l.id; st.liMenu = false;
+  if (!bloquesDe(l).some(x => enTokens(x) === enTokens(s))) l.gastos = (l.gastos || []).concat({ s });
+  guardarLista(l); enfocarBloque(s);
+}
+function enfocarBloque(s) { const x = [...document.querySelectorAll('.li-linea[data-t]')].find(f => enTokens(f.dataset.t) === enTokens(s)); if (x) { x.querySelector('input').focus({ preventScroll: true }); x.scrollIntoView({ block: 'center' }); } }
 const nombreTienda = t => { t = String(t).replace(/:$/, '').trim().slice(0, 40); return tiendasUsadas().find(x => enTokens(x) === enTokens(t)) || t.charAt(0).toUpperCase() + t.slice(1); };
 /** Dónde sueles comprar algo: la última lista en que salió o, si no, por su tipo. */
 function tiendaDe(i, p) {
   for (const l of listasHechas().concat(listasActivas())) { const x = l.items.find(y => y.s && (p ? y.p === p.id : singular(y.t) === singular(i.t))); if (x) return x.s; }
-  return p ? ({ Verduras: 'Verdulería', Carnes: 'Carnicería' }[p.categoria] || '') : '';
+  return p ? ({ Verduras: 'Verdulería', Carnes: 'Carnicería', Mascotas: 'Tienda de Mascotas' }[p.categoria] || '') : '';
 }
 /** Completa un producto escrito: lo une con la alacena y pone cantidad y tienda habituales. */
 function armarItem(x) {
@@ -5313,7 +5346,7 @@ function armarItem(x) {
 /** Precio esperado de un producto según la última vez, ajustado a la cantidad. Sirve también para lo que no está en la alacena. */
 function precioEsperado(i) {
   let u = i.p ? ultimaCompra(i.p) : null;
-  if (!u) for (const l of listasHechas()) { const x = l.items.find(y => y.ok && Number(y.v) > 0 && singular(y.t) === singular(i.t)); if (x) { u = { precio: Number(x.v), n: Number(x.n) || 1, u: x.u || i.u, fecha: l.terminada }; break; } }
+  if (!u) for (const l of listasHechas()) { const x = l.items.find(y => y.ok && Number(y.v) > 0 && singular(y.t) === singular(i.t)); if (x) { u = { precio: Number(x.v), n: Number(x.n) || 1, u: x.u || i.u, fecha: l.terminada, aprox: !!x.e }; break; } }
   if (!u) return null;
   const n = Number(i.n) || u.n, misma = !i.u || !u.u || i.u === u.u;
   return { ult: u, v: misma ? Math.round(u.precio / u.n * n) : 0, misma };
@@ -5324,9 +5357,9 @@ function cuentasLista(l) {
   return r;
 }
 function subItem(i) {
-  const e = precioEsperado(i), v = Number(i.v) || 0, d = e && e.v && v ? (v - e.v) / e.v * 100 : 0;
+  const e = precioEsperado(i), v = Number(i.v) || 0, d = e && e.v && v && !e.ult.aprox ? (v - e.v) / e.v * 100 : 0;
   const p = i.p && (st.d.productos || []).find(x => x.id === i.p);
-  return [p && singular(p.nombre) !== singular(i.t) ? `🧺 ${esc(p.nombre)}` : '', i.n ? esc(cantTxt(Number(i.n), i.u || 'uds')) : '', Math.abs(d) >= 3 ? `<span class="${d > 0 ? 'neg' : 'pos'}">${d > 0 ? '▲ subió' : '▼ bajó'} ${Math.round(Math.abs(d))} %</span>, antes ${m0(e.v)}` : e ? (e.misma ? `última vez ${m0(e.v)}` : `última vez ${m0(e.ult.precio)} por ${esc(cantTxt(e.ult.n, e.ult.u))}`) : ''].filter(Boolean).join(' · ') || 'sin precio anterior';
+  return [p && singular(p.nombre) !== singular(i.t) ? `🧺 ${esc(p.nombre)}` : '', i.n ? esc(cantTxt(Number(i.n), i.u || 'uds')) : '', Math.abs(d) >= 3 ? `<span class="${d > 0 ? 'neg' : 'pos'}">${d > 0 ? '▲ subió' : '▼ bajó'} ${Math.round(Math.abs(d))} %</span>, antes ${m0(e.v)}` : e ? (e.misma ? `última vez ${e.ult.aprox ? '≈ ' : ''}${m0(e.v)}` : `última vez ${e.ult.aprox ? '≈ ' : ''}${m0(e.ult.precio)} por ${esc(cantTxt(e.ult.n, e.ult.u))}`) : ''].filter(Boolean).join(' · ') || 'sin precio anterior';
 }
 const filaItem = i => { const e = precioEsperado(i);
   return `<div class="li-fila ${i.ok ? 'ok' : ''}" data-li="${esc(i.i)}"><button class="li-check" data-act="liCheck" data-id="${esc(i.i)}" role="checkbox" aria-checked="${!!i.ok}" aria-label="${esc(i.t)}">✓</button>
@@ -5334,7 +5367,17 @@ const filaItem = i => { const e = precioEsperado(i);
     <label class="li-precio"><span>₡</span><input type="number" inputmode="numeric" min="0" step="1" data-precio="${esc(i.i)}" value="${esc(i.v)}" placeholder="${e && e.v ? e.v : 'precio'}" aria-label="Precio de ${esc(i.t)}"></label></div>`; };
 const finLista = l => { const r = cuentasLista(l); return `✅ Terminar compra${r.carro ? ` · ${r.aprox ? '≈ ' : ''}${m0(r.carro)}` : ''}`; };
 const resumenLista = l => { const r = cuentasLista(l); return `<div class="li-top"><span><small>En el carrito</small><b>${r.aprox ? '≈ ' : ''}${m0(r.carro)}</b></span><span style="text-align:right"><small>Toda la lista</small><b>${r.total ? '≈ ' + m0(r.total) : '—'}</b></span></div>
-  <div class="barra"><i style="width:${r.n ? (r.ok / r.n * 100).toFixed(1) : 0}%"></i></div><p class="nota" style="margin:0">${r.ok} de ${r.n}${r.sin ? ` · ${r.sin} sin precio todavía` : ''}</p>`; };
+  <div class="barra"><i style="width:${r.n ? (r.ok / r.n * 100).toFixed(1) : 0}%"></i></div><p class="nota" style="margin:0">${r.ok} de ${r.n}${r.sin ? ` · ${r.sin} sin precio todavía` : ''}${(b => b.length > 1 ? '<br>' + b.join(' · ') : '')(bloquesDe(l).map(s => [s, subBloque(l, s).carro]).filter(x => x[1]).map(([s, v]) => `${esc(s || 'Sin tienda')} ${m0(v)}`))}</p>`; };
+const subBloque = (l, s) => cuentasLista({ items: l.items.filter(i => enTokens(i.s) === enTokens(s)) });
+const cabBloque = (l, s) => { const r = subBloque(l, s); return r.n ? `${r.ok} de ${r.n}${r.carro ? ` · <b style="font-size:14px;color:var(--text)">${r.aprox ? '≈ ' : ''}${m0(r.carro)}</b>` : ''}` : ''; };
+/** Menú desplegable para abrir un recuadro por tienda. */
+function menuTiendas(l) {
+  const ya = new Set(l ? bloquesDe(l).map(enTokens) : []), on = !!st.liMenu;
+  return `<div class="card"><button class="li-sel" data-act="liMenu" aria-expanded="${on}" aria-controls="liMenu"><span>🏬 ${ya.size ? 'Agregar otra tienda' : 'Elegir tienda'}</span><i>▼</i></button>
+    <div class="li-menu" id="liMenu" ${on ? '' : 'hidden'}>${tiendasUsadas().slice(0, 15).map(t => `<button class="li-op" data-act="liBloque" data-v="${esc(t)}"><em style="font-style:normal">${emojiTienda(t)}</em><span>${esc(t)}</span><small>${ya.has(enTokens(t)) ? '✓ en tu lista' : '＋'}</small></button>`).join('')}
+      <form class="li-linea" id="liOtra" autocomplete="off"><em style="font-style:normal">🏬</em><input maxlength="40" placeholder="Otra tienda…" aria-label="Nombre de otra tienda" enterkeyhint="done"><button class="li-mas" type="submit" aria-label="Agregar tienda">＋</button></form></div>
+    <button class="li-pegar" data-act="pegarLista">📋 Pegar mis notas</button></div>`;
+}
 
 function vLista() {
   const act = listasActivas(), l = listaActual(), hechas = listasHechas(); let h = pestAlacena();
@@ -5343,32 +5386,27 @@ function vLista() {
   if (act.length > 1) h += `<div class="chips" style="padding-top:0;margin-bottom:10px">${act.map(x => `<button class="chip ${x.id === l.id ? 'on' : ''}" data-act="abrirLista" data-id="${esc(x.id)}">${esc(x.titulo)}</button>`).join('')}</div>`;
   const en = new Set(act.flatMap(x => x.items.map(i => i.p))), sug = pronosticos().filter(r => r.nivel > 0 && r.dias <= 7 && !en.has(r.p.id)).sort((a, b) => a.dias - b.dias).slice(0, 8);
   const sugH = sug.length ? `<div class="card"><h3>Se te acaba pronto ${sug.length > 1 ? `<a data-act="aLista" data-ids="${esc(sug.map(r => r.p.id).join(','))}">Agregar todo</a>` : ''}</h3><div class="chips" style="flex-wrap:wrap;padding:0">${sug.map(r => `<button class="chip" data-act="aLista" data-ids="${esc(r.p.id)}">＋ ${esc(r.p.nombre)} · ${r.ya ? 'ya' : enDias(r.dias)}</button>`).join('')}</div></div>` : '';
-  if (!l) h += `<div class="card"><div class="vacio"><div class="e">📝</div>Escribe o pega tu lista, separada por tienda.<br>Al terminar, pasa sola a tu Alacena y a tus gastos.</div>
-      <button class="btn pri" data-act="nuevaLista">Empezar una lista</button><button class="btn" data-act="pegarLista">📋 Pegar mis notas</button></div>` + sugH;
+  if (!l) h += `<div class="card"><div class="vacio"><div class="e">📝</div>Elige una tienda y escribe lo que necesitas.<br>Al terminar, pasa sola a tu Alacena y a tus gastos.</div></div>` + menuTiendas(null) + sugH;
   else {
     const rec = String(l.recordatorio || ''), pas = rec && rec < hoyISO();
     h += `<div class="card"><h3><span>${esc(l.titulo)}</span><a data-act="editLista" data-id="${esc(l.id)}">Editar</a></h3><div id="liRes">${resumenLista(l)}</div>
       <button class="li-rec" data-act="editLista" data-id="${esc(l.id)}">⏰ ${rec ? `${Mayus(fechaBonita(rec))}, ${horaMin(rec)}${pas ? ' (ya pasó)' : avisosDe(l).length ? ` · aviso ${avisosDe(l).map(n => (AVISOS_LISTA.find(x => x[0] === n) || [0, n + ' min'])[1]).join(' y ')} antes` : ''}` : 'Ponerle un recordatorio'}</button></div>`;
-    const ts = tiendasUsadas(), cur = st.liTienda == null ? '' : st.liTienda; if (cur && !ts.includes(cur)) ts.unshift(cur);
-    h += `<div class="card li-add"><div class="chips" style="padding:0 0 10px">${[['', 'Automática']].concat(ts.slice(0, 8).map(t => [t, t])).map(([k, t]) => `<button class="chip ${cur === k ? 'on' : ''}" data-act="liTienda" data-v="${esc(k)}">${k ? '🏬 ' : ''}${esc(t)}</button>`).join('')}<button class="chip" data-act="liOtraTienda">＋ Otra tienda</button></div>
-      <form id="liForm" autocomplete="off"><input id="liNuevo" class="buscar" placeholder="Arroz, 2 kg de tomate, 2 mil de queso…" enterkeyhint="done" maxlength="400" aria-label="Agregar productos"><button class="btn pri" type="submit" aria-label="Agregar">＋</button></form><div class="chips" id="liSug" style="padding-bottom:0"></div>
-      <button class="li-pegar" data-act="pegarLista">📋 Pegar varias líneas</button></div>`;
-    const g = {}; l.items.forEach(i => { (g[i.s || ''] = g[i.s || ''] || []).push(i); });
-    const claves = Object.keys(g).sort((a, b) => (a === '') - (b === ''));
-    h += claves.map(k => `<div class="dia" style="text-transform:none"><span>${k ? '🏬 ' + esc(k) : 'Sin tienda'} · ${g[k].length}</span></div><div class="card li-grupo">${g[k].map(filaItem).join('')}</div>`).join('');
-    if (!l.items.length) h += `<div class="vacio">Agrega lo primero que se te ocurra 👆</div>`;
+    h += bloquesDe(l).map(k => { const its = l.items.filter(i => enTokens(i.s) === enTokens(k)); return `<div class="card li-grupo" data-bloque="${esc(k)}"><div class="li-cab"><b>${k ? emojiTienda(k) + ' ' + esc(k) : '📦 Sin tienda'}</b>${its.length ? `<small>${cabBloque(l, k)}</small>` : `<a class="li-v" style="color:var(--accent)" data-act="liQuitarBloque" data-v="${esc(k)}">Quitar</a>`}</div>${its.map(filaItem).join('')}
+      ${k ? `<form class="li-linea" data-t="${esc(k)}" autocomplete="off"><span class="li-hueco" aria-hidden="true"></span><input placeholder="${its.length ? 'Agregar otro…' : 'Arroz, 2 kg de tomate…'}" enterkeyhint="done" maxlength="400" aria-label="Agregar productos a ${esc(k)}"><button class="li-mas" type="submit" aria-label="Agregar">＋</button></form><div class="chips li-sug"></div>` : ''}</div>`; }).join('') + menuTiendas(l);
     h += sugH;
     if (l.items.length) h += `<div class="lab-barra li-pie"><button class="btn pri" data-act="terminarLista" id="liFin">${finLista(l)}</button></div>`;
     h += `<button class="btn" data-act="nuevaLista" style="margin:14px 0">＋ Otra lista</button>`;
   }
   if (hechas.length) h += `<div class="card"><h3>Listas anteriores</h3>${hechas.slice(0, st.liTodas ? 99 : 5).map(x => { const ok = x.items.filter(i => i.ok), t = x.gastos.reduce((s, y) => s + (Number(y.total) || 0), 0) || ok.reduce((s, i) => s + (Number(i.v) || 0), 0); return `<button class="historial-item" data-act="verLista" data-id="${esc(x.id)}"><span>${esc(x.titulo)}<small>${fechaCorta(x.terminada)} · ${ok.length} producto${ok.length === 1 ? '' : 's'}</small></span><b>${t ? m0(t) : ''}</b></button>`; }).join('')}${hechas.length > 5 && !st.liTodas ? '<button class="btn" data-act="liTodas">Ver todas</button>' : ''}</div>`;
   $('#vista').innerHTML = h;
+  $('#liOtra').addEventListener('submit', e => { e.preventDefault(); const t = e.target.querySelector('input').value.trim(); if (!t) return toast('Escribe el nombre'); abrirBloque(t); });
   if (!l) return;
-  $('#liForm').addEventListener('submit', e => { e.preventDefault(); const t = $('#liNuevo').value.trim(); if (t) agregarTexto(t); });
-  $('#liNuevo').addEventListener('paste', e => { const t = (e.clipboardData || { getData: () => '' }).getData('text'); if (/\n/.test(t)) { e.preventDefault(); agregarTexto(t); } });
-  $('#liNuevo').addEventListener('input', () => { const t = $('#liNuevo').value.split(',').pop().trim(), k = singular(entenderItem(t).t);
-    $('#liSug').innerHTML = k.length < 2 ? '' : (st.d.productos || []).filter(p => singular(p.nombre).includes(k) && !itemEnListas(p.id)).slice(0, 5).map(p => { const u = ultimaCompra(p.id); return `<button type="button" class="chip" data-act="liElegir" data-id="${esc(p.id)}">${esc(unEmoji(p.emoji))} ${esc(p.nombre)}${u ? ` · ${m0(u.precio)}` : ''}</button>`; }).join(''); });
-  $('#vista').querySelectorAll('[data-precio]').forEach(x => x.addEventListener('change', () => cambiarItem(x.dataset.precio, { v: Number(x.value) > 0 ? Number(x.value) : '' })));
+  document.querySelectorAll('.li-linea[data-t]').forEach(f => { const x = f.querySelector('input'), s = f.dataset.t, sug = f.nextElementSibling;
+    f.addEventListener('submit', e => { e.preventDefault(); const t = x.value.trim(); if (t) agregarTexto(t, s); });
+    x.addEventListener('paste', e => { const t = (e.clipboardData || { getData: () => '' }).getData('text'); if (/\n/.test(t)) { e.preventDefault(); agregarTexto(t, s); } });
+    x.addEventListener('input', () => { const k = singular(entenderItem(x.value.split(',').pop().trim()).t), en = new Set(l.items.filter(i => i.s === s).map(i => i.p));
+      sug.innerHTML = k.length < 2 ? '' : (st.d.productos || []).filter(p => singular(p.nombre).includes(k) && !en.has(p.id)).slice(0, 5).map(p => { const u = ultimaCompra(p.id); return `<button type="button" class="chip" data-act="liElegir" data-t="${esc(s)}" data-id="${esc(p.id)}">${esc(unEmoji(p.emoji))} ${esc(p.nombre)}${u ? ` · ${m0(u.precio)}` : ''}</button>`; }).join(''); }); });
+  $('#vista').querySelectorAll('[data-precio]').forEach(x => x.addEventListener('change', () => cambiarItem(x.dataset.precio, { v: Number(x.value) > 0 ? Number(x.value) : '', e: '' })));
 }
 const horaMin = f => { const [h, m] = String(f).slice(11, 16).split(':').map(Number); return `${h % 12 || 12}:${String(m).padStart(2, '0')} ${h < 12 ? 'a. m.' : 'p. m.'}`; };
 /** Cambia un producto y actualiza solo su fila y los totales, para poder seguir tocando y escribiendo. */
@@ -5377,23 +5415,24 @@ function cambiarItem(id, cambio) {
   Object.assign(i, cambio); guardarLista(l, true);
   const f = document.querySelector(`[data-li="${CSS.escape(id)}"]`); if (!f) return;
   f.classList.toggle('ok', !!i.ok); f.querySelector('.li-check').setAttribute('aria-checked', !!i.ok); f.querySelector('.li-que small').innerHTML = subItem(i);
+  const cab = f.closest('[data-bloque]').querySelector('.li-cab small'); if (cab) cab.innerHTML = cabBloque(l, i.s || '');
   $('#liRes').innerHTML = resumenLista(l); $('#liFin').textContent = finLista(l);
 }
 function meterEnLista(nuevos, base) {
   if (st.faltaV8) { toast('Primero publica el script nuevo (Code.gs)'); return 0; }
   const l = base || listaActual() || nuevaLista(); let n = 0;
-  nuevos.forEach(x => { if (l.items.length >= 150) return; const i = armarItem(x); if (l.items.some(y => !y.ok && (i.p ? y.p === i.p : singular(y.t) === singular(i.t)))) return; l.items.push(i); n++; });
+  nuevos.forEach(x => { if (l.items.length >= 150) return; const i = armarItem(x); if (l.items.some(y => !y.ok && (!x.s || enTokens(y.s) === enTokens(i.s)) && (i.p ? y.p === i.p : singular(y.t) === singular(i.t)))) return; l.items.push(i); n++; });
   st.listaId = l.id; guardarLista(l, true); return n;
 }
-function agregarTexto(t) {
-  const xs = entenderLista(t, st.liTienda || ''); if (!xs.length) return toast('No encontré productos ahí');
-  const n = meterEnLista(xs); vRepintar(); if ($('#liNuevo')) $('#liNuevo').focus({ preventScroll: true });
+function agregarTexto(t, tienda) {
+  const xs = entenderLista(t, tienda || ''); if (!xs.length) return toast('No encontré productos ahí');
+  const n = meterEnLista(xs); vRepintar(); if (tienda) enfocarBloque(tienda);
   if (n < xs.length) toast(n ? `${n} agregados; los demás ya estaban` : 'Ya estaba en tu lista'); else if (n > 1) toast(`${n} productos agregados ✓`);
 }
 function formPegar() {
   abrirSheet(`<h2>📋 Pegar mis notas</h2><p class="nota" style="margin:0 0 10px">Pega el texto como lo tengas. Reconozco las tiendas («Palí:»), los guiones, las comas y cosas como «2 kg de papa» o «2 mil de queso».</p>
     <label class="campo"><textarea id="pgTxt" rows="8" placeholder="Palí:&#10;— Pasta de dientes&#10;— Carbón&#10;&#10;Verdulería&#10;— Apio, cilantro, cebolla"></textarea></label><div id="pgVer"></div><button class="btn pri" data-act="guardarPegar">Agregar a la lista</button>`);
-  $('#pgTxt').addEventListener('input', () => { const g = {}; entenderLista($('#pgTxt').value, st.liTienda || '').forEach(i => { (g[i.s || 'Sin tienda'] = g[i.s || 'Sin tienda'] || []).push(i.t); }); $('#pgVer').innerHTML = Object.entries(g).map(([k, v]) => `<div class="historial-item"><span>🏬 ${esc(k)}<small>${v.map(esc).join(', ')}</small></span><b>${v.length}</b></div>`).join(''); });
+  $('#pgTxt').addEventListener('input', () => { const g = {}; entenderLista($('#pgTxt').value).forEach(i => { (g[i.s || 'Sin tienda'] = g[i.s || 'Sin tienda'] || []).push(i.t); }); $('#pgVer').innerHTML = Object.entries(g).map(([k, v]) => `<div class="historial-item"><span>🏬 ${esc(k)}<small>${v.map(esc).join(', ')}</small></span><b>${v.length}</b></div>`).join(''); });
 }
 function formItem(id) {
   const l = listaActual(), i = l && l.items.find(x => x.i === id); if (!i) return;
@@ -5418,7 +5457,7 @@ function formLista(l) {
 
 /* ---- Terminar: a la Alacena y a los gastos, sin duplicar ---- */
 const TIPO_POR_PALABRA = [['Mascotas', /\b(gat[oa]s?|perr[oa]s?|mascotas?|arena|croquetas?)\b/i], ['Higiene', /pasta de diente|cepillo|shampoo|champu|champú|desodorante|papel higi|jab[oó]n (de )?(ba[ñn]o|cuerpo)|toallas|rasurad|hilo dental/i], ['Limpieza', /vanish|cloro|detergente|jab[oó]n|suavizante|desinfect|esponja|lavaplatos|escoba|bolsas? de basura|servilleta/i], ['Otro', /carb[oó]n|f[oó]sforo|bater[ií]a|candela|aluminio/i]];
-const tipoNuevo = i => { const k = TIPO_POR_PALABRA.find(x => x[1].test(i.t)); return k ? k[0] : /verduler|feria/i.test(i.s) ? 'Verduras' : /carnicer|poller|pescader/i.test(i.s) ? 'Carnes' : 'Alimento'; };
+const tipoNuevo = i => { const k = TIPO_POR_PALABRA.find(x => x[1].test(i.t)); return k ? k[0] : /verduler|feria/i.test(i.s) ? 'Verduras' : /carnicer|poller|pescader/i.test(i.s) ? 'Carnes' : /mascota|veterinari/i.test(i.s) ? 'Mascotas' : 'Alimento'; };
 function catDeCompra(items) {
   const n = {}; items.forEach(i => { const p = (st.d.productos || []).find(x => x.id === i.p), t = p ? p.categoria : tipoNuevo(i), re = GASTO_ALACENA[t], c = re && st.d.categorias.find(k => k.tipo === 'Gasto' && re.test(k.nombre)), id = c ? c.id : st.cats.super ? 'super' : ''; n[id] = (n[id] || 0) + (Number(i.v) || 1); });
   return (Object.entries(n).sort((a, b) => b[1] - a[1])[0] || [''])[0];
@@ -5431,37 +5470,68 @@ function gastosParecidos(g, fecha, despues, soloCorreo) {
     .sort((a, b) => Math.abs(enCRC(a) - g.total) - Math.abs(enCRC(b) - g.total)).slice(0, 4);
 }
 const llegaPorCorreo = c => !!c && c.tipo !== 'Efectivo' && c.tipo !== 'Tarjeta de regalo' && !!String(c.identificadores || '').trim();
+/* Prorrateo: reparte entre los productos sin precio lo que falta para llegar al total de la factura.
+ * Peso de cada uno = su precio de la última vez, ajustado a la cantidad; si no tiene, el precio típico por unidad de esa compra × su cantidad. */
+const factorCant = i => { const n = Number(i.n) || 1; return Math.min(8, Math.max(.25, i.u === 'g' || i.u === 'ml' ? n / 1000 : n)); };
+function pesosProrrateo(items) {
+  const ref = items.map(i => { const e = precioEsperado(i); return { i, antes: e && e.v || 0, v: Number(i.v) || e && e.v || 0 }; }), u = ref.filter(x => x.v).map(x => x.v / factorCant(x.i)).sort((a, b) => a - b), k = u.length >> 1;
+  const tipico = !u.length ? 1 : u.length % 2 ? u[k] : (u[k - 1] + u[k]) / 2;
+  return Object.fromEntries(ref.filter(x => !Number(x.i.v)).map(x => [x.i.i, { peso: x.antes || tipico * factorCant(x.i), antes: x.antes }]));
+}
+/** fijos = { id: monto puesto a mano }. Los demás se reparten el resto, de ₡5 en ₡5, y el de más peso absorbe el redondeo para que la suma sea exacta. */
+function prorratear(pesos, resto, fijos) {
+  const r = Object.assign({}, fijos), libres = Object.keys(pesos).filter(k => !(k in fijos)), queda = Math.max(0, resto - Object.values(fijos).reduce((a, b) => a + b, 0)), suma = libres.reduce((t, k) => t + pesos[k].peso, 0);
+  if (!libres.length) return r;
+  const paso = queda >= 100 * libres.length ? 5 : 1; libres.forEach(k => { r[k] = Math.floor(queda * pesos[k].peso / suma / paso) * paso; });
+  const mayor = libres.slice().sort((a, b) => pesos[b].peso - pesos[a].peso)[0]; r[mayor] = Math.round((r[mayor] + queda - libres.reduce((t, k) => t + r[k], 0)) * 100) / 100;
+  return r;
+}
 function formTerminar() {
   const l = listaActual(), ok = l.items.filter(i => i.ok), falta = l.items.filter(i => !i.ok); if (!ok.length) return toast('Marca primero lo que compraste ✓');
   const grupos = {}; ok.forEach(i => { (grupos[i.s || ''] = grupos[i.s || ''] || []).push(i); });
   const ultC = (listasHechas().flatMap(x => x.gastos).find(g => g.cuenta && st.cuentas[g.cuenta]) || {}).cuenta || (st.d.cuentas.find(c => c.tipo === 'Efectivo' && activa(c)) || {}).id || '';
-  const G = Object.entries(grupos).map(([s, items]) => ({ s, items, total: items.reduce((t, i) => t + (Number(i.v) || 0), 0), cuenta: ultC, modo: '', mov: '', aMano: false }));
+  const G = Object.entries(grupos).map(([s, items]) => ({ s, items, total: items.reduce((t, i) => t + (Number(i.v) || 0), 0), cuenta: ultC, modo: '', mov: '', aMano: false, sabe: items.reduce((t, i) => t + (Number(i.v) || 0), 0), pesos: pesosProrrateo(items), fijos: {}, pro: null, escrito: false }));
   const hoy = hoyISO().slice(0, 10), D = ok.map(i => { const p = (st.d.productos || []).find(x => x.id === i.p), x = p && statsProducto(p), enUsoYa = x && x.ult && x.ult._dias == null && !(x.restante != null && x.restante <= 0); return { i, p, va: true, uso: enUsoYa ? 'Sin abrir' : 'En uso' }; });
   const sinP = ok.filter(i => !Number(i.v)).length;
-  abrirSheet(`<h2>Terminar compra</h2><label class="campo"><span>¿Cuándo compraste?</span><input id="tF" type="date" value="${hoy}" max="${hoy}"></label>${sinP ? `<div class="aviso-mini">${sinP} producto${sinP === 1 ? ' quedó' : 's quedaron'} sin precio. Puedes seguir así: escribe abajo el total de la factura.</div>` : ''}<div id="tG"></div>
+  abrirSheet(`<h2>Terminar compra</h2><label class="campo"><span>¿Cuándo compraste?</span><input id="tF" type="date" value="${hoy}" max="${hoy}"></label>${sinP ? `<div class="aviso-mini">${sinP} producto${sinP === 1 ? ' quedó' : 's quedaron'} sin precio. Escribe el total que pagaste en esa tienda y calculo un aproximado para cada uno.</div>` : ''}<div id="tG"></div>
     <details class="ayuda"><summary>🧺 Cómo entran en tu Alacena (${ok.length})</summary><div id="tA"></div></details>
     ${falta.length ? `<label class="check"><input type="checkbox" id="tR" checked><span>Pasar lo que faltó a otra lista<small>${falta.slice(0, 6).map(i => esc(i.t)).join(', ')}${falta.length > 6 ? '…' : ''}</small></span></label>` : ''}
     <button class="btn pri" data-act="confirmarLista">Terminar y guardar</button>`);
-  const pintarG = () => { $('#tG').innerHTML = G.map((g, k) => {
+  const opsG = (g, k) => {
       const c = st.cuentas[g.cuenta], par = g.total > 0 ? gastosParecidos(g, $('#tF').value || hoy, 1) : [];
       if (!g.aMano || (g.modo === 'unir' && !par.some(m => m.id === g.mov))) { g.aMano = false; g.modo = !(g.total > 0) ? 'no' : par.length ? 'unir' : llegaPorCorreo(c) ? 'correo' : 'nuevo'; g.mov = g.modo === 'unir' ? par[0].id : ''; }
       const op = (m, t, sub, mov) => `<button type="button" class="t-op ${g.modo === m && (g.mov || '') === (mov || '') ? 'on' : ''}" data-k="${k}" data-m="${m}" data-mov="${esc(mov || '')}"><b>${t}</b><small>${sub}</small></button>`;
-      return `<div class="t-g"><div class="regla-top"><span>🏬 ${esc(g.s || 'Compra')}</span><small>${g.items.length} producto${g.items.length === 1 ? '' : 's'}</small></div>
+      return g.total > 0 ? par.map(m => op('unir', `🔗 Es este gasto: ${esc(m.descripcion || 'sin nombre')}`, `${money(m.monto, m.moneda)} · ${fechaBonita(String(m.fecha))} · ya está anotado, no se duplica`, m.id)).join('') + (llegaPorCorreo(c) ? op('correo', '✉️ Esperar el correo del banco', 'Cuando llegue, se une solo a esta lista') : '') + op('nuevo', '➕ Anotar el gasto ahora', llegaPorCorreo(c) ? 'Ojo: si después llega el correo, quedaría dos veces' : `Sale de ${esc((c || {}).nombre || 'tu cuenta')}`) + op('no', 'No anotar gasto', 'Solo guarda los productos y precios') : '<p class="nota" style="margin:0">Sin un total no se anota gasto.</p>'; };
+  const calcPro = g => { const n = Object.keys(g.pesos).length, resto = Math.round((g.total - g.sabe) * 100) / 100; g.pro = n && g.escrito && resto > 0 ? prorratear(g.pesos, resto, g.fijos) : null; return resto; };
+  const piePro = (g, resto) => { const s = Object.values(g.pro).reduce((a, b) => a + b, 0), d = Math.round(resto - s), mano = Object.keys(g.fijos).length;
+    return `${Math.abs(d) < 1 ? `✓ Suma ${m0(resto)}: cuadra con la factura.` : d > 0 ? `<span class="neg">Faltan ${m0(d)} por repartir.</span>` : `<span class="neg">Te pasaste por ${m0(-d)}.</span>`}${mano ? ` <a style="color:var(--accent);font-weight:650" data-recalc="1">Volver a calcular</a>` : ''}`; };
+  const proG = (g, k) => { const resto = calcPro(g), sin = g.items.filter(i => g.pesos[i.i]); if (!sin.length) return '';
+    if (!g.pro) return `<p class="nota" style="margin:0 0 10px">${g.escrito && g.total > 0 && resto <= 0 ? `⚠️ Lo que ya tiene precio suma ${m0(g.sabe)}, así que no queda nada para repartir entre ${sin.map(i => esc(i.t)).join(', ')}. Revisa el total o los precios.` : `Sin precio: ${sin.map(i => esc(i.t)).join(', ')}. Escribe el total de la factura para calcularlos.`}</p>`;
+    return `<div class="pro" data-pro="${k}"><b>🧮 Reparto aproximado de ${m0(resto)}</b>${sin.map(i => { const p = g.pesos[i.i]; return `<div class="li-fila"><span class="li-que"><span><b>${esc(i.t)}</b><small>${i.n ? esc(cantTxt(Number(i.n), i.u || 'uds')) + ' · ' : ''}${p.antes ? `última vez ${m0(p.antes)}` : 'según cantidad y los otros precios'}</small></span></span><label class="li-precio"><span>₡</span><input type="number" inputmode="numeric" min="0" step="1" data-est="${esc(i.i)}" value="${g.pro[i.i]}" aria-label="Precio aproximado de ${esc(i.t)}"></label></div>`; }).join('')}<div class="pro-pie">${piePro(g, resto)}</div></div>`; };
+  const pintarG = () => { $('#tG').innerHTML = G.map((g, k) => `<div class="t-g"><div class="regla-top"><span>${g.s ? emojiTienda(g.s) : '🏬'} ${esc(g.s || 'Compra')}</span><small>${g.items.length} producto${g.items.length === 1 ? '' : 's'}</small></div>
         <div class="fila2"><label class="campo"><span>Total pagado ₡</span><input type="number" inputmode="numeric" min="0" step="1" data-tot="${k}" value="${g.total || ''}" placeholder="0"></label><label class="campo"><span>Pagaste con</span><select data-cta="${k}">${opcionesCuentas(g.cuenta, false)}</select></label></div>
-        ${g.total > 0 ? par.map(m => op('unir', `🔗 Es este gasto: ${esc(m.descripcion || 'sin nombre')}`, `${money(m.monto, m.moneda)} · ${fechaBonita(String(m.fecha))} · ya está anotado, no se duplica`, m.id)).join('') + (llegaPorCorreo(c) ? op('correo', '✉️ Esperar el correo del banco', 'Cuando llegue, se une solo a esta lista') : '') + op('nuevo', '➕ Anotar el gasto ahora', llegaPorCorreo(c) ? 'Ojo: si después llega el correo, quedaría dos veces' : `Sale de ${esc((c || {}).nombre || 'tu cuenta')}`) + op('no', 'No anotar gasto', 'Solo guarda los productos y precios') : '<p class="nota" style="margin:0">Sin un total no se anota gasto.</p>'}</div>`; }).join(''); };
+        <div data-z="pro${k}">${proG(g, k)}</div><div data-z="ops${k}">${opsG(g, k)}</div></div>`).join(''); };
+  const zona = (z, h) => { $(`#tG [data-z="${z}"]`).innerHTML = h; };   // se cambia solo esa parte, para no perder el campo que se está tocando
   const pintarA = () => { $('#tA').innerHTML = D.map((d, k) => `<div class="stock-fila"><span>${esc(d.i.t)}<small>${esc(cantTxt(Number(d.i.n) || 1, d.i.u || 'uds'))}${d.p ? '' : ' · producto nuevo: ' + tipoNuevo(d.i)}</small></span><select data-uso="${k}" aria-label="Estado de ${esc(d.i.t)}"><option value="En uso" ${d.va && d.uso === 'En uso' ? 'selected' : ''}>Abierto</option><option value="Sin abrir" ${d.va && d.uso === 'Sin abrir' ? 'selected' : ''}>Sin abrir</option><option value="" ${d.va ? '' : 'selected'}>No guardar</option></select></div>`).join('') + '<p class="nota">Si ya tienes uno abierto, el nuevo entra sin abrir. Lo que marques como Abierto da por terminado el anterior.</p>'; };
   pintarG(); pintarA();
-  $('#tF').addEventListener('change', pintarG);
-  $('#tG').addEventListener('change', e => { const t = e.target; if (t.dataset.tot) G[t.dataset.tot].total = Math.max(0, Number(t.value) || 0); else if (t.dataset.cta) { G[t.dataset.cta].cuenta = t.value; G[t.dataset.cta].aMano = false; } pintarG(); });
-  $('#tG').addEventListener('click', e => { const b = e.target.closest('.t-op'); if (b) { Object.assign(G[b.dataset.k], { modo: b.dataset.m, mov: b.dataset.mov, aMano: true }); pintarG(); } });
+  $('#tF').addEventListener('change', () => G.forEach((g, k) => zona('ops' + k, opsG(g, k))));
+  $('#tG').addEventListener('focusin', e => { if (e.target.dataset.tot || e.target.dataset.est) e.target.select(); });
+  $('#tG').addEventListener('input', e => { const t = e.target;
+    if (t.dataset.tot) { const k = t.dataset.tot, g = G[k]; g.total = Math.max(0, Number(t.value) || 0); g.escrito = true; zona('pro' + k, proG(g, k)); zona('ops' + k, opsG(g, k)); }
+    else if (t.dataset.est) { const caja = t.closest('[data-pro]'), g = G[caja.dataset.pro]; if (t.value === '') delete g.fijos[t.dataset.est]; else g.fijos[t.dataset.est] = Math.max(0, Number(t.value) || 0);
+      const resto = calcPro(g); caja.querySelectorAll('[data-est]').forEach(x => { if (x !== t) x.value = g.pro[x.dataset.est]; }); caja.querySelector('.pro-pie').innerHTML = piePro(g, resto); } });
+  $('#tG').addEventListener('change', e => { const t = e.target, k = t.dataset.cta; if (k) { G[k].cuenta = t.value; G[k].aMano = false; zona('ops' + k, opsG(G[k], k)); } else if (t.dataset.est && t.value === '') { const g = G[t.closest('[data-pro]').dataset.pro]; t.value = g.pro[t.dataset.est]; } });
+  $('#tG').addEventListener('click', e => { if (!e.target.dataset.recalc) return; const k = e.target.closest('[data-pro]').dataset.pro; G[k].fijos = {}; zona('pro' + k, proG(G[k], k)); });
+  $('#tG').addEventListener('click', e => { const b = e.target.closest('.t-op'); if (b) { Object.assign(G[b.dataset.k], { modo: b.dataset.m, mov: b.dataset.mov, aMano: true }); zona('ops' + b.dataset.k, opsG(G[b.dataset.k], b.dataset.k)); } });
   $('#tA').addEventListener('change', e => { const d = D[e.target.dataset.uso]; d.va = !!e.target.value; if (d.va) d.uso = e.target.value; });
   formTerminar.leer = () => ({ l, G, D, falta: $('#tR') && $('#tR').checked ? falta : [], fecha: $('#tF').value || hoy });
 }
 function terminarLista() {
   const { l, G, D, falta, fecha } = formTerminar.leer(), hoy = hoyISO().slice(0, 10), ops = [], cuando = fecha === hoy ? hoyISO() : fecha + 'T12:00', nuevos = {};
+  G.forEach(g => { if (g.pro) g.items.forEach(i => { if (g.pro[i.i] > 0) { i.v = g.pro[i.i]; i.e = i.i in g.fijos ? '' : 1; } }); });   // e = precio estimado, no escrito
   D.filter(d => d.va).forEach(({ i, uso }) => {
     if (!i.p) { const k = singular(i.t); if (!nuevos[k]) { nuevos[k] = nuevoId(); const t = tipoNuevo(i); ops.push(['guardarProducto', [{ id: nuevos[k], nombre: i.t, categoria: t, unidad: i.u || 'uds', emoji: CAT_ALACENA[t], foto: null, nota: '' }]]); } i.p = nuevos[k]; }
-    const c = { id: nuevoId(), producto: i.p, fecha, cantidad: Number(i.n) || 1, unidad: i.u || 'uds', precio: Number(i.v) || 0, moneda: 'CRC', nota: i.s ? 'Lista: ' + i.s : 'De la lista', estado: uso, abierto: uso === 'En uso' ? fecha : '' };
+    const c = { id: nuevoId(), producto: i.p, fecha, cantidad: Number(i.n) || 1, unidad: i.u || 'uds', precio: Number(i.v) || 0, moneda: 'CRC', nota: (i.s ? 'Lista: ' + i.s : 'De la lista') + (i.e ? ' (precio aproximado)' : ''), estado: uso, abierto: uso === 'En uso' ? fecha : '' };
     const parte = uso === 'En uso' && UNIDADES_CONTABLES.includes(c.unidad) && Number.isInteger(c.cantidad) && c.cantidad > 1;   // de varios, se abre uno
     (parte ? [Object.assign({}, c, { estado: 'Sin abrir', abierto: '' }), ...cambiosAbrir(c, 1, fecha)] : [c]).forEach(x => ops.push(['guardarCompraAlacena', [x]]));
   });
@@ -5488,7 +5558,7 @@ function verLista(id) {
   const l = todasListas().find(x => x.id === id); if (!l) return; const g = {}; l.items.filter(i => i.ok).forEach(i => { (g[i.s || ''] = g[i.s || ''] || []).push(i); });
   const estado = x => { const m = st.d.movimientos.find(y => y.id === x.mov); return x.modo === 'no' ? 'Sin gasto anotado' : m ? `🔗 ${esc(m.descripcion || 'Gasto')}, ${fechaCorta(m.fecha)}` : x.modo === 'correo' ? '✉️ Esperando el correo del banco' : 'Su gasto ya no existe'; };
   abrirSheet(`<h2>${esc(l.titulo)}</h2><div class="meta-correo">Terminada ${elFecha(l.terminada)}</div>${l.gastos.map((x, k) => `<button class="historial-item" data-act="${x.mov && st.d.movimientos.some(m => m.id === x.mov) ? 'editMov' : 'enlazarLista'}" data-id="${esc(x.mov && st.d.movimientos.some(m => m.id === x.mov) ? x.mov : l.id)}" data-k="${k}"><span>🏬 ${esc(x.s || 'Compra')}<small>${estado(x)}</small></span><b>${m0(x.total)}</b></button>`).join('')}
-    ${Object.entries(g).map(([s, v]) => `<div class="dia" style="text-transform:none"><span>${esc(s || 'Sin tienda')}</span></div>${v.map(i => `<div class="historial-item"><span>${esc(i.t)}<small>${i.n ? esc(cantTxt(Number(i.n), i.u || 'uds')) : ''}</small></span><b>${i.v ? m0(i.v) : '—'}</b></div>`).join('')}`).join('')}
+    ${Object.entries(g).map(([s, v]) => `<div class="dia" style="text-transform:none"><span>${esc(s || 'Sin tienda')}</span></div>${v.map(i => `<div class="historial-item"><span>${esc(i.t)}<small>${i.n ? esc(cantTxt(Number(i.n), i.u || 'uds')) : ''}</small></span><b>${i.v ? (i.e ? '≈ ' : '') + m0(i.v) : '—'}</b></div>`).join('')}`).join('')}
     <button class="btn pri" data-act="repetirLista" data-id="${esc(id)}" style="margin-top:14px">Usarla otra vez</button>${botonesBorrar('borrarLista', id)}<p class="nota">Eliminar la lista no borra sus gastos ni lo que ya pasó a la Alacena.</p>`);
 }
 function formEnlazar(id, k) {
@@ -6322,7 +6392,7 @@ document.addEventListener('click', e => {
     case 'calDia': st.calDia = st.calDia === b.dataset.v ? '' : b.dataset.v; vRepintar(); break;
     case 'calSem': { const k = Number(b.dataset.v); st.calSem = (st.calSem == null ? 0 : st.calSem) === k ? -1 : k; vRepintar(); break; }
     case 'aLista': { const n = meterEnLista(b.dataset.ids.split(',').map(p => ({ p, t: ((st.d.productos || []).find(x => x.id === p) || {}).nombre || '' }))); vRepintar(); if (n) toast(n === 1 ? 'Agregado a la lista ✓' : `${n} agregados a la lista ✓`); break; }
-    case 'nuevaLista': { if (st.faltaV8) return toast('Primero publica el script nuevo (Code.gs)'); const l = nuevaLista(); st.listaId = l.id; guardarLista(l); window.scrollTo(0, 0); if ($('#liNuevo')) $('#liNuevo').focus({ preventScroll: true }); break; }
+    case 'nuevaLista': { if (st.faltaV8) return toast('Primero publica el script nuevo (Code.gs)'); const l = nuevaLista(); st.listaId = l.id; guardarLista(l); st.liMenu = true; vRepintar(); window.scrollTo(0, 0); break; }
     case 'abrirLista': st.listaId = id; if (st.tab !== 'alacena' || st.alaVista !== 'lista') { st.tab = 'alacena'; st.alaVista = 'lista'; render(); } else vRepintar(); break;
     case 'verLista': verLista(id); break;
     case 'liTodas': st.liTodas = true; vRepintar(); break;
@@ -6330,13 +6400,13 @@ document.addEventListener('click', e => {
     case 'guardarDatosLista': { const x = formLista.leer(), l = listasActivas().find(y => y.id === id); if (x.recordatorio && x.recordatorio <= hoyISO()) return toast('Elige una hora que todavía no haya pasado'); if (x.recordatorio && !x.aviso) return toast('Elige con cuánto tiempo avisarte'); cerrarSheet(); guardarLista(Object.assign(l, x)); toast(x.recordatorio ? 'Guardada ✓ · recordatorio en tu calendario' : 'Guardada ✓'); break; }
     case 'borrarLista': confirmarBorrado(b, () => ejecutar('eliminarLista', [id], 'Lista eliminada', b)); break;
     case 'repetirLista': { const l = todasListas().find(x => x.id === id); cerrarSheet(); st.listaId = ''; meterEnLista(l.items.map(i => ({ t: i.t, s: i.s, p: i.p, n: i.n, u: i.u })), nuevaLista()); vRepintar(); window.scrollTo(0, 0); break; }
-    case 'liTienda': st.liTienda = b.dataset.v; vRepintar(); break;
-    case 'liOtraTienda': abrirSheet(`<h2>Otra tienda</h2><label class="campo"><span>Nombre</span><input id="oT" maxlength="40" placeholder="Ej: Palí"></label><button class="btn pri" data-act="guardarTienda">Usar esta tienda</button>`); setTimeout(() => $('#oT') && $('#oT').focus(), 250); break;
-    case 'guardarTienda': { const t = $('#oT').value.trim(); if (!t) return toast('Escribe el nombre'); st.liTienda = nombreTienda(t); cerrarSheet(); vRepintar(); break; }
-    case 'liElegir': { const p = st.d.productos.find(x => x.id === id), xs = $('#liNuevo').value.split(','), x = entenderItem(xs.pop()); if (xs.length) meterEnLista(entenderLista(xs.join(','), st.liTienda || '')); meterEnLista([{ p: id, t: p.nombre, s: st.liTienda || '', n: x.n, u: x.u, v: x.v }]); vRepintar(); $('#liNuevo').focus({ preventScroll: true }); break; }
+    case 'liMenu': { st.liMenu = !st.liMenu; $('#liMenu').hidden = !st.liMenu; b.setAttribute('aria-expanded', st.liMenu); break; }
+    case 'liBloque': abrirBloque(b.dataset.v); break;
+    case 'liQuitarBloque': { const l = listaActual(); l.gastos = l.gastos.filter(g => enTokens(g.s) !== enTokens(b.dataset.v)); guardarLista(l); break; }
+    case 'liElegir': { const t = b.dataset.t, p = st.d.productos.find(x => x.id === id), xs = b.closest('[data-bloque]').querySelector('.li-linea input').value.split(','), x = entenderItem(xs.pop()); if (xs.length) meterEnLista(entenderLista(xs.join(','), t)); meterEnLista([{ p: id, t: p.nombre, s: t, n: x.n, u: x.u, v: x.v }]); vRepintar(); enfocarBloque(t); break; }
     case 'liCheck': { const i = listaActual().items.find(x => x.i === id); cambiarItem(id, { ok: !i.ok }); break; }
     case 'liEditar': formItem(id); break;
-    case 'guardarItem': { const l = listaActual(), i = l.items.find(x => x.i === id), t = $('#iT').value.trim(); if (!t) return toast('Ponle un nombre'); Object.assign(i, { t, n: Number($('#iN').value) || '', u: $('#iU').value, v: Number($('#iV').value) || '', s: $('#iS').value.trim() ? nombreTienda($('#iS').value) : '', p: $('#iP').value }); cerrarSheet(); guardarLista(l); break; }
+    case 'guardarItem': { const l = listaActual(), i = l.items.find(x => x.i === id), t = $('#iT').value.trim(); if (!t) return toast('Ponle un nombre'); if (Number($('#iV').value) !== Number(i.v)) i.e = ''; Object.assign(i, { t, n: Number($('#iN').value) || '', u: $('#iU').value, v: Number($('#iV').value) || '', s: $('#iS').value.trim() ? nombreTienda($('#iS').value) : '', p: $('#iP').value }); cerrarSheet(); guardarLista(l); break; }
     case 'quitarItem': { const l = listaActual(); l.items = l.items.filter(x => x.i !== id); cerrarSheet(); guardarLista(l); break; }
     case 'pegarLista': if (st.faltaV8) return toast('Primero publica el script nuevo (Code.gs)'); formPegar(); break;
     case 'guardarPegar': { const t = $('#pgTxt').value; if (!t.trim()) return toast('Pega o escribe tu lista'); cerrarSheet(); agregarTexto(t); break; }
