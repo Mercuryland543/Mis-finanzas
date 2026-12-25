@@ -1,5 +1,5 @@
  
-const VERSION = 'mis-finanzas-v6-13';
+const VERSION = 'mis-finanzas-v7-01';
 const ARCHIVOS = ['./', 'index.html', 'chart.umd.min.js', 'pdf.min.mjs', 'pdf.worker.min.mjs', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'atajo-efectivo.png', 'atajo-nuevo.png', 'atajo-alacena.png', 'insignia.png'];
  
 self.addEventListener('install', e => {
