@@ -672,6 +672,9 @@
   .regla-barra i { display: block; height: 100%; border-radius: 6px; }
   .regla-barra .meta { position: absolute; top: -3px; width: 2px; height: 16px; background: var(--text); border-radius: 1px; }
   .regla-txt { font-size: 12.5px; color: var(--muted); }
+  .fa-fila { padding: 14px 0; border-top: 1px solid var(--line); } .fa-fila > img { display: block; width: 100%; border-radius: 10px; margin-bottom: 6px; } .fa-fila .li-fila { border: 0; padding: 4px 0; }
+  .fa-q { font-weight: 700; font-size: 14px; margin: 6px 2px 8px; } .fa-fila select.marca-in { width: 100%; padding: 11px 10px; } .fa-c { margin-top: 10px; } .fa-in { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .fa-ya { display: flex; width: 100%; justify-content: space-between; align-items: center; gap: 10px; text-align: left; background: var(--soft); border-radius: 14px; padding: 10px 12px; font-weight: 650; } .fa-ya > span { min-width: 0; overflow-wrap: anywhere; } .fa-ya small { display: block; color: var(--muted); font-weight: 500; font-size: 12.5px; } .fa-ya em, .fa-x { font-style: normal; color: var(--accent); font-weight: 650; font-size: 13px; flex: none; } .fa-x { padding: 10px 4px; }
   .aviso-mini { font-size: 12.5px; background: var(--accent-soft); border-radius: 12px; padding: 9px 11px; margin: 8px 0; }
   .cat-dona { flex-direction: column; align-items: stretch; }
   .cat-dona .dona { align-self: center; width: 150px; height: 150px; margin-bottom: 8px; }
@@ -939,11 +942,16 @@
   .cta-fila.cred { align-items: flex-start; } .cta-fila.cred .punto { margin-top: 6px; } .cta-fila.cred .n { white-space: normal; }
 
   /* v8: calendario y lista de compras */
-  .ala-seg button { font-size: 13px; white-space: nowrap; }
+  .ala-seg button { font-size: 12.5px; white-space: nowrap; line-height: 1.25; padding: 7px 2px; } .ala-seg button span { display: block; font-size: 16px; }
+  .marca-in { width: 100%; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 11px; padding: 9px 10px; font-size: 14px; outline: none; } .marca-in:focus { border-color: var(--accent); }
+  .or-fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: center; padding: 9px 0; font-size: 13.5px; } .or-fila + .or-fila { border-top: 1px solid var(--line); } .or-fila small { display: block; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+  .stock-fila .marca-in { margin-top: 6px; padding: 7px 9px; font-size: 13px; } .marcas h3 span { min-width: 0; overflow-wrap: anywhere; } .marcas h3 a { white-space: nowrap; }
   .cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; } .cal > b { text-align: center; font-size: 11.5px; color: var(--muted); font-weight: 650; padding-bottom: 2px; }
   .cal-d { height: 50px; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 1px; padding-top: 4px; font-size: 12px; border: 1.5px solid transparent; } .cal-d:disabled { cursor: default; color: var(--muted); }
   .cal-d.con { background: var(--soft); font-weight: 700; } .cal-d.pas { opacity: .45; } .cal-d.hoy { border-color: var(--accent); } .cal-d.on { background: var(--accent-soft); border-color: var(--accent); }
   .cal-d em { font-style: normal; font-size: 17px; line-height: 1.15; position: relative; } .cal-d em.rep { opacity: .5; } .cal-d u { position: absolute; right: -11px; top: -3px; text-decoration: none; font-size: 9.5px; font-weight: 800; line-height: 14px; min-width: 14px; border-radius: 9px; background: var(--accent); color: var(--sobre-accent); }
+  .cal-d.pago { background: var(--accent-soft); } .cal-d em.dos { font-size: 12.5px; letter-spacing: -2px; line-height: 1.55; }
+  .cubre { margin-top: 14px; } .cubre-top { display: flex; align-items: center; gap: 12px; } .cubre-top b { font-size: 30px; font-weight: 800; line-height: 1.1; white-space: nowrap; } .cubre-top span { font-weight: 650; font-size: 14px; } .cubre-top small { display: block; color: var(--muted); font-weight: 500; font-size: 12.5px; }
   .conf { letter-spacing: 1px; font-size: 10px; color: var(--muted); } .conf.n3 { color: var(--green); } .conf.n2 { color: var(--accent); }
   .cal-sem { display: grid; grid-template-columns: 1fr auto; align-items: center; width: 100%; text-align: left; padding: 9px 0; font-weight: 650; font-size: 14px; } .cal-sem small { display: block; color: var(--muted); font-size: 12px; font-weight: 500; } .cal-sem > .barra { grid-column: 1 / -1; display: block; margin: 6px 0 0; height: 5px; box-shadow: none; background: var(--soft); }
   .cal-sem-d { padding: 0 0 10px; border-bottom: 1px solid var(--line); } .cal-sem-d .btn { margin-top: 8px; }
@@ -1304,6 +1312,12 @@ const AYUDA = {
     const r = saludEnPantalla(), i = r.ingreso, f = v => `${m0(v)} (${fmtPct(i > 0 ? v / i * 100 : 0)})`;
     return { t: 'Regla 50 / 30 / 20', n: [['Ingreso de referencia', m0(i)], ['− Necesidades', f(r.necesidades)], ['− Gustos', f(r.gustos)], r.sinRubro ? ['− Gastos sin rubro', f(r.sinRubro)] : 0, ['= Ahorro o deudas', f(r.ahorro)]], mide: 'Reparte tu ingreso en necesidades (hasta 50 %), gustos (hasta 30 %) y ahorro o deudas (20 % o más). El ahorro es lo que queda después de todos tus gastos.', mejora: [r.ahorro < i * .2 ? `Para llegar al 20 % te faltan ${m0(i * .2 - r.ahorro)} al mes.` : 'Ya apartas el 20 % o más.', 'Es una guía, no un examen. Si tus necesidades pasan de 50 %, ajusta primero los gustos.', 'Pon una etiqueta a los gastos sin rubro: mientras tanto le restan al ahorro sin explicarte por qué.'] };
   },
+  apartado(id) {
+    const P = planApartado(st.cuentas[id]), x = P.x, k = P.k;
+    return { t: 'Pago y apartados', n: [[(x.esPend ? 'Corte del ' : 'Proyección al corte del ') + fechaCorta(x.corte), m0(P.meta)], k ? ['− Saldo de ' + k.nombre, '−' + m0(P.tengo)] : 0, k ? P.sobra >= 1 ? ['= Te sobra', m0(P.sobra)] : ['= Te falta', m0(P.falta)] : 0, k && P.falta ? ['Viernes que quedan', String(P.pasos.length)] : 0],
+      mide: 'El porcentaje es el saldo de la cuenta donde apartas entre lo que toca pagar, con tope de 100 %. Hasta el corte se compara con el estimado; entre el corte y el día de pago, con lo que quedó de ese corte. Lo que falta se reparte entre los viernes que quedan, de ₡100 en ₡100. Cada pago usa 4 viernes, los primeros después del pago anterior; si el período trae un quinto, queda libre por si falta algo. El viernes que cae el mismo día del pago no cuenta, salvo que lo marques o que sin él no se completen 4. Cuando registras el pago, todo pasa solo al corte siguiente.',
+      mejora: ['Vuelve a mirar cada viernes: si compraste algo más con la tarjeta, el monto ya viene ajustado.', P.sobra >= 1 ? `Tienes ${m0(P.sobra)} de más apartados para este pago. No hace falta dejarlos ahí por miedo a no completar.` : 'Si ya sabes de una compra que viene, anótala con «¿Lo pago con la tarjeta?» para que entre en el estimado.', 'Registra el pago desde la cuenta donde apartas; si sale de otra, el dinero apartado seguirá contando para el corte siguiente.'] };
+  },
   calendario() {
     return { t: 'Calendario de compras', mide: 'Toma lo que te ha durado cada producto, lo ajusta a la cantidad y cuenta lo que tienes sin abrir. La fecha es el día en que se te acabaría. ●○○ se basa en un solo dato, ●●○ en dos o tres, y ●●● en cuatro o más que se parecen entre sí.',
       mejora: ['Marca «Se me acabó hoy» cuando algo se termine: es el dato que más ayuda.', 'Registra tus compras con la lista: guarda cantidad y precio sin trabajo extra.', 'Escribe la cantidad real. Si compras el doble, la app espera que te dure el doble.'] };
@@ -1359,7 +1373,7 @@ function animarEntrada() {
   const v = $('#vista'), clave = st.tab + '|' + (st.tab === 'alacena' ? st.alaVista || '' : ''), antes = animarEntrada.clave; animarEntrada.clave = clave;
   v.classList.remove('entra'); clearTimeout(animarEntrada.t); if (animarEntrada.ojo) animarEntrada.ojo.disconnect();
   if (antes === clave || movActual() === 'apagadas') return;
-  const main = ['inicio', 'movimientos', 'alacena', 'inversiones', 'mas'], [ta, va] = (antes || 'inicio|').split('|'), pos = (t, x) => (main.includes(t) ? main.indexOf(t) : 10) + ({ cal: .1, lista: .2 }[x] || 0);
+  const main = ['inicio', 'movimientos', 'alacena', 'inversiones', 'mas'], [ta, va] = (antes || 'inicio|').split('|'), pos = (t, x) => (main.includes(t) ? main.indexOf(t) : 10) + ({ marcas: .05, cal: .1, lista: .2 }[x] || 0);
   v.style.setProperty('--dir', !antes ? 0 : pos(st.tab, st.alaVista) >= pos(ta, va) ? 1 : -1);
   void v.offsetWidth; v.classList.add('entra'); animarEntrada.t = setTimeout(() => v.classList.remove('entra'), 900);
   // al bajar: lo que todavía no se ve aparece cuando llega a la pantalla
@@ -1495,7 +1509,7 @@ function render() {
   $('#titulo').textContent = titulos[st.tab];
   $('#titulo').classList.toggle('hola', st.tab === 'inicio');
   pintarEstado();
-  $('#fab').style.display = (st.tab === 'alacena' && st.alaVista) || ['ajustes', 'temas', 'avisos', 'revisar', 'mas', 'salud', ...Object.keys(SUBVISTAS)].includes(st.tab) ? 'none' : '';
+  $('#fab').style.display = (st.tab === 'alacena' && st.alaVista && st.alaVista !== 'marcas') || ['ajustes', 'temas', 'avisos', 'revisar', 'mas', 'salud', ...Object.keys(SUBVISTAS)].includes(st.tab) ? 'none' : '';
   ({ inicio: vInicio, movimientos: vMovimientos, inversiones: vInversiones, programados: vProgramados, ajustes: vAjustes, temas: vTemas, avisos: vAvisos, organizar: vOrganizar, revisar: vRevisar,
      alacena: vAlacena, mas: vMas, notas: vNotas, tarjetas: vTarjetas, salud: vSalud,
      gastos: vGastos, patrimonio: vPatrimonio, distribucion: vDistribucion, comparar: vComparar, presupuestos: vPresupuestos, externo: vExterno, deuda: vDeuda, compras: vCompras, compuesto: vCompuesto, emergencia: vEmergencia, metas: vMetas, margen: vMargen, laboratorio: vLaboratorio })[st.tab]();
@@ -4511,7 +4525,7 @@ function formPago(c, futuro) {
   const hoy = hoyISO().slice(0, 10), h0 = corteDe(c, 0), ant = corteDe(c, -1), cuentas = st.d.cuentas.filter(k => activa(k) && !esCredito(k) && k.tipo !== 'Tarjeta de regalo');
   const falta = Math.max(0, pendienteAnterior(c) - pagosEntre(c, '', h0)), corte = falta > 1 ? ant : h0, total = falta > 1 ? falta : Math.max(0, proyeccion(c, 0) - pagosEntre(c, h0, corteDe(c, 1)));
   const usd = futuro ? 0 : Math.min(enDolares(c, corte), conv(total, 'CRC', 'USD')), crc = Math.max(0, Math.round((total - conv(usd, 'USD', 'CRC')) * 100) / 100);
-  const sug = diaPagoDe(c, corte), fecha = futuro ? String(futuro.fecha).slice(0, 10) : sug < hoy ? hoy : sug, desde = futuro ? futuro.desde : (cuentas.find(k => k.tipo === 'Débito') || cuentas[0] || {}).id;
+  const sug = diaPagoDe(c, corte), fecha = futuro ? String(futuro.fecha).slice(0, 10) : sug < hoy ? hoy : sug, desde = futuro ? futuro.desde : (cuentaApartado() || cuentas.find(k => k.tipo === 'Débito') || cuentas[0] || {}).id;
   abrirSheet(`<h2>💳 ${futuro ? 'Pago programado' : 'Programar pago'}</h2><div class="meta-correo">${esc(c.nombre)}${futuro ? '' : ` · corte del ${fechaCorta(corte)}: ${money(Math.round(total))}${corte === h0 ? ' estimados' : ' por pagar'}`}</div>
     <div class="monto-in"><input id="ppCRC" type="number" inputmode="decimal" step="0.01" placeholder="Monto" value="${futuro ? esc(futuro.monto) : crc || ''}"><b style="padding:0 10px">${futuro && futuro.moneda === 'USD' ? '$ USD' : '₡ CRC'}</b></div>
     ${futuro ? '' : `<label class="campo"><span>Parte en dólares (opcional)</span><input id="ppUSD" type="number" inputmode="decimal" step="0.01" value="${usd || ''}" placeholder="0"></label>`}
@@ -4552,6 +4566,100 @@ function listaQuicks(cuenta) {
     `<button class="historial-item" data-act="editQuick" data-id="${esc(q.id)}"><span>${esc(emojiCargo(q))} ${esc(q.nombre)}<small>${[q.descripcion, (st.cats[q.categoria] || {}).nombre].filter(Boolean).map(esc).join(' · ')}</small></span><b>✏️</b></button>`).join(''));
 }
 
+/* ============ v8.4: calendario de la tarjeta y cuánto apartar cada viernes ============
+ * El ciclo no se guarda: sale de los movimientos. Se cuenta contra aPagar(c): el corte ya cerrado mientras no se pague y, desde que se
+ * registra el pago, lo estimado al corte siguiente. Por eso el porcentaje se reinicia solo. */
+const DIA_SUELDO = 5;   // viernes
+const APARTADO_CONF = 'misFinanzas.apartado';   // {cuenta, dias: {fecha de pago: true/false}}; solo en este dispositivo
+const cfgApartado = () => lsGet(APARTADO_CONF) || {};
+/** Cuenta donde se aparta para la tarjeta: la elegida o la que se llame "Presupuesto Virtual". */
+const cuentaApartado = () => { const l = st.d.cuentas.filter(c => activa(c) && !esCredito(c)); return l.find(c => c.id === cfgApartado().cuenta) || l.find(c => /presupuesto\s*virtual/i.test(c.nombre)) || null; };
+const VIERNES_APARTAR = 4;   // cada pago se reparte en 4 viernes
+/** Si el día de pago cae viernes, ¿ese sueldo también cuenta? Normalmente no; para el 15 de enero de 2027 Andy pidió que sí. Se cambia con la casilla. */
+const cuentaViernesPago = f => { const d = (cfgApartado().dias || {})[f]; return d == null ? f === '2027-01-15' : d; };
+const esSueldo = f => fechaDe(f).getDay() === DIA_SUELDO;
+/** Lo que entró a la cuenta un día, en colones. */
+const apartadoEl = (k, f) => st.d.movimientos.filter(m => String(m.fecha).slice(0, 10) === f).reduce((s, m) => s + Math.max(0, conv(efecto(m, k), k.moneda, 'CRC')), 0);
+/** Viernes para apartar de un pago: los 4 primeros después del pago anterior. Si hay un quinto queda libre, por si falta algo. */
+function viernesDe(c, pago) {
+  const l = []; for (let f = sumarDias(diaPagoDeMes(c, moverMes(pago.slice(0, 7), -1)), 1); f < pago; f = sumarDias(f, 1)) if (esSueldo(f)) l.push(f);
+  const plan = l.slice(0, VIERNES_APARTAR), libres = l.slice(VIERNES_APARTAR);
+  if (esSueldo(pago) && (cuentaViernesPago(pago) || plan.length < VIERNES_APARTAR)) plan.push(pago);
+  return { plan, libres };
+}
+/** Cobertura del próximo pago y reparto entre los viernes que quedan. */
+function planApartado(c) {
+  const hoy = hoyISO().slice(0, 10), x = aPagar(c), k = cuentaApartado(), V = viernesDe(c, x.fecha), cuentaElDia = V.plan.includes(x.fecha);
+  // un pago ya programado antes del corte está descontado de la proyección: también se descuenta de la cuenta de la que sale
+  const comprometido = !k || x.esPend ? 0 : pagosPendientes().filter(f => f.cuenta === c.id && f.desde === k.id && String(f.fecha).slice(0, 10) <= x.corte0).reduce((s, f) => s + enCRC(f), 0);
+  const tengo = k ? Math.max(0, conv(saldo(k), k.moneda, 'CRC') - comprometido) : 0, meta = Math.max(0, x.monto), falta = Math.max(0, meta - tengo);
+  const quedan = l => l.filter(f => f >= hoy && !(f === hoy && k && apartadoEl(k, f) > 0));
+  let viernes = quedan(V.plan); const usaLibre = !viernes.length; if (usaLibre) viernes = quedan(V.libres);   // el quinto viernes solo si ya pasaron los 4 y falta algo
+  const cada = viernes.length ? Math.ceil(falta / viernes.length / 100) * 100 : 0; let resto = falta;   // de ₡100 en ₡100; el último completa
+  const pasos = viernes.map(f => { const v = Math.min(resto, cada); resto -= v; return { f, v, pct: meta ? Math.min(100, Math.floor((meta - resto) / meta * 100 + 1e-6)) : 100 }; });
+  return { x, k, tengo, meta, falta: falta < 1 ? 0 : falta, sobra: Math.max(0, tengo - meta), pct: meta > .5 ? Math.min(100, Math.floor(tengo / meta * 100 + 1e-6)) : 100, pasos, cada, libres: usaLibre ? [] : V.libres, caeViernes: esSueldo(x.fecha), cuentaElDia };
+}
+/** Últimos cortes pagados: lo que se transfirió a la tarjeta entre un corte y el siguiente. */
+function ciclosPagados(c) {
+  return [-1, -2, -3, -4].map(n => { const corte = corteDe(c, n), fin = corteDe(c, n + 1), ms = st.d.movimientos.filter(m => m.tipo === 'Transferencia' && m.cuentaDestino === c.id && String(m.fecha).slice(0, 10) > corte && String(m.fecha).slice(0, 10) <= fin);
+    return { corte, total: ms.reduce((s, m) => s + enCRC(m), 0), fecha: ms.map(m => String(m.fecha).slice(0, 10)).sort().pop() }; }).filter(y => y.total > 0).slice(0, 3);
+}
+function detalleDiaTarjeta(c, f, P) {
+  const hoy = hoyISO().slice(0, 10), out = [], paso = P.pasos.find(y => y.f === f), k = P.k;
+  if (Number(f.slice(8)) === Number(diaPagoDeMes(c, f.slice(0, 7)).slice(8))) {
+    const pag = st.d.movimientos.filter(m => m.tipo === 'Transferencia' && m.cuentaDestino === c.id && String(m.fecha).slice(0, 10) === f).reduce((s, m) => s + enCRC(m), 0);
+    out.push(['💳 Día de pago de la tarjeta', pag ? 'pago anotado' : f === P.x.fecha ? `corte del ${fechaCorta(P.x.corte)}${P.x.esPend ? '' : ', estimado'}` : f < hoy ? 'sin pago anotado ese mismo día' : 'todavía sin estimar', pag ? m0(pag) : f === P.x.fecha ? m0(P.meta) : '']);
+  }
+  if (esSueldo(f)) {
+    const ap = k && f <= hoy ? apartadoEl(k, f) : 0;
+    if (ap) out.push(['💵 Día de sueldo', `apartado en ${esc(k.nombre)}`, m0(ap)]);
+    else if (paso && k) out.push(['💵 Día de sueldo', paso.v >= 1 ? `aparta esto y llegas al ${paso.pct} %` : 'no hace falta apartar', paso.v >= 1 ? m0(paso.v) : '✓']);
+    else out.push(['💵 Día de sueldo', f < hoy ? 'sin apartado anotado' : P.libres.includes(f) ? 'viernes libre: solo hace falta si te atrasas' : f === P.x.fecha ? 'es el mismo día del pago: no lo cuento para apartar' : f > P.x.fecha ? 'ya cuenta para el pago siguiente' : '', '']);
+  }
+  return `<div class="cat-detalle"><div class="cat-detalle-top"><div><b>${Mayus(fechaBonita(f))}</b></div><button class="cerrar" data-act="tcDia" data-v="${f}" aria-label="Cerrar">✕</button></div>${out.map(([a, b, v]) => `<div class="historial-item"><span>${a}<small>${b}</small></span><b>${v}</b></div>`).join('')}</div>`;
+}
+/** Día de pago dentro de un mes (15 de fábrica), aunque caiga en fin de semana. */
+const diaPagoDeMes = (c, ym) => ym + '-' + String(Math.min(diasDe(ym), Math.max(1, Number(c.diaPago) || 15))).padStart(2, '0');
+function tarjetaApartado(c) {
+  const P = planApartado(c), x = P.x, k = P.k, hoy = hoyISO().slice(0, 10), mesHoy = hoy.slice(0, 7);
+  // abre en el mes de la próxima fecha marcada, para no mostrar un mes que ya no tiene nada
+  let prox = hoy; for (let n = 0; n < 7 && !esSueldo(prox) && prox !== diaPagoDeMes(c, prox.slice(0, 7)); n++) prox = sumarDias(prox, 1);
+  const ym = st.tcMes = st.tcMes && st.tcMes >= mesHoy ? st.tcMes : prox.slice(0, 7), pago = diaPagoDeMes(c, ym);
+  if (st.tcDia && st.tcDia.slice(0, 7) !== ym) st.tcDia = '';
+  const celdas = Array((fechaDe(ym + '-01').getDay() + 6) % 7).fill('<i></i>');
+  for (let d = 1; d <= diasDe(ym); d++) {
+    const f = ym + '-' + String(d).padStart(2, '0'), esP = f === pago, esV = esSueldo(f), paso = P.pasos.some(y => y.f === f && y.v >= 1);
+    celdas.push(`<button class="cal-d ${f === hoy ? 'hoy' : ''} ${f < hoy ? 'pas' : ''} ${st.tcDia === f ? 'on' : ''} ${esP || esV ? 'con' : ''} ${esP ? 'pago' : ''}" data-act="tcDia" data-v="${f}" ${esP || esV ? '' : 'disabled'} aria-label="${d} de ${MESES[Number(ym.slice(5)) - 1]}${esP ? ': pago de la tarjeta' : ''}${esV ? ': día de sueldo' : ''}${paso ? ', toca apartar' : ''}"><span>${d}</span>${esP || esV ? `<em class="${esP && esV ? 'dos' : ''}">${esP ? '💳' : ''}${esV ? '💵' : ''}</em>` : ''}</button>`);
+  }
+  let h = `<div class="card"><h3>${conI('🗓️ Pago y apartados', 'apartado', c.id)}</h3><div class="mes-nav"><button data-act="tcMes" data-d="-1" ${ym <= mesHoy ? 'disabled' : ''} aria-label="Mes anterior">‹</button><span>${nombreMes(ym)}</span><button data-act="tcMes" data-d="1" ${ym >= moverMes(mesHoy, 2) ? 'disabled' : ''} aria-label="Mes siguiente">›</button></div>
+    <div class="cal"><b>L</b><b>K</b><b>M</b><b>J</b><b>V</b><b>S</b><b>D</b>${celdas.join('')}</div>`;
+  h += st.tcDia ? detalleDiaTarjeta(c, st.tcDia, P) : `<p class="nota">💳 pago de la tarjeta · 💵 sueldo. Toca un día para ver el detalle.</p>`;
+  if (!k) return h + `<button class="aviso" data-act="confApartado"><span style="font-size:20px">👛</span><span><b>Elige en qué cuenta apartas</b> para pagar la tarjeta y te digo cuánto llevas.</span></button></div>`;
+  if (P.meta <= .5) h += `<div class="dias-pago" style="margin:14px 0 0"><b>✓</b><span>No tienes nada por pagar<small>En ${esc(k.nombre)} hay ${m0(P.tengo)}, que cuentan para el corte del ${fechaCorta(x.corte0)}.</small></span></div>`;
+  else {
+    const n = P.pasos.length, iguales = n > 1 && P.pasos.every(y => Math.abs(y.v - P.cada) < 1), vence = x.dias < 0;
+    h += `<div class="cubre"><div class="cubre-top"><b>${P.pct} %</b><span>cubierto<small>${m0(P.tengo)} de ${m0(P.meta)}${x.esPend ? '' : ' estimados'}</small></span></div>
+      <div class="barra" role="progressbar" aria-valuenow="${P.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Cobertura del pago" style="--c:${P.falta ? 'var(--accent)' : 'var(--green)'}"><i style="width:${P.pct}%"></i></div>
+      <p class="nota" style="margin:0 0 10px">${x.esPend ? 'Corte' : 'Proyección al corte'} del ${fechaCorta(x.corte)}, se paga el ${fechaCorta(x.fecha)}. Lo apartado es el saldo de ${esc(k.nombre)}.</p></div>`;
+    if (!P.falta) h += `<div class="aviso-mini">✅ <b>Ya tienes completo este pago.</b> ${P.sobra >= 1 ? `Te sobran ${m0(P.sobra)}: puedes usarlos o dejarlos para el siguiente.` : ''}${x.esPend ? '' : ' Si compras más con la tarjeta antes del corte, el monto sube.'}</div>`;
+    else if (!n) h += `<div class="aviso-mini">⚠️ ${vence ? `El día de pago era el ${fechaCorta(x.fecha)}.` : `No queda otro viernes antes del ${fechaCorta(x.fecha)}.`} Te faltan <b>${m0(P.falta)}</b> para completar el pago.</div>`;
+    else h += `<div class="dias-pago" style="margin:0 0 6px"><b>${n}</b><span>${n === 1 ? 'viernes para apartar' : 'viernes: aparta'} ${m0(P.pasos[0].v)}${n > 1 ? ' en cada uno' : ''}<small>Te faltan ${m0(P.falta)} para el pago del ${fechaCorta(x.fecha)}${n > 1 && !iguales ? '; el último es un poco menos' : ''}</small></span></div>
+      ${P.pasos.map(y => `<div class="historial-item"><span>${Mayus(DIAS[DIA_SUELDO])} ${fechaCorta(y.f)}<small>llegas al ${y.pct} %</small></span><b>${m0(y.v)}</b></div>`).join('')}`;
+    if (P.falta && P.caeViernes && x.dias >= 0) h += `<label class="check" style="margin:8px 0 0"><input type="checkbox" data-viernes-pago="${x.fecha}" ${P.cuentaElDia ? 'checked' : ''}><span>El ${fechaCorta(x.fecha)} cae viernes: contar también ese sueldo</span></label>`;
+  }
+  h += `<div class="fila-btn" style="margin:12px 0 0">${P.falta ? `<button class="btn pri" data-act="anotarApartado" data-id="${esc(c.id)}">💵 Anotar apartado</button>` : ''}<button class="btn ${P.falta ? '' : 'pri'}" data-act="programarPago" data-id="${esc(c.id)}">💳 Registrar pago</button></div>`;
+  const ya = ciclosPagados(c);
+  if (ya.length) h += `<div class="dia" style="margin:16px 2px 2px;text-transform:none"><span>Pagos anteriores</span></div>${ya.map(y => `<div class="historial-item"><span>Corte del ${fechaCorta(y.corte)}<small>pagado el ${fechaCorta(y.fecha)}</small></span><b>${m0(y.total)}</b></div>`).join('')}`;
+  return h + `<p class="nota" style="margin-bottom:0">Al registrar el pago, la cuenta empieza de nuevo hacia el corte siguiente. <a data-act="confApartado" style="color:var(--accent);font-weight:650">Cambiar cuenta</a></p></div>`;
+}
+function formApartado() {
+  const k = cuentaApartado();
+  abrirSheet(`<h2>👛 ¿Dónde apartas para la tarjeta?</h2><p class="nota" style="margin-top:0">El saldo de esa cuenta se compara con lo que toca pagar.</p>
+    <label class="campo"><span>Cuenta</span><select id="apCuenta">${st.d.cuentas.filter(c => activa(c) && !esCredito(c) && c.tipo !== 'Tarjeta de regalo').map(c => `<option value="${esc(c.id)}" ${k && c.id === k.id ? 'selected' : ''}>${esc(c.nombre)}</option>`).join('')}</select></label>
+    <button class="btn pri" data-act="guardarApartado">Guardar</button>`);
+}
+document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-viernes-pago]')) { lsSet(APARTADO_CONF, Object.assign(cfgApartado(), { dias: Object.assign({}, cfgApartado().dias, { [e.target.dataset.viernesPago]: e.target.checked }) })); vRepintar(); } });
+
 function vTarjetas() {
   const tarjetas = st.d.cuentas.filter(c => esCredito(c) && activa(c));
   let h = volverMas();
@@ -4588,7 +4696,7 @@ function vTarjetas() {
     h += `<div class="dia" style="margin:14px 2px 4px;text-transform:none">${lim ? 'Crédito usado' : 'Deuda'} · últimos 6 meses</div><div class="linea" style="height:140px"><canvas id="u-${esc(c.id)}"></canvas></div>`;
     h += `<div class="fila-btn" style="margin:12px 0 0"><button class="btn" data-act="filtrarCuenta" data-id="${esc(c.id)}">Ver movimientos</button></div></div>`;
 
-    h += tarjetaQuick(c) + tarjetaCorte(c);
+    h += (c === tarjetas[0] ? tarjetaApartado(c) : '') + tarjetaQuick(c) + tarjetaCorte(c);
     h += `<div class="card"><h3>${conI('🏦 Líneas de financiamiento', 'lineas', c.id)} <a data-act="nuevaLinea" data-id="${esc(c.id)}">+ Agregar</a></h3>${lineas.map(itemCuota).join('')}
       <p class="nota" style="margin:${lineas.length ? '8px' : '0'} 0 0">Son préstamos ligados a la tarjeta: no usan tu límite, pero su cuota se cobra cada mes junto con la tarjeta. Se anota sola en su día, y no cuenta como gasto nuevo.</p></div>`;
     h += `<div class="card"><h3>${conI('Compras a cuotas', 'cuotas', c.id)} <a data-act="nuevaCuota" data-id="${esc(c.id)}">+ Agregar</a></h3>`;
@@ -4857,17 +4965,19 @@ function statsProducto(p) {
   usados.forEach((c, k) => {
     const fin = c.acabado || (usados[k + 1] && aperturaDe(usados[k + 1]));
     c._dias = fin ? Math.max(0, diasEntre(aperturaDe(c), fin)) : null;
-    if (c._dias != null) dur.push({ dias: c._dias, cant: Number(c.cantidad) || 1 });
+    if (c._dias != null) dur.push({ dias: c._dias, cant: Number(c.cantidad) || 1, m: c.marca || '', u: c.unidad });
   });
   const rec = dur.slice(-5);
   const prom = rec.length ? rec.reduce((s, x) => s + x.dias, 0) / rec.length : null;
   const rinde = rec.length ? rec.reduce((s, x) => s + x.dias / x.cant, 0) / rec.length : null; // días por unidad
+  // si ya se sabe cuánto dura esa marca, se usa eso; si no, el promedio del producto
+  const rindeDe = c => { const l = c && c.marca ? dur.filter(x => x.m === c.marca && x.u === c.unidad).slice(-5) : []; return l.length ? l.reduce((s, x) => s + x.dias / x.cant, 0) / l.length : rinde; };
   const ult = usados[usados.length - 1] || null;              // lo último que se abrió
   const ultCompra = cs[cs.length - 1] || null;
   const desde = ult ? diasEntre(aperturaDe(ult), hoy) : null;
   const acabado = ult && ult.acabado;
   // duración esperada de lo que está abierto, ajustada a la cantidad
-  const esperado = ult && rinde ? rinde * (Number(ult.cantidad) || 1) : prom;
+  const esperado = ult && rinde ? rindeDe(ult) * (Number(ult.cantidad) || 1) : prom;
   const restante = ult && !acabado && esperado ? Math.round(esperado - desde) : null;
   const pus = cs.map(c => c._pu).filter(x => x != null);
   const puProm = pus.length ? pus.reduce((a, b) => a + b, 0) / pus.length : null;
@@ -4876,7 +4986,7 @@ function statsProducto(p) {
   const mensual = prom ? precioProm / prom * 30 : null;
   const porVencer = cs.filter(c => c.vencimiento && (sinAbrir(c) || (enUso(c) && c._dias == null)))
     .sort((a, b) => String(a.vencimiento).localeCompare(String(b.vencimiento)));
-  return { cs, usados, stock, porVencer, durs: rec.map(x => x.dias / x.cant), prom, rinde, ult, ultCompra, desde, desdeCompra: ultCompra ? diasEntre(ultCompra.fecha, hoy) : null, acabado, esperado, restante, puProm, total, mensual,
+  return { cs, usados, stock, porVencer, durs: rec.map(x => x.dias / x.cant), prom, rinde, rindeDe, ult, ultCompra, desde, desdeCompra: ultCompra ? diasEntre(ultCompra.fecha, hoy) : null, acabado, esperado, restante, puProm, total, mensual,
     valorStock: stock.reduce((s, c) => s + precioCRC(c), 0), vida: esperado && ult && !acabado ? Math.min(1, desde / esperado) : acabado ? 1 : null };
 }
 /** Precio completo de una compra, aunque se haya separado al abrir una parte. */
@@ -4925,6 +5035,7 @@ function imgProducto(p, cls) {
 function vAlacena() {
   if (st.alaVista === 'cal') return vCalendario();
   if (st.alaVista === 'lista') return vLista();
+  if (st.alaVista === 'marcas') return vMarcas();
   const prods = st.d.productos || [];
   const cat = st.catAlacena || '', q = (st.busqAlacena || '').toLowerCase();
   const mes = hoyISO().slice(0, 7), prevMes = moverMes(mes, -1), hoyD = Number(hoyISO().slice(8, 10));
@@ -4968,7 +5079,7 @@ function vAlacena() {
   h += `<div class="chips" id="chipsAla"><button class="chip ${!cat && !fil ? 'on' : ''}" data-act="catAlacena" data-id="">Todo</button>` +
     [['stock', '📦 En stock'], ['vence', '⏰ Con vencimiento']].map(([v, t]) => `<button class="chip ${fil === v ? 'on' : ''}" data-act="filtroAlacena" data-v="${v}">${t}</button>`).join('') +
     Object.keys(CAT_ALACENA).map(k => `<button class="chip ${cat === k ? 'on' : ''}" data-act="catAlacena" data-id="${k}">${CAT_ALACENA[k]} ${k}</button>`).join('') + `</div>`;
-  const lista = prods.filter(p => (!cat || p.categoria === cat) && (!fil || (fil === 'stock' ? stats[p.id].stock : stats[p.id].porVencer).length) && (!q || String(p.nombre).toLowerCase().includes(q)))
+  const lista = prods.filter(p => (!cat || p.categoria === cat) && (!fil || (fil === 'stock' ? stats[p.id].stock : stats[p.id].porVencer).length) && (!q || (p.nombre + ' ' + marcasDe(p).map(m => m.n).join(' ')).toLowerCase().includes(q)))
     .sort((a, b) => fil === 'vence' ? String(stats[a.id].porVencer[0].vencimiento).localeCompare(String(stats[b.id].porVencer[0].vencimiento))
       : String((stats[b.id].ultCompra || {}).fecha || '').localeCompare(String((stats[a.id].ultCompra || {}).fecha || '')));
   h += `<div class="card" style="padding:4px 16px;margin-top:12px"><h3 style="margin:12px 0 4px">Tus productos <a data-act="nuevoProducto">+ Etiqueta</a></h3>`;
@@ -4976,7 +5087,7 @@ function vAlacena() {
     const color = x.vida == null ? 'var(--muted)' : x.vida >= .85 ? 'var(--red)' : x.vida >= .6 ? '#E9C46A' : 'var(--green)';
     return `<button class="prod" data-act="verProducto" data-id="${esc(p.id)}">${imgProducto(p)}
       <div class="info"><div class="d">${esc(p.nombre)}</div>
-        <div class="m">${x.ultCompra ? 'Comprado ' + (x.desdeCompra === 0 ? 'hoy' : `hace ${x.desdeCompra} día${x.desdeCompra === 1 ? '' : 's'}`) + (x.prom ? ` · dura ~${Math.round(x.prom)} días` : '') : 'Sin compras todavía'}</div>
+        <div class="m">${x.ultCompra ? 'Comprado ' + (x.desdeCompra === 0 ? 'hoy' : `hace ${x.desdeCompra} día${x.desdeCompra === 1 ? '' : 's'}`) + (x.prom ? ` · dura ~${Math.round(x.prom)} días` : '') : 'Sin compras todavía'}${marcasDe(p).length > 1 ? ` · ${marcasDe(p).length} marcas` : ''}</div>
         ${x.vida != null ? `<div class="vida"><i style="width:${(x.vida * 100).toFixed(0)}%;--c:${color}"></i></div>` : ''}
         ${x.stock.length || (x.porVencer[0] && venceInfo(x.porVencer[0]).d <= 30) ? `<div class="chips-mini">${x.stock.length ? `<span class="chip-mini alerta">📦 ${esc(stockTxt(x.stock))} sin abrir</span>` : ''}${x.porVencer[0] && venceInfo(x.porVencer[0]).d <= 30 ? `<span class="chip-mini ${venceInfo(x.porVencer[0]).cls}">⏰ ${venceInfo(x.porVencer[0]).txt}</span>` : ''}</div>` : ''}</div>
       <div class="v">${x.puProm != null ? money(x.puProm) : ''}<small>${x.puProm != null ? 'por ' + esc(unidad1(p.unidad)) : ''}</small></div></button>`; }).join('')
@@ -5028,7 +5139,7 @@ function formAbrir(c) {
     <button class="btn pri" data-act="confirmarAbrir" data-id="${esc(c.id)}">Abrir</button>`);
 }
 const datosCompra = c => ({ id: c.id, producto: c.producto, fecha: c.fecha, cantidad: c.cantidad, unidad: c.unidad, precio: c.precio, moneda: c.moneda, nota: c.nota || '',
-  estado: c.estado || '', abierto: c.abierto || '', vencimiento: c.vencimiento || '' });
+  estado: c.estado || '', abierto: c.abierto || '', vencimiento: c.vencimiento || '', marca: c.marca || '' });
 /** Los cambios para abrir `k` de una compra. Si se abre una parte, el resto se queda en la compra original como stock.
  *  Se mandan cantidades finales (no restas), así repetir el envío no cambia el resultado. */
 function cambiosAbrir(c, k, fecha) {
@@ -5057,23 +5168,23 @@ function verProducto(p) {
     <div><small>Precio promedio</small><b>${x.puProm != null ? money(x.puProm) + ' / ' + esc(unidad1(p.unidad)) : '—'}</b></div>
     <div><small>Gasto mensual estimado</small><b>${x.mensual != null ? money(x.mensual) : '—'}</b></div>
     <div><small>Compras</small><b>${x.cs.filter(c => !c.lote).length}</b></div><div><small>Total gastado</small><b>${money(x.total)}</b></div></div>`;
+  if (!st.faltaMarcas && marcasDe(p).length) h += `<div class="dia" style="margin:2px 2px 0;text-transform:none"><span>🏷️ Marcas de ${esc(p.nombre)}</span><button style="color:var(--accent);font-weight:650" data-act="ordenarMarcas" data-id="${esc(p.id)}">Ordenar</button></div><div style="margin-bottom:12px">${filasMarcas(p, x)}</div>`;
+  else if (!st.faltaMarcas && x.cs.length) h += `<button class="btn" data-act="ordenarMarcas" data-id="${esc(p.id)}">🏷️ Separar por marcas</button>`;
   if (x.stock.length) h += `<div class="dia" style="margin:2px 2px 0;text-transform:none"><span>📦 Sin abrir: ${esc(stockTxt(x.stock))}</span><span>${money(x.valorStock)}</span></div><div style="margin-bottom:12px">` + x.stock.map(c =>
-    `<div class="stock-fila"><span>${esc(cantTxt(c.cantidad, c.unidad))} · ${money(c.precio, c.moneda)}<small>Comprado ${elFecha(c.fecha)}${c.vencimiento ? ' · ' + venceInfo(c).txt : ''}</small></span><button data-act="abrirStock" data-id="${esc(c.id)}">Abrir</button></div>`).join('') + `</div>`;
+    `<div class="stock-fila"><span>${esc(cantTxt(c.cantidad, c.unidad))} · ${money(c.precio, c.moneda)}<small>${nombreMarca(p, c.marca) ? `🏷️ ${esc(nombreMarca(p, c.marca))} · ` : ''}Comprado ${elFecha(c.fecha)}${c.vencimiento ? ' · ' + venceInfo(c).txt : ''}</small></span><button data-act="abrirStock" data-id="${esc(c.id)}">Abrir</button></div>`).join('') + `</div>`;
   if (x.cs.filter(c => c._pu != null && !c.lote).length >= 2) h += `<div class="dia" style="margin:2px 2px 4px;text-transform:none">Precio por ${esc(unidad1(p.unidad))}</div><div style="height:120px;margin-bottom:12px"><canvas id="cPU"></canvas></div>`;
   if (x.ult) h += x.acabado ? `<button class="btn" data-act="acabado" data-id="${esc(x.ult.id)}" data-v="">Todavía me queda (deshacer)</button>`
     : `<button class="btn" data-act="acabado" data-id="${esc(x.ult.id)}" data-v="hoy">Se me acabó hoy</button>
     ${UNIDADES_CONTABLES.includes(x.ult.unidad) && !x.stock.length ? `<button class="btn" data-act="editCompraAla" data-id="${esc(x.ult.id)}">Tengo parte sin abrir</button>` : ''}`;
   h += `<button class="btn pri" data-act="nuevaCompraDe" data-id="${esc(p.id)}">+ Registrar compra</button>`;
-  if (x.cs.length) h += `<div class="dia" style="margin:16px 2px 2px">Historial</div>` + x.cs.slice().reverse().map(c =>
-    `<button class="historial-item" data-act="editCompraAla" data-id="${esc(c.id)}"><span>${fechaBonita(String(c.fecha))}<small>${esc(cantTxt(c.cantidad, c.unidad))}${c.vencimiento && c._dias == null && c.estado !== 'Descartado' ? ' · ' + venceInfo(c).txt : ''}${c.nota ? ' · ' + esc(c.nota) : ''}</small></span>
-      <span style="text-align:right;font-weight:700">${money(c.precio, c.moneda)}<small>${c._dias != null ? 'duró ' + c._dias + ' días' : sinAbrir(c) ? 'sin abrir' : c.estado === 'Descartado' ? 'descartado' : 'en uso'}${c._pu != null ? ' · ' + money(c._pu) + '/' + esc(unidad1(c.unidad)) : ''}</small></span></button>`).join('');
+  if (x.cs.length) h += `<div class="dia" style="margin:16px 2px 2px">Historial</div>` + x.cs.slice().reverse().map(c => filaCompra(c, p, true)).join('');
   h += `<button class="btn" data-act="editProducto" data-id="${esc(p.id)}" style="margin-top:12px">Editar etiqueta</button>`;
   abrirSheet(h);
   if (window.Chart && $('#cPU')) {
     const pal = paleta(), cs = x.cs.filter(c => c._pu != null && !c.lote);
     st.charts.push(new Chart($('#cPU'), { type: 'line',
       data: { labels: cs.map(c => fechaCorta(c.fecha)), datasets: [{ data: cs.map(c => c._pu), borderColor: pal.accent, backgroundColor: degradado(pal.accent, .2), fill: true, tension: .3, pointRadius: 3, pointBackgroundColor: pal.accent, borderWidth: 2 }] },
-      options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: k => ' ' + money(k.raw) } } },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: k => ' ' + money(k.raw) + (nombreMarca(p, cs[k.dataIndex].marca) ? ' · ' + nombreMarca(p, cs[k.dataIndex].marca) : '') } } },
         scales: { x: { grid: { display: false }, ticks: { color: pal.muted, maxTicksLimit: 5 } }, y: { grid: { color: pal.grid }, border: { display: false }, ticks: { color: pal.muted, maxTicksLimit: 3, callback: v => money(v) } } } } }));
   }
 }
@@ -5086,10 +5197,11 @@ function formProducto(p, opciones) {
   let h = `<h2>${nuevo ? 'Nueva etiqueta' : 'Editar etiqueta'}</h2>
     <label class="campo" style="margin-bottom:6px"><span>Ícono</span></label>
     <div class="icono-ed"><div id="pPrev"></div><div class="der"><div class="seg" id="pModo"><button type="button" data-m="emoji">Emoji</button><button type="button" data-m="foto">Foto</button></div><div id="pIcono"></div></div></div>
-    <label class="campo"><span>Nombre</span><input id="pNombre" value="${esc(p.nombre)}" placeholder="Ej: Arroz"></label>
+    <label class="campo"><span>Nombre</span><input id="pNombre" value="${esc(p.nombre)}" placeholder="Ej: Jabón corporal"></label>
+    ${!nuevo && !st.faltaMarcas && comprasDe(p.id).length ? `<div class="aviso-mini" id="pOjo" style="display:none;margin:0 0 12px">¿Compraste otra marca? Deja aquí el nombre general y registra la compra con su marca. Así cada una guarda su precio y su duración.<button type="button" class="btn" style="margin:8px 0 0" data-act="nuevaCompraDe" data-id="${esc(p.id)}">Registrar compra de otra marca</button></div>` : ''}
     <div class="fila2"><label class="campo"><span>Tipo</span><select id="pCat">${Object.keys(CAT_ALACENA).map(k => `<option ${k === p.categoria ? 'selected' : ''}>${k}</option>`).join('')}</select></label>
       <label class="campo"><span>Se mide en</span><select id="pUnidad">${UNIDADES.map(u => `<option ${u === p.unidad ? 'selected' : ''}>${u}</option>`).join('')}</select></label></div>
-    <label class="campo"><span>Nota (opcional)</span><input id="pNota" value="${esc(p.nota)}" placeholder="Marca preferida, tamaño…"></label>
+    <label class="campo"><span>Nota (opcional)</span><input id="pNota" value="${esc(p.nota)}" placeholder="Dónde lo compras, cuál te gusta…"></label>
     <button class="btn pri" data-act="guardarProducto">Guardar</button>
     ${nuevo ? '' : `<button class="btn peligro" data-act="borrarProducto" data-id="${esc(p.id)}">Eliminar etiqueta y su historial</button>`}`;
   abrirSheet(h);
@@ -5107,6 +5219,7 @@ function formProducto(p, opciones) {
   $('#pModo').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { estado.modo = b.dataset.m; pintar(); } });
   $('#pIcono').addEventListener('click', e => { const b = e.target.closest('[data-emo]'); if (b) { estado.emoji = b.dataset.emo; $('#pEmoji').value = estado.emoji; previa(); } });
   $('#pCat').addEventListener('change', previa);
+  if ($('#pOjo')) $('#pNombre').addEventListener('input', () => { $('#pOjo').style.display = $('#pNombre').value.trim() !== p.nombre ? '' : 'none'; });
   pintar();
   formProducto.pintar = pintar; formProducto.estado = estado; formProducto.opciones = opciones || {};
   formProducto.leer = () => ({ id: p.id, nombre: $('#pNombre').value.trim(), emoji: estado.emoji || CAT_ALACENA[$('#pCat').value] || '', categoria: $('#pCat').value, unidad: $('#pUnidad').value, foto: estado.modo === 'foto' ? estado.foto : null, nota: $('#pNota').value });
@@ -5121,6 +5234,7 @@ function formCompraAlacena(c, preset) {
   let h = `<h2>${nuevo ? '🧺 Compra de alacena' : 'Editar compra'}</h2>
     ${nuevo ? `<input class="buscar" id="cBuscar" placeholder="🔍  Buscar etiqueta…" style="margin-bottom:10px;box-shadow:none;background:var(--soft)">` : ''}
     <div class="prod-pick" id="cProds"></div>
+    ${st.faltaMarcas ? '' : `<div id="cMarcaW"><label class="campo" style="margin-bottom:6px"><span>Marca o presentación (opcional)</span><input id="cMarca" maxlength="60" autocomplete="off" placeholder="Ej: Protex 3 barras" value="${esc(nombreMarca(prods.find(p => p.id === c.producto), c.marca))}"></label><div class="chips" id="cMarcas" style="flex-wrap:wrap;padding:0"></div><p class="nota" id="cMarcaN" style="margin:6px 0 12px"></p></div>`}
     <div class="fila2"><label class="campo"><span>Cantidad</span><input id="cCant" type="number" inputmode="decimal" step="any" value="${esc(c.cantidad)}" placeholder="1"></label>
       <label class="campo"><span>Unidad</span><select id="cUnidad">${UNIDADES.map(u => `<option ${u === (c.unidad || unidadDe(c.producto)) ? 'selected' : ''}>${u}</option>`).join('')}</select></label></div>
     <div class="monto-in"><input id="cPrecio" type="number" inputmode="decimal" step="0.01" placeholder="Precio" value="${esc(c.precio)}">
@@ -5138,6 +5252,20 @@ function formCompraAlacena(c, preset) {
     <button class="btn pri" data-act="guardarCompraAla">Guardar</button>
     ${nuevo ? `<button class="btn" data-act="guardarCompraAla" data-v="otro">Guardar y agregar otro</button>` : (sinAbrir(c) ? `<button class="btn" data-act="descartarCompra" data-id="${esc(c.id)}">Ya no lo tengo (se venció o lo boté)</button>` : '') + botonesBorrar('borrarCompraAla', c.id)}`;
   abrirSheet(h);
+  // Marca: al elegir una conocida se llena lo que trae el paquete (si no lo has escrito tú) y se muestra su último precio
+  let puesta = '';
+  const pintarMarca = llenar => {
+    if (!$('#cMarcaW')) return;
+    const p = prods.find(x => x.id === estado.producto), l = marcasDe(p), m = marcaPorNombre(l, $('#cMarca').value); $('#cMarcaW').style.display = p ? '' : 'none'; if (!p) return;
+    $('#cMarcas').innerHTML = l.map(x => `<button type="button" class="chip ${m && m.i === x.i ? 'on' : ''}" data-mk="${esc(x.i)}">${esc(x.n)}</button>`).join('');
+    const u = m && ultimaCompra(p.id, m.i);
+    if (llenar && nuevo && (m || puesta) && (!$('#cCant').value || $('#cCant').value === puesta)) {
+      const env = ['paquetes', 'botellas'].includes(u ? u.u : p.unidad), cu = m && !env && Number(m.c) > 0 ? [String(m.c), m.u] : ['', u ? u.u : p.unidad];
+      $('#cCant').value = puesta = cu[0]; $('#cUnidad').value = cu[1]; pintarUso();
+    }
+    $('#cPrecio').placeholder = u ? 'Antes ' + Math.round(u.precio) : 'Precio';
+    $('#cMarcaN').textContent = u ? `La última vez: ${cantTxt(Math.round(u.n * 1000) / 1000, u.u)} por ${money(u.precio)}.` : $('#cMarca').value.trim() && !m ? 'Marca nueva: se guarda con el tamaño que pongas abajo.' : '';
+  };
   // Abierto o sin abrir. Si ya hay uno en uso no se adivina: se pregunta.
   const otroEnUso = () => { const p = prods.find(x => x.id === estado.producto); if (!p) return null; return statsProducto(p).usados.find(x => x._dias == null && x.id !== c.id) || null; };
   const pintarUso = () => {
@@ -5158,48 +5286,181 @@ function formCompraAlacena(c, preset) {
   $('#cFecha').addEventListener('change', () => { if ($('#cAbierto').value === fechaPrev) $('#cAbierto').value = $('#cFecha').value; fechaPrev = $('#cFecha').value; });
   const pintar = () => {
     const q = $('#cBuscar') ? $('#cBuscar').value.toLowerCase() : '';
-    const lista = nuevo ? prods.filter(p => !q || String(p.nombre).toLowerCase().includes(q)) : prods.filter(p => p.id === c.producto);
+    const lista = nuevo ? prods.filter(p => !q || (p.nombre + ' ' + marcasDe(p).map(m => m.n).join(' ')).toLowerCase().includes(q)) : prods.filter(p => p.id === c.producto);
     $('#cProds').innerHTML = lista.map(p => {
       return `<button type="button" data-prod="${esc(p.id)}" class="${p.id === estado.producto ? 'on' : ''}">${imgProducto(p, 'pp-img')}<span>${esc(p.nombre)}</span></button>`; }).join('') +
       (nuevo ? `<button type="button" class="nuevo" data-nuevo="1"><span class="pp-img">＋</span><span>Nueva etiqueta</span></button>` : '');
   };
-  pintar(); pintarUso();
+  pintar(); pintarUso(); pintarMarca(!!c.marca);
+  if ($('#cMarcaW')) { $('#cMarca').addEventListener('input', () => pintarMarca(true));
+    $('#cMarcas').addEventListener('click', e => { const b = e.target.closest('[data-mk]'); if (!b) return; const n = nombreMarca(prods.find(x => x.id === estado.producto), b.dataset.mk); $('#cMarca').value = b.classList.contains('on') ? '' : n; pintarMarca(true); }); }
   if (estado.producto) { const on = $('#cProds .on'); if (on) $('#cProds').scrollTop = Math.max(0, on.offsetTop - $('#cProds').offsetTop - 60); }
   if ($('#cBuscar')) $('#cBuscar').addEventListener('input', pintar);
   $('#cProds').addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.nuevo) { formProducto(null, { volverACompra: { fecha: $('#cFecha').value, nombre: $('#cBuscar') ? $('#cBuscar').value : '' } }); if (formProducto.opciones.volverACompra.nombre) $('#pNombre').value = formProducto.opciones.volverACompra.nombre; return; }
-    estado.producto = b.dataset.prod; $('#cUnidad').value = unidadDe(estado.producto); pintar(); pintarUso();
+    estado.producto = b.dataset.prod; $('#cUnidad').value = unidadDe(estado.producto); if ($('#cMarca')) $('#cMarca').value = ''; pintar(); pintarUso(); pintarMarca(true);
   });
   if ($('#cGasto')) $('#cGasto').addEventListener('change', () => { $('#cCuentaWrap').style.display = $('#cGasto').checked ? '' : 'none'; });
   formCompraAlacena.leer = () => ({ id: c.id, producto: estado.producto, fecha: $('#cFecha').value, cantidad: $('#cCant').value || 1, unidad: $('#cUnidad').value,
     precio: $('#cPrecio').value, moneda: $('#cMoneda').value, nota: $('#cNota').value, anotarGasto: !!($('#cGasto') && $('#cGasto').checked), cuenta: $('#cCuenta') ? $('#cCuenta').value : '',
     vencimiento: $('#cVence').value, estado: estado.uso, abierto: estado.uso === 'En uso' ? $('#cAbierto').value || $('#cFecha').value : '',
-    ...(estado.uso === 'Sin abrir' ? { acabado: '' } : {}), abre: estado.parte && $('#cAbre').value ? Number($('#cAbre').value) : 0 });
+    ...(estado.uso === 'Sin abrir' ? { acabado: '' } : {}), abre: estado.parte && $('#cAbre').value ? Number($('#cAbre').value) : 0, marcaTxt: $('#cMarca') ? $('#cMarca').value.trim() : null });
+}
+
+/* ============ v8.2: Marcas de un producto ============
+ * La etiqueta es el producto en general («Jabón corporal»). Sus marcas o presentaciones van en la columna Marcas de Productos, en JSON:
+ * [{ i: id, n: nombre, c: cuánto trae el paquete, u: unidad }]. Cada compra guarda de cuál fue en su columna Marca (el id). */
+const marcasDe = p => parseFotos(p && p.marcas);
+const marcaDe = (p, id) => id ? marcasDe(p).find(m => m.i === id) || null : null;
+const nombreMarca = (p, id) => (marcaDe(p, id) || {}).n || '';
+const marcaPorNombre = (l, n) => l.find(m => m.n.trim().toLowerCase() === String(n).trim().toLowerCase()) || l.find(m => enTokens(n) && enTokens(m.n) === enTokens(n)) || null;
+const productoCon = (p, marcas) => ({ id: p.id, nombre: p.nombre, categoria: p.categoria, unidad: p.unidad, emoji: p.emoji, foto: parseFoto(p.foto), nota: p.nota || '', marcas });
+/** Id de la marca escrita; si no existe la agrega a `l`. El tamaño del paquete sale de esa compra. */
+function idMarca(l, nombre, c, u) {
+  const n = String(nombre || '').trim().slice(0, 60); if (!n) return '';
+  const ya = marcaPorNombre(l, n); if (ya) return ya.i;
+  const env = ['paquetes', 'botellas'].includes(u) || !(Number(c) > 0), m = { i: nuevoId(), n: n.charAt(0).toUpperCase() + n.slice(1), c: env ? '' : Number(c), u: env ? '' : u };
+  l.push(m); return m.i;
+}
+const traeTxt = m => m && Number(m.c) > 0 && m.u ? `trae ${cantTxt(Number(m.c), m.u)}` : '';
+/** Lo que de verdad trae una compra, en unidad, g o ml, para poder comparar paquetes distintos. */
+function contenidoDe(c, m) {
+  let n = Number(c.cantidad) || 1, u = c.unidad;
+  if (['paquetes', 'botellas'].includes(u) && m && Number(m.c) > 0 && m.u) { n *= Number(m.c); u = m.u; }
+  return u === 'kg' ? { n: n * 1000, u: 'g' } : u === 'L' ? { n: n * 1000, u: 'ml' } : { n, u };
+}
+const base100 = u => u === 'g' || u === 'ml' ? 100 : 1;
+const porBase = u => base100(u) === 100 ? '100 ' + u : unidad1(u);
+/** Precio y duración de una marca. `costoDia` = lo que pagaste ÷ los días que duró: sirve para comparar aunque el paquete traiga otra cantidad. */
+function statsMarca(p, id, x) {
+  x = x || statsProducto(p); const m = marcaDe(p, id), cs = x.cs.filter(c => c.marca === id), ult = cs[cs.length - 1] || null;
+  const r = { m, cs, ult, compras: cs.filter(c => !c.lote).length, total: cs.reduce((s, c) => s + precioCRC(c), 0), u: ult ? contenidoDe(ult, m).u : '', precioUlt: ult ? precioLote(ult, x.cs) : 0, pu: null, rinde: null, costoDia: null };
+  const mismas = cs.map(c => ({ c, k: contenidoDe(c, m), v: precioCRC(c) })).filter(y => y.k.u === r.u), b = base100(r.u), suma = (l, f) => l.reduce((s, y) => s + f(y), 0);
+  const con = mismas.filter(y => y.v > 0); if (con.length) r.pu = suma(con, y => y.v) / suma(con, y => y.k.n) * b;
+  const fin = mismas.filter(y => enUso(y.c) && y.c._dias != null); r.veces = fin.length;
+  if (fin.length) r.rinde = suma(fin, y => y.c._dias) / suma(fin, y => y.k.n) * b;
+  const pag = fin.filter(y => y.v > 0), dias = suma(pag, y => y.c._dias); if (dias > 0) r.costoDia = suma(pag, y => y.v) / dias;
+  const paq = m && Number(m.c) > 0 && m.u ? contenidoDe({ cantidad: m.c, unidad: m.u }) : null;
+  r.diasPaquete = r.rinde && paq && paq.u === r.u ? r.rinde * paq.n / b : null;
+  return r;
+}
+const diasTxt = d => d >= 1 || !d ? `${d >= 10 || Number.isInteger(d) ? Math.round(d) : d.toFixed(1)} día${Math.round(d * 10) === 10 ? '' : 's'}` : `${Math.max(1, Math.round(d * 24))} h`;
+/** La que sale más barata por día de uso, si hay dos o más para comparar. */
+function mejorMarca(l) { const c = l.filter(s => s.costoDia).sort((a, b) => a.costoDia - b.costoDia); return c.length > 1 && c[0].costoDia < c[1].costoDia * .97 ? c[0].m.i : ''; }
+const sinMarca = (p, x) => (x || statsProducto(p)).cs.filter(c => !c.lote && !marcaDe(p, c.marca));
+function filasMarcas(p, x) {
+  const l = marcasDe(p).map(m => statsMarca(p, m.i, x)).sort((a, b) => String((b.ult || {}).fecha || '').localeCompare(String((a.ult || {}).fecha || ''))), mejor = mejorMarca(l), sin = sinMarca(p, x).length;
+  return l.map(s => `<button class="prod" data-act="verMarca" data-id="${esc(p.id)}" data-m="${esc(s.m.i)}"><div class="info"><div class="d">${esc(s.m.n)}</div>
+      <div class="m">${[traeTxt(s.m), s.compras ? `${s.compras} compra${s.compras === 1 ? '' : 's'}` : 'sin compras todavía'].filter(Boolean).join(' · ')}</div>
+      <div class="m">${s.rinde ? `⏳ ${s.diasPaquete ? `dura ~${diasTxt(s.diasPaquete)}` : `${base100(s.u) === 100 ? porBase(s.u) : '1 ' + porBase(s.u)} dura ~${diasTxt(s.rinde)}`}${s.costoDia ? ` · ${money(s.costoDia)} por día` : ''}` : s.compras ? '⏳ aún no sé cuánto dura' : ''}</div>
+      ${facturasDe(s.m).length ? `<div class="m">🧾 Reconocido como ${esc(facturasDe(s.m).slice(-1)[0].n || 'código')} · ${esc(facturasDe(s.m).slice(-1)[0].c)}${facturasDe(s.m).length > 1 ? ` y ${facturasDe(s.m).length - 1} más` : ''}</div>` : ''}
+      ${mejor === s.m.i ? '<div class="chips-mini"><span class="chip-mini alerta">🏆 La que sale más barata por día</span></div>' : ''}</div>
+      <div class="v">${s.precioUlt ? money(s.precioUlt) : '—'}<small>${s.pu ? money(s.pu) + ' / ' + esc(porBase(s.u)) : ''}</small></div></button>`).join('') +
+    (sin ? `<button class="prod" data-act="ordenarMarcas" data-id="${esc(p.id)}"><div class="info"><div class="d">Sin marca anotada</div><div class="m">${sin} compra${sin === 1 ? '' : 's'}. Toca para decir de cuál fue cada una.</div></div><div class="v" style="color:var(--accent)">›</div></button>` : '');
+}
+function vMarcas() {
+  const todos = (st.d.productos || []).slice().sort((a, b) => String(a.nombre).localeCompare(String(b.nombre))), cat = st.catAlacena || '', prods = todos.filter(p => !cat || p.categoria === cat); let h = pestAlacena();
+  if (st.faltaMarcas) { $('#vista').innerHTML = h + `<div class="aviso"><span>⚠️</span><span><b>Falta publicar el script nuevo (Code.gs).</b> Cuando esté publicado, toca ⟳ y aquí podrás registrar las marcas.</span></div>`; return; }
+  const cats = Object.keys(CAT_ALACENA).filter(k => todos.some(p => p.categoria === k));
+  if (cats.length > 1) h += `<div class="chips" style="padding-top:0;margin-bottom:10px"><button class="chip ${cat ? '' : 'on'}" data-act="catAlacena" data-id="">Todo</button>${cats.map(k => `<button class="chip ${cat === k ? 'on' : ''}" data-act="catAlacena" data-id="${k}">${CAT_ALACENA[k]} ${k}</button>`).join('')}</div>`;
+  const con = prods.filter(p => marcasDe(p).length), fresco = p => ['Verduras', 'Carnes'].includes(p.categoria), n = p => comprasDe(p.id).filter(c => !c.lote).length;
+  const sin = prods.filter(p => !marcasDe(p).length).map(p => ({ p, n: n(p) })).sort((a, b) => fresco(a.p) - fresco(b.p) || b.n - a.n);
+  h += con.map(p => `<div class="card marcas"><h3><span>${esc(unEmoji(p.emoji))} Marcas de ${esc(p.nombre)}</span><a data-act="nuevaCompraDe" data-id="${esc(p.id)}">+ Compra</a></h3>${filasMarcas(p)}</div>`).join('');
+  if (!con.length) h += `<div class="card"><div class="vacio"><div class="e">🏷️</div>Aquí verás «Marcas de Jabón corporal», «Marcas de Esponjas»… con el precio y la duración de cada una.<br>Empieza con un producto de abajo.</div></div>`;
+  if (sin.length) h += `<div class="card"><h3>Todavía sin marcas</h3>${sin.slice(0, st.marTodas ? 999 : 8).map(({ p, n }) => `<button class="prod" data-act="ordenarMarcas" data-id="${esc(p.id)}">${imgProducto(p)}<div class="info"><div class="d">${esc(p.nombre)}</div><div class="m">${n ? `${n} compra${n === 1 ? '' : 's'} registrada${n === 1 ? '' : 's'}` : 'Sin compras todavía'}</div></div><div class="v" style="color:var(--accent)">Separar ›</div></button>`).join('')}${sin.length > 8 && !st.marTodas ? `<button class="btn" data-act="marTodas">Ver los ${sin.length}</button>` : ''}</div>`;
+  $('#vista').innerHTML = h;
+}
+/** Una compra en el historial de un producto o de una marca. */
+const filaCompra = (c, p, conMarca) => `<button class="historial-item" data-act="editCompraAla" data-id="${esc(c.id)}"><span>${fechaBonita(String(c.fecha))}<small>${conMarca && nombreMarca(p, c.marca) ? `🏷️ ${esc(nombreMarca(p, c.marca))} · ` : ''}${esc(cantTxt(c.cantidad, c.unidad))}${c.vencimiento && c._dias == null && c.estado !== 'Descartado' ? ' · ' + venceInfo(c).txt : ''}${c.nota ? ' · ' + esc(c.nota) : ''}</small></span>
+      <span style="text-align:right;font-weight:700">${money(c.precio, c.moneda)}<small>${c._dias != null ? 'duró ' + c._dias + ' días' : sinAbrir(c) ? 'sin abrir' : c.estado === 'Descartado' ? 'descartado' : 'en uso'}${c._pu != null ? ' · ' + money(c._pu) + '/' + esc(unidad1(c.unidad)) : ''}</small></span></button>`;
+function verMarca(p, id) {
+  const x = statsProducto(p), s = statsMarca(p, id, x), b = porBase(s.u); if (!s.m) return verProducto(p);
+  abrirSheet(`<h2>🏷️ ${esc(s.m.n)}</h2><div class="meta-correo">Marcas de ${esc(p.nombre)}${traeTxt(s.m) ? ' · ' + esc(traeTxt(s.m)) : ''}</div>
+    <div class="stats"><div><small>Último precio</small><b>${s.precioUlt ? money(s.precioUlt) : '—'}</b></div><div><small>Precio por ${esc(b)}</small><b>${s.pu ? money(s.pu) : '—'}</b></div>
+      <div><small>${s.diasPaquete ? 'El paquete te dura' : `Te dura (por ${esc(b)})`}</small><b>${s.rinde ? '~' + diasTxt(s.diasPaquete || s.rinde) : '—'}</b></div><div><small>Te cuesta por día</small><b>${s.costoDia ? money(s.costoDia) : '—'}</b></div>
+      <div><small>Compras</small><b>${s.compras}</b></div><div><small>Total gastado</small><b>${money(s.total)}</b></div></div>
+    <p class="nota">${s.veces ? `Calculado con ${s.veces} ${s.veces === 1 ? 'vez que la terminaste' : 'veces que la terminaste'}.` : 'La duración aparece cuando marques «Se me acabó hoy» o abras otro.'}</p>
+    <button class="btn pri" data-act="nuevaCompraDe" data-id="${esc(p.id)}" data-m="${esc(id)}">+ Registrar compra</button>
+    ${s.cs.length ? `<div class="dia" style="margin:16px 2px 2px">Historial</div>${s.cs.slice().reverse().map(c => filaCompra(c, p)).join('')}` : ''}
+    ${verReconocido(p, s.m)}<button class="btn" data-act="editMarca" data-id="${esc(p.id)}" data-m="${esc(id)}" style="margin-top:12px">Editar marca</button><button class="btn" data-act="verProducto" data-id="${esc(p.id)}">Ver ${esc(p.nombre)}</button>`);
+}
+function formMarca(p, id) {
+  const m = marcaDe(p, id); if (!m) return;
+  abrirSheet(`<h2>Editar marca</h2><div class="meta-correo">Marcas de ${esc(p.nombre)}</div><label class="campo"><span>Marca o presentación</span><input id="mkN" value="${esc(m.n)}" maxlength="60"></label>
+    <div class="fila2"><label class="campo"><span>Cada paquete trae</span><input id="mkC" type="number" inputmode="decimal" step="any" min="0" value="${esc(m.c)}" placeholder="Ej: 3"></label><label class="campo"><span>Unidad</span><select id="mkU">${UNIDADES.filter(u => !['paquetes', 'botellas'].includes(u)).map(u => `<option ${u === (m.u || 'uds') ? 'selected' : ''}>${u}</option>`).join('')}</select></label></div>
+    <button class="btn pri" data-act="guardarMarca" data-id="${esc(p.id)}" data-m="${esc(id)}">Guardar</button><button class="btn peligro" data-act="borrarMarca" data-id="${esc(p.id)}" data-m="${esc(id)}">Quitar esta marca</button><p class="nota">Al quitarla no se borra ninguna compra: solo quedan sin marca.</p>`);
+}
+const opcionesMarca = l => l.map(m => `<option value="${esc(m.n)}">`).join('');
+/** Decir de qué marca fue cada compra anterior, y poner el nombre general a la etiqueta. */
+function formOrdenar(p) {
+  const x = statsProducto(p), l = marcasDe(p), raices = x.cs.filter(c => !c.lote || !x.cs.some(y => y.id === c.lote)).reverse();
+  const otras = (st.d.productos || []).filter(y => y.id !== p.id);
+  abrirSheet(`<h2>🏷️ Separar por marcas</h2><label class="campo" style="margin-bottom:4px"><span>Nombre general del producto</span><input id="oN" value="${esc(p.nombre)}" maxlength="80" placeholder="Ej: Jabón corporal"></label><p class="nota" style="margin:0 0 14px">Sin marca ni tamaño. Por ejemplo: Jabón corporal, Esponjas, Toallas de mano.</p>
+    ${raices.length ? `<div class="dia" style="text-transform:none">¿De qué marca fue cada compra?</div>${raices.map(c => { const g = x.cs.filter(y => y.id === c.id || y.lote === c.id), n = g.reduce((s, y) => s + (Number(y.cantidad) || 1), 0), d = g.filter(y => y._dias != null);
+      return `<div class="or-fila"><span><b>${fechaCorta(c.fecha)} · ${precioLote(c, x.cs) ? money(precioLote(c, x.cs)) : 'sin precio'}</b><small>${esc(cantTxt(Math.round(n * 1000) / 1000, c.unidad))}${d.length === 1 && g.length === 1 ? ` · duró ${d[0]._dias} días` : ''}${c.nota ? ' · ' + esc(c.nota) : ''}</small></span><input class="marca-in" data-o="${esc(c.id)}" data-n="${n}" data-u="${esc(c.unidad)}" list="oL" maxlength="60" value="${esc(nombreMarca(p, c.marca))}" placeholder="¿Qué marca?" aria-label="Marca de la compra del ${fechaCorta(c.fecha)}"></div>`; }).join('')}<datalist id="oL">${opcionesMarca(l)}</datalist><p class="nota">Lo que dejes vacío queda sin marca. Los precios, fechas y duraciones no cambian.</p>` : '<p class="nota">Aún no tiene compras. Al registrar la primera podrás escribir su marca.</p>'}
+    <button class="btn pri" data-act="guardarOrden" data-id="${esc(p.id)}" style="margin-top:12px">Guardar</button>
+    ${otras.length ? `<button class="btn" data-act="unirEtiqueta" data-id="${esc(p.id)}">Otra etiqueta es una marca de este producto</button>` : ''}`);
+  const dl = $('#oL'); if (dl) $('#sheet').querySelectorAll('[data-o]').forEach(i => i.addEventListener('change', () => { const v = l.map(m => m.n); $('#sheet').querySelectorAll('[data-o]').forEach(y => { const t = y.value.trim(); if (t && !v.some(z => enTokens(z) === enTokens(t))) v.push(t); }); dl.innerHTML = v.map(t => `<option value="${esc(t)}">`).join(''); }));
+}
+function guardarOrden(p) {
+  const nombre = $('#oN').value.trim(); if (!nombre) return toast('Escribe el nombre general');
+  const l = marcasDe(p), antes = JSON.stringify(l), cs = comprasDe(p.id), ops = [];
+  // de la compra más vieja a la más nueva
+  [...$('#sheet').querySelectorAll('[data-o]')].reverse().forEach(i => { const id = idMarca(l, i.value, i.dataset.n, i.dataset.u);
+    cs.filter(c => (c.id === i.dataset.o || c.lote === i.dataset.o) && (marcaDe(p, c.marca) ? c.marca : '') !== id).forEach(c => ops.push(['guardarCompraAlacena', [Object.assign(datosCompra(c), { marca: id })]])); });
+  if (nombre !== p.nombre || JSON.stringify(l) !== antes) ops.unshift(['guardarProducto', [Object.assign(productoCon(p, l), { nombre })]]);
+  if (!ops.length) return cerrarSheet();
+  guardarVarios(ops); toast('Marcas guardadas ✓'); setTimeout(() => verProducto(st.d.productos.find(y => y.id === p.id)), 280);
+}
+/** Une una etiqueta que en realidad era una marca: sus compras pasan a este producto. */
+function formUnir(p) {
+  const ps = (st.d.productos || []).filter(y => y.id !== p.id).sort((a, b) => (b.categoria === p.categoria) - (a.categoria === p.categoria) || String(a.nombre).localeCompare(String(b.nombre)));
+  abrirSheet(`<h2>Pasar una etiqueta a marca</h2><div class="meta-correo">Quedará dentro de «Marcas de ${esc(p.nombre)}»</div><label class="campo"><span>¿Cuál etiqueta?</span><select id="uP"><option value="">Elige una…</option>${ps.map(y => `<option value="${esc(y.id)}">${esc(unEmoji(y.emoji))} ${esc(y.nombre)}</option>`).join('')}</select></label>
+    <label class="campo" id="uW" style="display:none"><span>Nombre de la marca</span><input id="uN" maxlength="60"></label><p class="nota" id="uT"></p><button class="btn pri" data-act="confirmarUnir" data-id="${esc(p.id)}">Pasarla a marca</button>`);
+  $('#uP').addEventListener('change', () => { const o = ps.find(y => y.id === $('#uP').value), n = o ? comprasDe(o.id).filter(c => !c.lote).length : 0, propias = o && marcasDe(o).length; $('#uW').style.display = o && (!propias || sinMarca(o).length) ? '' : 'none'; $('#uN').value = o ? o.nombre : '';
+    $('#uT').textContent = o ? `Sus ${n} compra${n === 1 ? '' : 's'} pasan a «${p.nombre}» con su precio y sus fechas${propias ? ', y conserva sus marcas' : ''}. La etiqueta «${o.nombre}»${parseFoto(o.foto) ? ' y su foto desaparecen' : ' desaparece'}. No se puede deshacer.` : ''; });
+}
+function confirmarUnir(p) {
+  const o = st.d.productos.find(y => y.id === $('#uP').value), l = marcasDe(p), pasa = {}; if (!o) return;
+  marcasDe(o).forEach(m => { const ya = marcaPorNombre(l, m.n); if (ya) { pasa[m.i] = ya.i; if (facturasDe(m).length) ya.f = facturasDe(ya).concat(facturasDe(m)).slice(-12); } else { l.push(m); pasa[m.i] = m.i; } });
+  const cs = comprasDe(o.id), libres = cs.filter(c => !pasa[c.marca]), raiz = libres.filter(c => !c.lote).pop();
+  const g = raiz ? libres.filter(c => c.id === raiz.id || c.lote === raiz.id).reduce((s, c) => s + (Number(c.cantidad) || 1), 0) : 0;
+  const id = libres.length || !marcasDe(o).length ? idMarca(l, $('#uN').value.trim() || o.nombre, g, raiz ? raiz.unidad : o.unidad) : '', nom = i => (l.find(m => m.i === i) || {}).n || '';
+  const ops = [['guardarProducto', [productoCon(p, l)]]]; cs.forEach(c => ops.push(['guardarCompraAlacena', [Object.assign(datosCompra(c), { producto: p.id, marca: pasa[c.marca] || id })]]));
+  todasListas().filter(x => x.items.some(i => i.p === o.id)).forEach(x => { x.items.forEach(i => { if (i.p === o.id) { i.p = p.id; if (!i.m) i.m = nom(id); } }); ops.push(['guardarLista', [x]]); });
+  ops.push(['eliminarProducto', [o.id, true]]);   // true: solo si ya no le quedan compras
+  guardarVarios(ops); toast(`«${o.nombre}» ahora es una marca ✓`); setTimeout(() => verProducto(st.d.productos.find(y => y.id === p.id)), 280);
+}
+/** "Jabón Protex" o "Protex" → el producto que tiene esa marca, si no hay duda. */
+function marcaEnTexto(t) {
+  const k = singular(t).split(' ').filter(Boolean), r = []; if (!k.length) return null;
+  (st.d.productos || []).forEach(p => { const a = singular(p.nombre).split(' '); marcasDe(p).forEach(m => { const b = singular(m.n).split(' '); if (k.every(w => a.includes(w) || b.includes(w)) && k.some(w => b.includes(w) && !a.includes(w) && !/^\d+$/.test(w))) r.push({ p, m: m.n }); }); });
+  return r.length === 1 ? r[0] : r.length && r.every(y => y.p === r[0].p) ? { p: r[0].p, m: '' } : null;
 }
 
 /* ============ v8: Alacena > Calendario. Cuándo tocaría comprar cada cosa ============ */
 function pestAlacena() {
   const v = st.alaVista || '', n = listasActivas().reduce((s, l) => s + l.items.filter(i => !i.ok).length, 0);
-  return `<div class="seg ala-seg">${[['', '🧺 Productos'], ['cal', '🗓️ Calendario'], ['lista', '📝 Lista' + (n ? ` (${n})` : '')]].map(([k, t]) => `<button type="button" data-act="alaVista" data-v="${k}" class="${v === k ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  return `<div class="seg ala-seg">${[['', '🧺', 'Productos'], ['marcas', '🏷️', 'Marcas'], ['cal', '🗓️', 'Calendario'], ['lista', '📝', 'Lista' + (n ? ` (${n})` : '')]].map(([k, e, t]) => `<button type="button" data-act="alaVista" data-v="${k}" class="${v === k ? 'on' : ''}"><span aria-hidden="true">${e}</span>${t}</button>`).join('')}</div>`;
 }
 /** Compra completa más reciente de un producto con precio: total, cantidad y unidad (aunque se haya abierto por partes). */
-function ultimaCompra(id) {
-  const cs = comprasDe(id), c = cs.filter(x => Number(x.precio) > 0).pop(); if (!c) return null;
+function ultimaCompra(id, marca) {
+  const cs = comprasDe(id), c = cs.filter(x => Number(x.precio) > 0 && (!marca || x.marca === marca)).pop(); if (!c) return null;
   const raiz = c.lote || c.id, l = cs.filter(x => x.id === raiz || x.lote === raiz);
-  return { precio: precioLote(c, cs), n: l.reduce((s, x) => s + (Number(x.cantidad) || 0), 0) || 1, u: c.unidad, fecha: c.fecha, aprox: /precio aproximado/.test(c.nota || '') };
+  return { precio: precioLote(c, cs), n: l.reduce((s, x) => s + (Number(x.cantidad) || 0), 0) || 1, u: c.unidad, marca: c.marca || '', fecha: c.fecha, aprox: /precio aproximado/.test(c.nota || '') };
 }
 /** nivel: 0 = aún aprendiendo, 1 a 3 = qué tan confiable es la fecha, -1 = conviene revisarlo (parece que ya no se compra o faltó anotar algo). */
 function pronostico(p) {
   const x = statsProducto(p), hoy = hoyISO().slice(0, 10); if (!x.cs.length) return null;
   const n = x.durs.length, r = { p, x, n, u: ultimaCompra(p.id) };
   if (!n || !(x.prom >= 1) || !x.rinde) return Object.assign(r, { nivel: 0 });
-  const usando = x.ult && !x.acabado && x.ult._dias == null, guardado = x.stock.reduce((s, c) => s + x.rinde * (Number(c.cantidad) || 1), 0);
+  const usando = x.ult && !x.acabado && x.ult._dias == null, guardado = x.stock.reduce((s, c) => s + x.rindeDe(c) * (Number(c.cantidad) || 1), 0);
   const pasado = usando ? -(x.restante == null ? 0 : x.restante) : x.acabado ? diasEntre(x.acabado, hoy) : 0;
   if (!x.stock.length && pasado > Math.max(30, x.prom * 1.5)) return Object.assign(r, { nivel: -1, pasado, usando });
   const med = x.durs.reduce((s, v) => s + v, 0) / n, cv = med ? Math.sqrt(x.durs.reduce((s, v) => s + (v - med) * (v - med), 0) / n) / med : 1;
   const nivel = n >= 4 && cv < .35 ? 3 : n >= 2 && cv < .6 ? 2 : 1, dias = Math.round((usando ? Math.max(0, x.restante || 0) : 0) + guardado);
-  const cada = Math.max(2, Math.round(x.rinde * (r.u ? r.u.n : Number((x.ultCompra || {}).cantidad) || 1)));
+  const cada = Math.max(2, Math.round((r.u ? x.rindeDe({ marca: r.u.marca, unidad: r.u.u }) : x.rinde) * (r.u ? r.u.n : Number((x.ultCompra || {}).cantidad) || 1)));
   return Object.assign(r, { nivel, dias, fecha: sumarDias(hoy, dias), ya: dias <= 0, margen: Math.max(1, Math.round(cada * [0, .5, .3, .15][nivel])), cada });
 }
 const pronosticos = () => (st.d.productos || []).map(pronostico).filter(Boolean);
@@ -5338,18 +5599,20 @@ function tiendaDe(i, p) {
 }
 /** Completa un producto escrito: lo une con la alacena y pone cantidad y tienda habituales. */
 function armarItem(x) {
-  const p = x.p ? (st.d.productos || []).find(y => y.id === x.p) : productoDe(x.t), u = p && ultimaCompra(p.id);
-  const i = { i: nuevoId(), t: p && singular(p.nombre) === singular(x.t) ? p.nombre : x.t || p.nombre, s: x.s || tiendaDe(x, p), p: p ? p.id : '', n: x.n || '', u: x.u || (p ? p.unidad : ''), v: x.v || '', ok: false };
+  const directo = x.p ? (st.d.productos || []).find(y => y.id === x.p) : productoDe(x.t), porMarca = directo ? null : marcaEnTexto(x.t), p = directo || (porMarca && porMarca.p), marca = x.m || (porMarca && porMarca.m) || '';
+  const mk = p && marcaPorNombre(marcasDe(p), marca), u = p && ((mk && ultimaCompra(p.id, mk.i)) || ultimaCompra(p.id));
+  const i = { i: nuevoId(), t: p && singular(p.nombre) === singular(x.t) ? p.nombre : x.t || p.nombre, s: x.s || tiendaDe(x, p), p: p ? p.id : '', m: marca, n: x.n || '', u: x.u || (p ? p.unidad : ''), v: x.v || '', ok: false };
   if (!i.n && u) { i.n = Math.round(u.n * 1000) / 1000; i.u = u.u; }
   return i;
 }
 /** Precio esperado de un producto según la última vez, ajustado a la cantidad. Sirve también para lo que no está en la alacena. */
 function precioEsperado(i) {
-  let u = i.p ? ultimaCompra(i.p) : null;
+  const p = i.p && (st.d.productos || []).find(y => y.id === i.p), ms = marcasDe(p), mk = i.m ? marcaPorNombre(ms, i.m) : null;
+  let u = i.p ? (mk && ultimaCompra(i.p, mk.i)) || ultimaCompra(i.p) : null; const otra = !!(u && ms.length && (!mk || u.marca !== mk.i));   // el precio es de otra marca: no sirve para decir si subió
   if (!u) for (const l of listasHechas()) { const x = l.items.find(y => y.ok && Number(y.v) > 0 && singular(y.t) === singular(i.t)); if (x) { u = { precio: Number(x.v), n: Number(x.n) || 1, u: x.u || i.u, fecha: l.terminada, aprox: !!x.e }; break; } }
   if (!u) return null;
   const n = Number(i.n) || u.n, misma = !i.u || !u.u || i.u === u.u;
-  return { ult: u, v: misma ? Math.round(u.precio / u.n * n) : 0, misma };
+  return { ult: u, v: misma ? Math.round(u.precio / u.n * n) : 0, misma, otra, marca: u.marca ? nombreMarca(p, u.marca) : '' };
 }
 function cuentasLista(l) {
   const r = { carro: 0, total: 0, sin: 0, ok: 0, n: l.items.length, aprox: false };
@@ -5357,9 +5620,9 @@ function cuentasLista(l) {
   return r;
 }
 function subItem(i) {
-  const e = precioEsperado(i), v = Number(i.v) || 0, d = e && e.v && v && !e.ult.aprox ? (v - e.v) / e.v * 100 : 0;
+  const e = precioEsperado(i), v = Number(i.v) || 0, d = e && e.v && v && !e.ult.aprox && !e.otra ? (v - e.v) / e.v * 100 : 0;
   const p = i.p && (st.d.productos || []).find(x => x.id === i.p);
-  return [p && singular(p.nombre) !== singular(i.t) ? `🧺 ${esc(p.nombre)}` : '', i.n ? esc(cantTxt(Number(i.n), i.u || 'uds')) : '', Math.abs(d) >= 3 ? `<span class="${d > 0 ? 'neg' : 'pos'}">${d > 0 ? '▲ subió' : '▼ bajó'} ${Math.round(Math.abs(d))} %</span>, antes ${m0(e.v)}` : e ? (e.misma ? `última vez ${e.ult.aprox ? '≈ ' : ''}${m0(e.v)}` : `última vez ${e.ult.aprox ? '≈ ' : ''}${m0(e.ult.precio)} por ${esc(cantTxt(e.ult.n, e.ult.u))}`) : ''].filter(Boolean).join(' · ') || 'sin precio anterior';
+  return [p && singular(p.nombre) !== singular(i.t) ? `🧺 ${esc(p.nombre)}` : '', i.m ? `🏷️ ${esc(i.m)}` : '', i.n ? esc(cantTxt(Number(i.n), i.u || 'uds')) : '', Math.abs(d) >= 3 ? `<span class="${d > 0 ? 'neg' : 'pos'}">${d > 0 ? '▲ subió' : '▼ bajó'} ${Math.round(Math.abs(d))} %</span>, antes ${m0(e.v)}` : e ? (e.misma ? `última vez ${e.ult.aprox ? '≈ ' : ''}${m0(e.v)}` : `última vez ${e.ult.aprox ? '≈ ' : ''}${m0(e.ult.precio)} por ${esc(cantTxt(e.ult.n, e.ult.u))}`) + (e.otra && e.marca ? ` (${esc(e.marca)})` : '') : ''].filter(Boolean).join(' · ') || 'sin precio anterior';
 }
 const filaItem = i => { const e = precioEsperado(i);
   return `<div class="li-fila ${i.ok ? 'ok' : ''}" data-li="${esc(i.i)}"><button class="li-check" data-act="liCheck" data-id="${esc(i.i)}" role="checkbox" aria-checked="${!!i.ok}" aria-label="${esc(i.t)}">✓</button>
@@ -5386,11 +5649,11 @@ function vLista() {
   if (act.length > 1) h += `<div class="chips" style="padding-top:0;margin-bottom:10px">${act.map(x => `<button class="chip ${x.id === l.id ? 'on' : ''}" data-act="abrirLista" data-id="${esc(x.id)}">${esc(x.titulo)}</button>`).join('')}</div>`;
   const en = new Set(act.flatMap(x => x.items.map(i => i.p))), sug = pronosticos().filter(r => r.nivel > 0 && r.dias <= 7 && !en.has(r.p.id)).sort((a, b) => a.dias - b.dias).slice(0, 8);
   const sugH = sug.length ? `<div class="card"><h3>Se te acaba pronto ${sug.length > 1 ? `<a data-act="aLista" data-ids="${esc(sug.map(r => r.p.id).join(','))}">Agregar todo</a>` : ''}</h3><div class="chips" style="flex-wrap:wrap;padding:0">${sug.map(r => `<button class="chip" data-act="aLista" data-ids="${esc(r.p.id)}">＋ ${esc(r.p.nombre)} · ${r.ya ? 'ya' : enDias(r.dias)}</button>`).join('')}</div></div>` : '';
-  if (!l) h += `<div class="card"><div class="vacio"><div class="e">📝</div>Elige una tienda y escribe lo que necesitas.<br>Al terminar, pasa sola a tu Alacena y a tus gastos.</div></div>` + menuTiendas(null) + sugH;
+  if (!l) h += `<div class="card"><div class="vacio"><div class="e">📝</div>Elige una tienda y escribe lo que necesitas.<br>Al terminar, pasa sola a tu Alacena y a tus gastos.</div>${botonLeerFactura()}</div>` + menuTiendas(null) + sugH;
   else {
     const rec = String(l.recordatorio || ''), pas = rec && rec < hoyISO();
     h += `<div class="card"><h3><span>${esc(l.titulo)}</span><a data-act="editLista" data-id="${esc(l.id)}">Editar</a></h3><div id="liRes">${resumenLista(l)}</div>
-      <button class="li-rec" data-act="editLista" data-id="${esc(l.id)}">⏰ ${rec ? `${Mayus(fechaBonita(rec))}, ${horaMin(rec)}${pas ? ' (ya pasó)' : avisosDe(l).length ? ` · aviso ${avisosDe(l).map(n => (AVISOS_LISTA.find(x => x[0] === n) || [0, n + ' min'])[1]).join(' y ')} antes` : ''}` : 'Ponerle un recordatorio'}</button></div>`;
+      <button class="li-rec" data-act="editLista" data-id="${esc(l.id)}">⏰ ${rec ? `${Mayus(fechaBonita(rec))}, ${horaMin(rec)}${pas ? ' (ya pasó)' : avisosDe(l).length ? ` · aviso ${avisosDe(l).map(n => (AVISOS_LISTA.find(x => x[0] === n) || [0, n + ' min'])[1]).join(' y ')} antes` : ''}` : 'Ponerle un recordatorio'}</button>${botonLeerFactura()}</div>`;
     h += bloquesDe(l).map(k => { const its = l.items.filter(i => enTokens(i.s) === enTokens(k)); return `<div class="card li-grupo" data-bloque="${esc(k)}"><div class="li-cab"><b>${k ? emojiTienda(k) + ' ' + esc(k) : '📦 Sin tienda'}</b>${its.length ? `<small>${cabBloque(l, k)}</small>` : `<a class="li-v" style="color:var(--accent)" data-act="liQuitarBloque" data-v="${esc(k)}">Quitar</a>`}</div>${its.map(filaItem).join('')}
       ${k ? `<form class="li-linea" data-t="${esc(k)}" autocomplete="off"><span class="li-hueco" aria-hidden="true"></span><input placeholder="${its.length ? 'Agregar otro…' : 'Arroz, 2 kg de tomate…'}" enterkeyhint="done" maxlength="400" aria-label="Agregar productos a ${esc(k)}"><button class="li-mas" type="submit" aria-label="Agregar">＋</button></form><div class="chips li-sug"></div>` : ''}</div>`; }).join('') + menuTiendas(l);
     h += sugH;
@@ -5421,7 +5684,7 @@ function cambiarItem(id, cambio) {
 function meterEnLista(nuevos, base) {
   if (st.faltaV8) { toast('Primero publica el script nuevo (Code.gs)'); return 0; }
   const l = base || listaActual() || nuevaLista(); let n = 0;
-  nuevos.forEach(x => { if (l.items.length >= 150) return; const i = armarItem(x); if (l.items.some(y => !y.ok && (!x.s || enTokens(y.s) === enTokens(i.s)) && (i.p ? y.p === i.p : singular(y.t) === singular(i.t)))) return; l.items.push(i); n++; });
+  nuevos.forEach(x => { if (l.items.length >= 150) return; const i = armarItem(x); if (l.items.some(y => !y.ok && (!x.s || enTokens(y.s) === enTokens(i.s)) && (i.p ? y.p === i.p && (!i.m || enTokens(y.m) === enTokens(i.m)) : singular(y.t) === singular(i.t)))) return; l.items.push(i); n++; });
   st.listaId = l.id; guardarLista(l, true); return n;
 }
 function agregarTexto(t, tienda) {
@@ -5441,7 +5704,9 @@ function formItem(id) {
     <div class="fila2"><label class="campo"><span>Cantidad</span><input id="iN" type="number" inputmode="decimal" step="any" min="0" value="${esc(i.n)}" placeholder="1"></label><label class="campo"><span>Unidad</span><select id="iU">${UNIDADES.map(u => `<option ${u === (i.u || 'uds') ? 'selected' : ''}>${u}</option>`).join('')}</select></label></div>
     <div class="fila2"><label class="campo"><span>Precio total ₡</span><input id="iV" type="number" inputmode="numeric" min="0" step="1" value="${esc(i.v)}" placeholder="${(precioEsperado(i) || {}).v || ''}"></label><label class="campo"><span>Tienda</span><input id="iS" list="iTs" value="${esc(i.s)}" maxlength="40"></label></div><datalist id="iTs">${tiendasUsadas().map(t => `<option value="${esc(t)}">`).join('')}</datalist>
     <label class="campo"><span>¿Cuál es en tu Alacena?</span><select id="iP"><option value="">Ninguno todavía</option>${ps.map(p => `<option value="${esc(p.id)}" ${p.id === i.p ? 'selected' : ''}>${esc(unEmoji(p.emoji))} ${esc(p.nombre)}</option>`).join('')}</select></label>
+    ${st.faltaMarcas ? '' : `<label class="campo"><span>Marca (opcional)</span><input id="iM" list="iMs" value="${esc(i.m)}" maxlength="60" placeholder="Ej: Protex 3 barras"></label><datalist id="iMs"></datalist>`}
     <button class="btn pri" data-act="guardarItem" data-id="${esc(id)}">Guardar</button><button class="btn peligro" data-act="quitarItem" data-id="${esc(id)}">Quitar de la lista</button>`);
+  if ($('#iM')) { const f = () => { $('#iMs').innerHTML = opcionesMarca(marcasDe(ps.find(p => p.id === $('#iP').value))); }; f(); $('#iP').addEventListener('change', () => { $('#iM').value = ''; f(); }); }
 }
 function formLista(l) {
   const d = (() => { const h = hoyISO().slice(0, 10), v = h + 'T16:30'; return v > hoyISO() ? v : sumarDias(h, 1) + 'T16:30'; })(), av = new Set(avisosDe(l).length ? avisosDe(l) : [10]);
@@ -5455,8 +5720,204 @@ function formLista(l) {
   formLista.leer = () => ({ titulo: $('#lT').value.trim() || l.titulo, recordatorio: $('#lR').checked ? $('#lF').value : '', aviso: $('#lR').checked ? [...document.querySelectorAll('#lA .on')].map(b => b.dataset.n).join('|') : '' });
 }
 
+/* ============ v8.3: Leer la factura con la «IA script» ============
+ * La foto la lee factura-lector.js en un Worker, dentro del celular: no se envía a ningún lado ni se guarda.
+ * Lo aprendido va en cada marca (columna Marcas de Productos): f = [{ c: código, n: nombre en la factura, s: tienda, z: veces, d: última vez }].
+ * El código es el de barras sin el último dígito. Es experimental: se cuenta cada vez que se vuelve a ver y si cambia de nombre, se avisa.
+ * Mientras se compra, el código viaja en el producto de la lista (i.f, i.k = paquetes, i.x = no va a la Alacena); se aprende al terminar la compra. */
+let fac = null, facW = null, facT = 0;
+const facturasDe = m => Array.isArray(m && m.f) ? m.f : [];
+function codigosConocidos() {
+  const r = new Map(); (st.d.productos || []).forEach(p => marcasDe(p).forEach(m => facturasDe(m).forEach(f => r.set(String(f.c), { p, m, f })))); return r;
+}
+/** Apunta un código en su marca. Si ya estaba, suma una vez. Devuelve la lista de marcas cambiada. */
+function aprenderCodigo(l, id, f, tienda, fecha) {
+  const m = l.find(x => x.i === id); if (!m || !f || !f.c) return;
+  const v = facturasDe(m).map(x => Object.assign({}, x)), ya = v.find(x => String(x.c) === String(f.c));
+  if (ya) { ya.z = (Number(ya.z) || 1) + 1; ya.d = fecha; ya.s = tienda || ya.s; if (f.n) ya.n = f.n; } else v.push({ c: String(f.c), n: f.n || '', s: tienda || '', z: 1, d: fecha });
+  m.f = v.slice(-12);
+}
+/** «TOALLA COCIN» y «Toallas de cocina»: cuánto se parecen, de 0 a 1. Las facturas cortan y pegan palabras. */
+function parecido(fact, texto) {
+  const a = singular(fact).split(' ').filter(w => w.length > 2 && !/^\d+$/.test(w)), b = singular(texto).split(' ').filter(w => w.length > 2 && !/^(DEL|LOS|LAS|PARA|CON)$/.test(w)), pega = a.join(''); if (!a.length || !b.length) return 0;
+  let t = 0; b.forEach(w => { const k = Math.min(w.length, 5); t += a.some(x => x === w || (Math.min(x.length, w.length) >= 3 && (x.startsWith(w) || w.startsWith(x)))) ? 1 : a.some(x => x.slice(0, 4) === w.slice(0, 4) && k > 3) ? .8 : w.length > 3 && pega.includes(w.slice(0, 4)) ? .6 : 0; });
+  return t / b.length;
+}
+/** Código con un solo dígito distinto a uno conocido: casi siempre es una mala lectura. */
+function codigoCasi(c, con) { if (!c) return null; const r = [...con.values()].filter(x => { const k = String(x.f.c); if (k.length !== c.length) return false; let n = 0; for (let i = 0; i < k.length; i++) n += k[i] !== c[i]; return n === 1; }); return r.length === 1 ? r[0] : null; }
+const nombreFactura = n => { const t = String(n || '').toLowerCase().trim(); return t ? Mayus(t) : ''; };
+
+/* ---- Leer ---- */
+function trabajadorFactura() {
+  clearTimeout(facT); if (facW) return facW;
+  facW = new Worker('factura-lector.js');
+  facW.onerror = () => { soltarLector(); if (fac) { fac.paso = ''; fac.error = 'No encuentro la IA script. Revisa que los archivos que empiezan con «factura» estén en GitHub.'; pintarFactura(); } };
+  facW.onmessage = e => { const d = e.data; if (!fac) return;
+    if (d.tipo === 'carga') avanceFactura(d.p < 1 ? `Preparando la IA script… ${Math.round(d.p * 100)} %` : 'Abriendo la IA script…', d.p);
+    if (d.tipo === 'paso') avanceFactura(d.x, d.p);
+    if (d.tipo === 'error') { fac.paso = ''; fac.error = 'No se pudo leer: ' + d.m; pintarFactura(); }
+    if (d.tipo === 'resultado') { fac.paso = ''; if (d.r.error) fac.error = d.r.error; else recibirFactura(d.r); pintarFactura(); vRepintarLista();
+      clearTimeout(facT); facT = setTimeout(soltarLector, 60000); } };   // libera la memoria si no se lee otra
+  return facW;
+}
+function soltarLector() { clearTimeout(facT); if (facW) facW.terminate(); facW = null; }
+const vRepintarLista = () => { if (st.tab === 'alacena' && st.alaVista === 'lista' && !escribiendoLista()) vRepintar(); };
+const escribiendoLista = () => { const a = document.activeElement; return !!(a && $('#vista').contains(a) && /INPUT|TEXTAREA|SELECT/.test(a.tagName)); };
+function avanceFactura(t, p) { fac.paso = t; fac.av = p; const x = $('#faTxt'); if (x) { x.textContent = t; $('#faBar').style.width = Math.round(p * 100) + '%'; } }
+function leerFotoFactura(archivo) {
+  if (!archivo || (fac && fac.paso)) return;
+  fac = fac || { filas: [], lecturas: [], tienda: '' }; fac.error = ''; fac.paso = 'Abriendo la foto…'; fac.av = .02; pintarFactura();
+  trabajadorFactura().postMessage({ tipo: 'leer', foto: archivo });
+}
+/** Dos fotos de la misma factura: se alinean por los códigos que comparten, en orden, y se suman los renglones que solo salen en una. */
+function unirLecturas(a, b, mejorB) {
+  const n = a.length, m = b.length, T = Array.from({ length: n + 1 }, () => Array(m + 1).fill(0)), r = [];
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--) T[i][j] = a[i].codigo === b[j].codigo ? T[i + 1][j + 1] + 1 : Math.max(T[i + 1][j], T[i][j + 1]);
+  let i = 0, j = 0;
+  while (i < n && j < m) {
+    if (a[i].codigo === b[j].codigo) { r.push(mejorB || (a[i].estado !== 'leido' && b[j].estado === 'leido') ? b[j] : a[i]); i++; j++; }
+    else if (T[i + 1][j] >= T[i][j + 1]) r.push(a[i++]); else r.push(b[j++]);
+  }
+  return r.concat(a.slice(i), b.slice(j));
+}
+function recibirFactura(r) {
+  const primera = !fac.lecturas.length; fac.lecturas.push(r); fac.productos = unirLecturas(fac.productos || [], r.productos, r.cuadra);
+  fac.total = r.total || fac.total || null; fac.articulos = r.articulos || fac.articulos || null; fac.otras = (fac.otras || []).concat(r.otras || []);
+  if (r.tienda && !fac.tienda) { const k = enTokens(r.tienda).replace(/ /g, ''); fac.tienda = tiendasUsadas().find(t => enTokens(t).replace(/ /g, '') === k) || (/MAXI/.test(k) ? 'Maxi Palí' : /PALI/.test(k) ? 'Palí' : Mayus(r.tienda.toLowerCase())); }
+  if (!fac.tienda) { const l = listaActual(), b = l ? bloquesDe(l).filter(Boolean) : []; fac.tienda = b[0] || 'Palí'; }
+  armarFilas(); if (!primera) toast('Foto unida a la factura ✓');
+}
+/** De lo leído a filas por revisar. El mismo código dos veces es el mismo producto en dos paquetes. */
+function armarFilas() {
+  const antes = new Map(fac.filas.filter(f => f.a).map(f => [f.codigo, f])), con = codigosConocidos(), usados = new Set(), filas = [];
+  fac.productos.forEach(p => { const ya = p.codigo && filas.find(f => f.codigo === p.codigo); if (ya) { ya.k++; ya.precio = ya.precio == null || p.precio == null ? null : ya.precio + p.precio; if (p.estado !== 'leido') ya.estado = p.estado; }
+    else filas.push({ id: nuevoId(), codigo: p.codigo, nombre: p.nombre, precio: p.precio, estado: p.estado, seguro: p.seguro, tira: p.tira ? URL.createObjectURL(p.tira) : '', k: 1 }); });
+  fac.filas.forEach(f => { if (f.tira) URL.revokeObjectURL(f.tira); }); const manuales = fac.filas.filter(f => f.mano && !(f.estado === 'tapado' && !f.a));
+  filas.forEach(f => { const v = antes.get(f.codigo); if (v) { Object.assign(f, { a: v.a, marca: v.marca, n: v.n, u: v.u, conocido: v.conocido, ojo: v.ojo }); if (v.a.i) usados.add(v.a.i); return; }
+    const c = con.get(f.codigo), casi = c ? null : codigoCasi(f.codigo, con);
+    if (c) { asignar(f, itemDe(c.p.id, c.m.n, usados) || { p: c.p.id }, c.m.n, usados); f.conocido = true; if (c.f.n && f.nombre && parecido(f.nombre, c.f.n) < .5) f.ojo = `Este código antes decía «${c.f.n}».`; }
+    else if (casi && parecido(f.nombre, casi.f.n) >= .8) { asignar(f, itemDe(casi.p.id, casi.m.n, usados) || { p: casi.p.id }, casi.m.n, usados); f.conocido = true; f.codigoLeido = f.codigo; f.codigo = String(casi.f.c); f.ojo = 'El código se leyó con un dígito distinto. Revisa que sí sea este producto.'; } });
+  fac.filas = filas.concat(manuales);
+  // La factura dice cuántos artículos son: si falta uno y falta plata, se agrega el renglón que no se vio
+  const c = cuentaFactura(); if (c.faltan === 1 && c.dif > 0 && !manuales.length) fac.filas.push({ id: nuevoId(), codigo: '', nombre: '', precio: c.dif, estado: 'tapado', tira: '', k: 1, mano: true });
+}
+function cuentaFactura() {
+  const n = fac.filas.reduce((s, f) => s + f.k, 0), suma = fac.filas.reduce((s, f) => s + (Number(f.precio) || 0), 0), dif = fac.total ? Math.round(fac.total - suma) : 0;
+  return { n, suma, dif, faltan: fac.articulos && dif > 0 ? Math.max(0, fac.articulos - n) : 0, mas: fac.articulos && !dif ? Math.max(0, fac.articulos - n) : 0 };
+}
+/** Producto de la lista que corresponde: primero el de la misma marca, y nunca uno que ya se usó en otra fila. */
+function itemDe(pid, marca, usados) {
+  const l = listaActual(), v = l ? l.items.filter(i => i.p === pid && !usados.has(i.i)) : [], igual = i => enTokens(i.m) === enTokens(marca);
+  const x = v.find(i => i.m && igual(i)) || v.find(i => !i.m) || v[0]; return x ? { i: x.i } : null;
+}
+/** Une una fila con algo: { i: de la lista } · { p: de la Alacena } · { t: nuevo } · { no: 1 } */
+function asignar(f, a, marca, usados) {
+  const l = listaActual(), i = a.i && l ? l.items.find(x => x.i === a.i) : null, p = (st.d.productos || []).find(x => x.id === (i ? i.p : a.p)) || null;
+  f.a = a; if (usados && a.i) usados.add(a.i); if (a.no) return;
+  const ms = marcasDe(p); f.marca = marca != null ? marca : i && i.m || '';
+  const m = marcaPorNombre(ms, f.marca), u = p && ((m && ultimaCompra(p.id, m.i)) || null);
+  if (m && Number(m.c) > 0 && m.u) { f.n = Number(m.c); f.u = m.u; } else if (u) { f.n = u.n; f.u = u.u; }
+  else { f.n = i && Number(i.n) || 1; f.u = i && i.u || p && p.unidad || 'uds'; }
+}
+const productoFila = f => { const l = listaActual(), i = f.a && f.a.i && l && l.items.find(x => x.i === f.a.i); return (st.d.productos || []).find(x => x.id === (i ? i.p : f.a && f.a.p)) || null; };
+const textoFila = f => { const l = listaActual(), i = f.a && f.a.i && l && l.items.find(x => x.i === f.a.i); return i ? i.t : (productoFila(f) || {}).nombre || (f.a && f.a.t) || ''; };
+/** Lo que más se parece, primero lo que está en la lista. */
+function sugerencias(f) {
+  const l = listaActual(), usados = new Set(fac.filas.filter(x => x !== f && x.a && x.a.i).map(x => x.a.i)), en = new Set(), r = [];
+  (l ? l.items : []).filter(i => !usados.has(i.i)).forEach(i => { if (i.p) en.add(i.p); const p = (st.d.productos || []).find(x => x.id === i.p), e = precioEsperado(i), v = Math.max(parecido(f.nombre, i.t), p ? parecido(f.nombre, p.nombre) : 0, ...marcasDe(p).map(m => parecido(f.nombre, m.n) * .9)), cerca = e && e.v && f.precio && Math.abs(e.v - f.precio) / e.v < .12 ? .15 : 0;
+    r.push({ a: { i: i.i }, t: i.t, v: v + cerca + .1 }); });
+  (st.d.productos || []).filter(p => !en.has(p.id)).forEach(p => { const v = Math.max(parecido(f.nombre, p.nombre), ...marcasDe(p).map(m => parecido(f.nombre, m.n) * .9)); if (v >= .4) r.push({ a: { p: p.id }, t: p.nombre, v }); });
+  r.sort((a, b) => b.v - a.v); const buenas = r.filter(x => x.v >= .4).slice(0, 3); return buenas.length ? buenas : r.slice(0, 3);
+}
+
+/* ---- Revisar ---- */
+function abrirFactura() {
+  if (st.faltaV8 || st.faltaMarcas) return toast('Primero publica el script nuevo (Code.gs)');
+  fac = fac || { filas: [], lecturas: [], tienda: '' }; pintarFactura(true);
+}
+function pintarFactura(abrir) {
+  if (!abrir && !$('#faHoja')) return; const y = $('#sheet').scrollTop, foto = (t, c) => `<label class="btn ${c}" style="cursor:pointer">${t}<input type="file" data-factura="1" accept="image/*" class="fa-in"></label>`;
+  let h = `<div id="faHoja"><h2>🧾 Leer factura</h2>`;
+  if (fac.error) h += `<div class="aviso-mini" role="alert">⚠️ ${esc(fac.error)}</div>`;
+  if (fac.paso) h += `<p class="nota" id="faTxt" role="status" style="font-size:14px">${esc(fac.paso)}</p><div class="barra" style="margin:10px 0 14px"><i id="faBar" style="width:${Math.round((fac.av || 0) * 100)}%"></i></div><p class="nota">Puedes cerrar esto y seguir usando la app. Al terminar, vuelve a «Leer factura».</p>`;
+  else if (!fac.lecturas.length) h += `<p class="nota" style="margin:0 0 12px;font-size:14px">La IA script lee los productos y sus precios, y los pasa a tu lista. Lo que no conozca te lo pregunta una vez.</p>${foto('📷 Elegir o tomar foto', 'pri')}<p class="nota">Estira el papel, busca buena luz y que se vea desde el primer producto hasta «Arts. vendidos». La primera vez descarga 46 MB, así que conviene usar wifi. La foto no sale de tu celular ni se guarda.</p>`;
+  else {
+    h += resumenFactura() + `<label class="campo"><span>Tienda</span><input id="faS" list="faSs" value="${esc(fac.tienda)}" maxlength="40"></label><datalist id="faSs">${tiendasUsadas().map(t => `<option value="${esc(t)}">`).join('')}</datalist><div id="faL">${fac.filas.map(filaFactura).join('')}</div>
+      <button class="btn" data-act="facAgregar">＋ Agregar uno que no se leyó</button><div style="height:8px"></div>${foto('📷 Otra foto de esta factura', '')}
+      <button class="btn pri" data-act="facGuardar" id="faOk" style="margin-top:14px">${botonFactura()}</button><button class="btn peligro" data-act="facBorrar">Descartar esta lectura</button>`;
+  }
+  h += '</div>'; if ($('#faHoja') && !abrir) { $('#faHoja').outerHTML = h; $('#sheet').scrollTop = y; } else abrirSheet(h);
+  $('#sheet').querySelectorAll('[data-factura]').forEach(x => x.addEventListener('change', () => { const a = x.files[0]; x.value = ''; leerFotoFactura(a); }));
+}
+const facSinResponder = () => fac.filas.filter(f => !f.a).length;
+const botonFactura = () => { const n = facSinResponder(); return n ? `Falta${n === 1 ? '' : 'n'} ${n} por responder` : `Pasar a mi lista · ${m0(cuentaFactura().suma)}`; };
+function resumenFactura() {
+  const c = cuentaFactura(), rev = fac.filas.filter(f => ['releido', 'deducido', 'tapado', 'duda'].includes(f.estado)).length; let t = '', ok = false;
+  if (!fac.filas.length) t = 'No reconocí productos en la foto. Prueba con otra más cerca y con buena luz.';
+  else if (!fac.total) t = `Los productos suman ${m0(c.suma)}. No pude leer el total de la factura, así que compara los precios o agrega otra foto.`;
+  else if (!c.dif && fac.filas.some(f => f.estado === 'tapado')) t = `La factura dice ${fac.articulos} artículos y hay uno que no vi, quizá por un pliegue. Lo agregué abajo con lo que falta para el total. Si otro precio está mal leído, ese también cambia: compáralos con la foto o toma otra.`;
+  else if (c.faltan) t = `La factura dice ${fac.articulos} artículos y tengo ${c.n}. Faltan ${m0(c.dif)}: puede haber ${c.faltan === 1 ? 'uno tapado' : 'varios tapados'} por un pliegue. Toma otra foto o agrégalos abajo.`;
+  else if (c.dif) t = `Los productos suman ${m0(c.suma)} y la factura dice ${m0(fac.total)}. ${c.dif > 0 ? 'Faltan' : 'Sobran'} ${m0(Math.abs(c.dif))}: revisa los precios.`;
+  else { ok = !rev; t = `La suma da el total: ${m0(fac.total)}${fac.articulos && !c.mas ? `, con ${fac.articulos} artículos` : ''}.${rev ? ' Hay precios por confirmar: compáralos con la foto.' : ''}${c.mas ? ` La factura cuenta ${fac.articulos} artículos y hay ${c.n} renglones: algún producto trae varias unidades.` : ''}`; }
+  return `<div class="aviso-mini" id="faRes" role="status">${ok ? '✅ ' : '👀 '}${esc(t)}</div>${(fac.otras || []).length ? `<p class="nota" style="margin:0 0 10px">No entendí: ${fac.otras.slice(0, 6).map(esc).join(' · ')}</p>` : ''}`;
+}
+function filaFactura(f) {
+  const nota = { releido: 'Lo leí dos veces para que la suma diera.', deducido: 'No se leía bien: es lo que falta para el total.', tapado: 'No lo vi en la foto, pero falta en la cuenta. El precio es lo que falta para el total.', duda: 'Este precio se lee con dudas.', falta: 'No pude leer el precio.' }[f.estado] || '', l = listaActual(), en = new Set(fac.filas.filter(x => x !== f && x.a && x.a.i).map(x => x.a.i));
+  const p = productoFila(f), val = f.a ? f.a.i ? 'i:' + f.a.i : f.a.p ? 'p:' + f.a.p : f.a.no ? 'no' : 'nuevo' : '', op = (v, t) => `<option value="${esc(v)}" ${v === val ? 'selected' : ''}>${esc(t)}</option>`;
+  let q;
+  if (f.a && f.conocido && !f.abre) q = `<button class="fa-ya" data-act="facCambiar" data-id="${f.id}"><span>✓ ${esc(textoFila(f))}<small>${f.a.no ? 'no va a la Alacena' : [f.marca && enTokens(f.marca) !== enTokens(textoFila(f)) ? '🏷️ ' + esc(f.marca) : '', esc(cantTxt(Math.round(f.n * f.k * 1000) / 1000, f.u)), f.a.p ? 'no estaba en tu lista' : ''].filter(Boolean).join(' · ')}</small></span><em>Cambiar</em></button>`;
+  else {
+    const li = (l ? l.items : []).filter(i => !en.has(i.i)), ids = new Set(li.map(i => i.p)), ala = (st.d.productos || []).filter(x => !ids.has(x.id)).sort((a, b) => String(a.nombre).localeCompare(String(b.nombre)));
+    const sug = f.a ? [] : sugerencias(f);
+    q = `${f.a ? '' : `<div class="fa-q">¿Qué es?</div>${sug.length ? `<div class="chips" style="flex-wrap:wrap;padding:0 0 8px">${sug.map(x => `<button class="chip" data-act="facElegir" data-id="${f.id}" data-v="${esc(x.a.i ? 'i:' + x.a.i : 'p:' + x.a.p)}">${esc(x.t)}</button>`).join('')}</div>` : ''}`}
+      <select class="marca-in" data-fq="${f.id}" aria-label="Qué producto es ${esc(f.nombre)}">${f.a ? '' : `<option value="">${sug.length ? 'Elegir otro…' : 'Elegir…'}</option>`}${li.length ? `<optgroup label="De tu lista">${li.map(i => op('i:' + i.i, i.t)).join('')}</optgroup>` : ''}${op('nuevo', '➕ Es un producto nuevo')}${op('no', '🚫 No guardarlo en la Alacena')}${ala.length ? `<optgroup label="De tu Alacena">${ala.map(x => op('p:' + x.id, x.nombre)).join('')}</optgroup>` : ''}</select>`;
+    if (f.a && f.a.t != null) q += `<label class="campo fa-c"><span>Nombre del producto, sin marca</span><input data-ft="${f.id}" value="${esc(f.a.t)}" maxlength="80"></label>`;
+    if (f.a && !f.a.no) q += `<label class="campo fa-c"><span>Marca o presentación</span><input data-fm="${f.id}" list="fm${f.id}" value="${esc(f.marca)}" maxlength="60" placeholder="${esc(f.nombre ? `Vacía queda «${nombreFactura(f.nombre)}»` : 'Opcional')}"></label><datalist id="fm${f.id}">${opcionesMarca(marcasDe(p))}</datalist>
+      <div class="fila2"><label class="campo"><span>${f.k > 1 ? 'Cada paquete trae' : 'Cuánto trae'}</span><input data-fn="${f.id}" type="number" inputmode="decimal" step="any" min="0" value="${esc(f.n)}"></label><label class="campo"><span>Unidad</span><select data-fu="${f.id}">${UNIDADES.map(u => `<option ${u === f.u ? 'selected' : ''}>${u}</option>`).join('')}</select></label></div>`;
+  }
+  return `<div class="fa-fila" data-fila="${f.id}">${f.tira ? `<img src="${f.tira}" alt="Renglón en la foto">` : ''}<div class="li-fila"><span class="li-que"><span><b>${esc(f.nombre || 'Producto que no se leyó')}</b><small>${f.codigo ? 'Código ' + esc(f.codigo) : 'Sin código'}${f.k > 1 ? ` · ${f.k} iguales` : ''}</small></span></span><label class="li-precio"><span>₡</span><input type="number" inputmode="numeric" min="0" step="1" data-fp="${f.id}" value="${f.precio == null ? '' : esc(f.precio)}" placeholder="precio" aria-label="Precio de ${esc(f.nombre || 'este producto')}"></label></div>${nota || f.ojo ? `<div class="aviso-mini">👀 ${esc([nota, f.ojo].filter(Boolean).join(' '))}${nota && f.tira ? ' Compáralo con la foto.' : ''}</div>` : ''}${q}${f.mano ? `<button class="fa-x" data-act="facQuitar" data-id="${f.id}">Quitar este renglón</button>` : ''}</div>`;
+}
+const filaDe = id => fac && fac.filas.find(f => f.id === id);
+function repintarFila(f) { const x = document.querySelector(`[data-fila="${CSS.escape(f.id)}"]`); if (x) x.outerHTML = filaFactura(f); refrescarFactura(); }
+function refrescarFactura() { const b = $('#faOk'); if (b) b.textContent = botonFactura(); const r = $('#faRes'); if (r) { const t = document.createElement('div'); t.innerHTML = resumenFactura(); r.replaceWith(t.firstElementChild); } }
+function elegirFactura(f, v) {
+  if (!v) return; f.conocido = false; f.abre = false;
+  if (v === 'no') asignar(f, { no: 1 }); else if (v === 'nuevo') asignar(f, { t: nombreFactura(f.nombre) }, ''); else asignar(f, v[0] === 'i' ? { i: v.slice(2) } : { p: v.slice(2) });
+  // si ese producto ya tiene una marca que se parece a lo que dice la factura, se propone
+  const ms = marcasDe(productoFila(f)); if (!f.a.no && !f.marca && ms.length && f.nombre) { const c = ms.map(m => ({ m, v: parecido(f.nombre, m.n) })).sort((a, b) => b.v - a.v)[0]; if (c.v >= .6) asignar(f, f.a, c.m.n); }
+  repintarFila(f); fac.filas.filter(x => x !== f && !(x.a && x.conocido && !x.abre)).forEach(x => { const e = document.querySelector(`[data-fila="${CSS.escape(x.id)}"]`); if (e && !e.contains(document.activeElement)) e.outerHTML = filaFactura(x); });
+}
+$('#sheet').addEventListener('input', e => { const t = e.target, d = t.dataset; if (!fac) return;
+  if (t.id === 'faS') fac.tienda = t.value;
+  else if (d.fp) { const f = filaDe(d.fp); f.precio = t.value === '' ? null : Math.max(0, Number(t.value) || 0); refrescarFactura(); }
+  else if (d.ft) filaDe(d.ft).a.t = t.value; else if (d.fn) filaDe(d.fn).n = Number(t.value) || 0;
+  else if (d.fm) filaDe(d.fm).marca = t.value; });
+$('#sheet').addEventListener('change', e => { const t = e.target, d = t.dataset; if (!fac) return;
+  if (d.fq) elegirFactura(filaDe(d.fq), t.value); else if (d.fu) filaDe(d.fu).u = t.value;
+  else if (d.fm) { const f = filaDe(d.fm), m = marcaPorNombre(marcasDe(productoFila(f)), t.value); if (m && Number(m.c) > 0 && m.u) { f.n = Number(m.c); f.u = m.u; repintarFila(f); } } });
+/** Pasa todo a la lista de compras, ya marcado en el carrito. */
+function guardarFactura() {
+  if (facSinResponder()) { const f = fac.filas.find(x => !x.a), e = document.querySelector(`[data-fila="${CSS.escape(f.id)}"]`); if (e) e.scrollIntoView({ block: 'center' }); return toast('Dime qué es este producto'); }
+  const mal = fac.filas.find(f => f.a.t != null && !f.a.t.trim()); if (mal) { const e = document.querySelector(`[data-ft="${CSS.escape(mal.id)}"]`); if (e) e.focus(); return toast('Escribe el nombre del producto nuevo'); }
+  if (!fac.filas.length) return toast('No hay productos para pasar');
+  const l = listaActual() || nuevaLista(), s = nombreTienda(fac.tienda || 'Palí');
+  if (l.items.length + fac.filas.filter(f => !f.a.i).length > 150) return toast('La lista quedaría demasiado larga');
+  fac.filas.forEach(f => {
+    let i = f.a.i && l.items.find(x => x.i === f.a.i); const p = f.a.p && st.d.productos.find(x => x.id === f.a.p);
+    if (!i) { i = { i: nuevoId(), t: p ? p.nombre : f.a.no ? nombreFactura(f.nombre) || 'Otro' : (f.a.t || '').trim().slice(0, 80) || nombreFactura(f.nombre), p: p ? p.id : '', m: '' }; l.items.push(i); }
+    Object.assign(i, { s, v: Number(f.precio) || '', e: '', ok: true, k: f.k, f: f.codigo && !f.a.no ? { c: f.codigo, n: f.nombre } : '', x: f.a.no ? 1 : '' });
+    if (!f.a.no) { const n = (Number(f.n) || 1) * f.k; Object.assign(i, { m: String(f.marca || '').trim() || (f.codigo ? nombreFactura(f.nombre) : ''), n: Math.round(n * 1000) / 1000, u: f.u || 'uds' }); } else { i.n = f.k; i.u = 'uds'; }
+  });
+  const n = fac.filas.length, faltan = l.items.filter(i => !i.ok).length; st.listaId = l.id; cerrarFactura(); cerrarSheet(); guardarLista(l); window.scrollTo(0, 0);
+  toast(`${n} producto${n === 1 ? '' : 's'} con precio ✓${faltan ? ` · ${faltan} de tu lista no salieron en la factura` : ''}`);
+}
+function cerrarFactura() { if (fac) fac.filas.forEach(f => { if (f.tira) URL.revokeObjectURL(f.tira); }); fac = null; soltarLector(); }
+const botonLeerFactura = () => `<button class="li-rec" data-act="leerFactura">🧾 ${fac && fac.paso ? 'Leyendo la factura…' : fac && fac.lecturas.length ? 'Seguir revisando la factura' : 'Leer factura y llenar los precios'}</button>`;
+/** «Reconocido como», en cada marca. */
+const verReconocido = (p, m) => facturasDe(m).length ? `<div class="dia" style="margin:16px 2px 2px;text-transform:none">Reconocido como</div>${facturasDe(m).map(f => `<div class="historial-item"><span><b>${esc(f.n || 'Sin nombre')}</b><small>${esc(f.c)}</small><small>${f.s ? esc(f.s) + ' · ' : ''}${Number(f.z) > 1 ? `visto ${f.z} veces` : 'visto 1 vez'}${f.d ? `, última el ${fechaCorta(f.d)}` : ''}</small></span><button class="fa-x" data-act="olvidarCodigo" data-id="${esc(p.id)}" data-m="${esc(m.i)}" data-v="${esc(f.c)}">Olvidar</button></div>`).join('')}<p class="nota">🧪 Experimental: es el código de la factura. Cada vez que se repite suma una vez, y así sabremos si la tienda los cambia.</p>` : '';
+
 /* ---- Terminar: a la Alacena y a los gastos, sin duplicar ---- */
-const TIPO_POR_PALABRA = [['Mascotas', /\b(gat[oa]s?|perr[oa]s?|mascotas?|arena|croquetas?)\b/i], ['Higiene', /pasta de diente|cepillo|shampoo|champu|champú|desodorante|papel higi|jab[oó]n (de )?(ba[ñn]o|cuerpo)|toallas|rasurad|hilo dental/i], ['Limpieza', /vanish|cloro|detergente|jab[oó]n|suavizante|desinfect|esponja|lavaplatos|escoba|bolsas? de basura|servilleta/i], ['Otro', /carb[oó]n|f[oó]sforo|bater[ií]a|candela|aluminio/i]];
+const TIPO_POR_PALABRA = [['Mascotas', /\b(gat[oa]s?|perr[oa]s?|mascotas?|arena|croquetas?)\b/i], ['Higiene', /hisopo|pasta de diente|cepillo|shampoo|champu|champú|desodorante|papel higi|jab[oó]n (de )?(ba[ñn]o|cuerpo)|toallas|rasurad|hilo dental/i], ['Limpieza', /vanish|cloro|detergente|jab[oó]n|suavizante|desinfect|esponja|lavaplatos|escoba|bolsas? de basura|servilleta/i], ['Otro', /carb[oó]n|f[oó]sforo|bater[ií]a|candela|aluminio/i]];
 const tipoNuevo = i => { const k = TIPO_POR_PALABRA.find(x => x[1].test(i.t)); return k ? k[0] : /verduler|feria/i.test(i.s) ? 'Verduras' : /carnicer|poller|pescader/i.test(i.s) ? 'Carnes' : /mascota|veterinari/i.test(i.s) ? 'Mascotas' : 'Alimento'; };
 function catDeCompra(items) {
   const n = {}; items.forEach(i => { const p = (st.d.productos || []).find(x => x.id === i.p), t = p ? p.categoria : tipoNuevo(i), re = GASTO_ALACENA[t], c = re && st.d.categorias.find(k => k.tipo === 'Gasto' && re.test(k.nombre)), id = c ? c.id : st.cats.super ? 'super' : ''; n[id] = (n[id] || 0) + (Number(i.v) || 1); });
@@ -5491,10 +5952,11 @@ function formTerminar() {
   const grupos = {}; ok.forEach(i => { (grupos[i.s || ''] = grupos[i.s || ''] || []).push(i); });
   const ultC = (listasHechas().flatMap(x => x.gastos).find(g => g.cuenta && st.cuentas[g.cuenta]) || {}).cuenta || (st.d.cuentas.find(c => c.tipo === 'Efectivo' && activa(c)) || {}).id || '';
   const G = Object.entries(grupos).map(([s, items]) => ({ s, items, total: items.reduce((t, i) => t + (Number(i.v) || 0), 0), cuenta: ultC, modo: '', mov: '', aMano: false, sabe: items.reduce((t, i) => t + (Number(i.v) || 0), 0), pesos: pesosProrrateo(items), fijos: {}, pro: null, escrito: false }));
-  const hoy = hoyISO().slice(0, 10), D = ok.map(i => { const p = (st.d.productos || []).find(x => x.id === i.p), x = p && statsProducto(p), enUsoYa = x && x.ult && x.ult._dias == null && !(x.restante != null && x.restante <= 0); return { i, p, va: true, uso: enUsoYa ? 'Sin abrir' : 'En uso' }; });
+  const hoy = hoyISO().slice(0, 10), D = ok.map(i => { const p = (st.d.productos || []).find(x => x.id === i.p), x = p && statsProducto(p), enUsoYa = x && x.ult && x.ult._dias == null && !(x.restante != null && x.restante <= 0); return { i, p, va: !i.x, uso: enUsoYa ? 'Sin abrir' : 'En uso', m: i.m || '' }; });
+  const faltaM = st.faltaMarcas ? 0 : D.filter(d => !d.m && marcasDe(d.p).length).length;
   const sinP = ok.filter(i => !Number(i.v)).length;
   abrirSheet(`<h2>Terminar compra</h2><label class="campo"><span>¿Cuándo compraste?</span><input id="tF" type="date" value="${hoy}" max="${hoy}"></label>${sinP ? `<div class="aviso-mini">${sinP} producto${sinP === 1 ? ' quedó' : 's quedaron'} sin precio. Escribe el total que pagaste en esa tienda y calculo un aproximado para cada uno.</div>` : ''}<div id="tG"></div>
-    <details class="ayuda"><summary>🧺 Cómo entran en tu Alacena (${ok.length})</summary><div id="tA"></div></details>
+    <details class="ayuda" ${faltaM ? 'open' : ''}><summary>🧺 Cómo entran en tu Alacena (${ok.length})</summary>${faltaM ? `<p class="nota" style="margin:0">Escribe la marca que compraste, para que cada una guarde su precio y su duración.</p>` : ''}<div id="tA"></div></details>
     ${falta.length ? `<label class="check"><input type="checkbox" id="tR" checked><span>Pasar lo que faltó a otra lista<small>${falta.slice(0, 6).map(i => esc(i.t)).join(', ')}${falta.length > 6 ? '…' : ''}</small></span></label>` : ''}
     <button class="btn pri" data-act="confirmarLista">Terminar y guardar</button>`);
   const opsG = (g, k) => {
@@ -5512,7 +5974,7 @@ function formTerminar() {
         <div class="fila2"><label class="campo"><span>Total pagado ₡</span><input type="number" inputmode="numeric" min="0" step="1" data-tot="${k}" value="${g.total || ''}" placeholder="0"></label><label class="campo"><span>Pagaste con</span><select data-cta="${k}">${opcionesCuentas(g.cuenta, false)}</select></label></div>
         <div data-z="pro${k}">${proG(g, k)}</div><div data-z="ops${k}">${opsG(g, k)}</div></div>`).join(''); };
   const zona = (z, h) => { $(`#tG [data-z="${z}"]`).innerHTML = h; };   // se cambia solo esa parte, para no perder el campo que se está tocando
-  const pintarA = () => { $('#tA').innerHTML = D.map((d, k) => `<div class="stock-fila"><span>${esc(d.i.t)}<small>${esc(cantTxt(Number(d.i.n) || 1, d.i.u || 'uds'))}${d.p ? '' : ' · producto nuevo: ' + tipoNuevo(d.i)}</small></span><select data-uso="${k}" aria-label="Estado de ${esc(d.i.t)}"><option value="En uso" ${d.va && d.uso === 'En uso' ? 'selected' : ''}>Abierto</option><option value="Sin abrir" ${d.va && d.uso === 'Sin abrir' ? 'selected' : ''}>Sin abrir</option><option value="" ${d.va ? '' : 'selected'}>No guardar</option></select></div>`).join('') + '<p class="nota">Si ya tienes uno abierto, el nuevo entra sin abrir. Lo que marques como Abierto da por terminado el anterior.</p>'; };
+  const pintarA = () => { $('#tA').innerHTML = D.map((d, k) => `<div class="stock-fila"><span>${esc(d.i.t)}<small>${esc(cantTxt(Number(d.i.n) || 1, d.i.u || 'uds'))}${d.p ? '' : ' · producto nuevo: ' + tipoNuevo(d.i)}</small>${!st.faltaMarcas && (d.m || marcasDe(d.p).length || !['Verduras', 'Carnes'].includes(d.p ? d.p.categoria : tipoNuevo(d.i))) ? `<input class="marca-in" data-mar="${k}" list="tM${k}" maxlength="60" value="${esc(d.m)}" placeholder="${marcasDe(d.p).length ? '¿Qué marca compraste?' : 'Marca (opcional)'}" aria-label="Marca de ${esc(d.i.t)}"><datalist id="tM${k}">${opcionesMarca(marcasDe(d.p))}</datalist>` : ''}</span><select data-uso="${k}" aria-label="Estado de ${esc(d.i.t)}"><option value="En uso" ${d.va && d.uso === 'En uso' ? 'selected' : ''}>Abierto</option><option value="Sin abrir" ${d.va && d.uso === 'Sin abrir' ? 'selected' : ''}>Sin abrir</option><option value="" ${d.va ? '' : 'selected'}>No guardar</option></select></div>`).join('') + '<p class="nota">Si ya tienes uno abierto, el nuevo entra sin abrir. Lo que marques como Abierto da por terminado el anterior.</p>'; };
   pintarG(); pintarA();
   $('#tF').addEventListener('change', () => G.forEach((g, k) => zona('ops' + k, opsG(g, k))));
   $('#tG').addEventListener('focusin', e => { if (e.target.dataset.tot || e.target.dataset.est) e.target.select(); });
@@ -5523,18 +5985,24 @@ function formTerminar() {
   $('#tG').addEventListener('change', e => { const t = e.target, k = t.dataset.cta; if (k) { G[k].cuenta = t.value; G[k].aMano = false; zona('ops' + k, opsG(G[k], k)); } else if (t.dataset.est && t.value === '') { const g = G[t.closest('[data-pro]').dataset.pro]; t.value = g.pro[t.dataset.est]; } });
   $('#tG').addEventListener('click', e => { if (!e.target.dataset.recalc) return; const k = e.target.closest('[data-pro]').dataset.pro; G[k].fijos = {}; zona('pro' + k, proG(G[k], k)); });
   $('#tG').addEventListener('click', e => { const b = e.target.closest('.t-op'); if (b) { Object.assign(G[b.dataset.k], { modo: b.dataset.m, mov: b.dataset.mov, aMano: true }); zona('ops' + b.dataset.k, opsG(G[b.dataset.k], b.dataset.k)); } });
-  $('#tA').addEventListener('change', e => { const d = D[e.target.dataset.uso]; d.va = !!e.target.value; if (d.va) d.uso = e.target.value; });
+  $('#tA').addEventListener('input', e => { const k = e.target.dataset.mar; if (k) D[k].m = e.target.value.trim(); });
+  $('#tA').addEventListener('change', e => { if (!e.target.dataset.uso) return; const d = D[e.target.dataset.uso]; d.va = !!e.target.value; if (d.va) d.uso = e.target.value; });
   formTerminar.leer = () => ({ l, G, D, falta: $('#tR') && $('#tR').checked ? falta : [], fecha: $('#tF').value || hoy });
 }
 function terminarLista() {
   const { l, G, D, falta, fecha } = formTerminar.leer(), hoy = hoyISO().slice(0, 10), ops = [], cuando = fecha === hoy ? hoyISO() : fecha + 'T12:00', nuevos = {};
   G.forEach(g => { if (g.pro) g.items.forEach(i => { if (g.pro[i.i] > 0) { i.v = g.pro[i.i]; i.e = i.i in g.fijos ? '' : 1; } }); });   // e = precio estimado, no escrito
-  D.filter(d => d.va).forEach(({ i, uso }) => {
+  const M = {}, aprendidos = [];   // marcas por producto; las nuevas se guardan antes que las compras
+  D.filter(d => d.va).forEach(({ i, uso, m }) => {
     if (!i.p) { const k = singular(i.t); if (!nuevos[k]) { nuevos[k] = nuevoId(); const t = tipoNuevo(i); ops.push(['guardarProducto', [{ id: nuevos[k], nombre: i.t, categoria: t, unidad: i.u || 'uds', emoji: CAT_ALACENA[t], foto: null, nota: '' }]]); } i.p = nuevos[k]; }
     const c = { id: nuevoId(), producto: i.p, fecha, cantidad: Number(i.n) || 1, unidad: i.u || 'uds', precio: Number(i.v) || 0, moneda: 'CRC', nota: (i.s ? 'Lista: ' + i.s : 'De la lista') + (i.e ? ' (precio aproximado)' : ''), estado: uso, abierto: uso === 'En uso' ? fecha : '' };
+    i.m = m || ''; if (m) { const l = M[i.p] = M[i.p] || marcasDe((st.d.productos || []).find(x => x.id === i.p)); c.marca = idMarca(l, m, c.cantidad / (Number(i.k) || 1), c.unidad); if (i.f && i.f.c) { aprenderCodigo(l, c.marca, i.f, i.s, fecha); aprendidos.push({ c: String(i.f.c), p: i.p, m: c.marca }); } }
     const parte = uso === 'En uso' && UNIDADES_CONTABLES.includes(c.unidad) && Number.isInteger(c.cantidad) && c.cantidad > 1;   // de varios, se abre uno
     (parte ? [Object.assign({}, c, { estado: 'Sin abrir', abierto: '' }), ...cambiosAbrir(c, 1, fecha)] : [c]).forEach(x => ops.push(['guardarCompraAlacena', [x]]));
   });
+  // Un código pertenece a una sola marca: si se corrigió, se quita de donde estaba
+  aprendidos.forEach(a => (st.d.productos || []).forEach(p => { const l = M[p.id] || marcasDe(p), mal = l.filter(m => !(p.id === a.p && m.i === a.m) && facturasDe(m).some(f => String(f.c) === a.c)); if (mal.length) { mal.forEach(m => { m.f = facturasDe(m).filter(f => String(f.c) !== a.c); }); M[p.id] = l; } }));
+  Object.entries(M).forEach(([pid, l]) => { const p = st.d.productos.find(x => x.id === pid), nuevo = ops.find(o => o[0] === 'guardarProducto' && o[1][0].id === pid); if (nuevo) nuevo[1][0].marcas = l; else if (p && JSON.stringify(l) !== JSON.stringify(marcasDe(p))) ops.unshift(['guardarProducto', [productoCon(p, l)]]); });
   const gastos = G.filter(g => g.total > 0).map(g => {
     const cat = catDeCompra(g.items), r = { s: g.s, total: g.total, cuenta: g.cuenta, modo: g.modo, mov: g.mov || '', cat };
     if (g.modo === 'nuevo') { r.mov = nuevoId(); ops.push(['guardarMovimiento', [{ id: r.mov, fecha: cuando, tipo: 'Gasto', monto: g.total, moneda: 'CRC', cuenta: g.cuenta, categoria: cat, descripcion: g.s || 'Compras', nota: 'Lista de compras' }]]); }
@@ -5861,7 +6329,7 @@ const TABLAS = ['cuentas', 'categorias', 'movimientos', 'programados', 'pendient
   'historialCartera', 'cuotas', 'notas', 'productos', 'comprasAlacena', 'cargosRapidos', 'cargosFuturos', 'metas', 'aportes', 'suscripciones', 'listas'];
 const TABLAS_REEMPLAZO = ['cuentas', 'categorias', 'movimientos', 'programados', 'activos', 'operaciones', 'cuotas', 'notas', 'productos', 'comprasAlacena', 'cargosRapidos', 'cargosFuturos', 'metas', 'aportes', 'suscripciones', 'listas'];
 const meta0 = lsGet(LS_SYNC) || {};
-st.faltaV8 = lsGet('misFinanzas.scriptV8') !== 1;   // hasta confirmar que el script publicado conoce las listas
+st.faltaMarcas = lsGet('misFinanzas.scriptMarcas') !== 1; st.faltaV8 = lsGet('misFinanzas.scriptV8') !== 1;   // hasta confirmar que el script publicado conoce las listas
 const sync = {
   cola: lsGet(LS_COLA) || [], fallidos: lsGet(LS_FALLIDOS) || [],
   huella: meta0.huella || '', ultima: meta0.ultima || 0,
@@ -5994,15 +6462,16 @@ const LOCAL = {
   eliminarNota(d, id) { quitarLocal(d.notas, id); },
   guardarProducto(d, p) {
     upsertLocal(d.productos, { id: p.id, nombre: String(p.nombre || '').trim() || 'Producto', categoria: p.categoria || 'Alimento', unidad: p.unidad || 'uds',
-      emoji: p.emoji || '🛒', foto: p.foto ? JSON.stringify(p.foto) : '', nota: p.nota || '' });
+      emoji: p.emoji || '🛒', foto: p.foto ? JSON.stringify(p.foto) : '', nota: p.nota || '', ...(p.marcas !== undefined ? { marcas: p.marcas && p.marcas.length ? JSON.stringify(p.marcas) : '' } : {}) });
   },
-  eliminarProducto(d, id) { quitarLocal(d.productos, id); d.comprasAlacena = d.comprasAlacena.filter(c => c.producto !== id); },
+  eliminarProducto(d, id, vacio) { if (vacio && d.comprasAlacena.some(c => c.producto === id)) return; quitarLocal(d.productos, id); d.comprasAlacena = d.comprasAlacena.filter(c => c.producto !== id); },
   guardarCompraAlacena(d, c) {
     const prod = d.productos.find(p => p.id === c.producto);
     const o = { id: c.id, producto: c.producto, fecha: fechaLocal(c.fecha), cantidad: absNum(c.cantidad) || 1, unidad: c.unidad || (prod && prod.unidad) || 'uds',
       precio: absNum(c.precio), moneda: c.moneda || 'CRC', nota: c.nota || '' };
     if (c.estado !== undefined) o.estado = c.estado || '';
     if (c.lote !== undefined) o.lote = c.lote || '';
+    if (c.marca !== undefined) o.marca = c.marca || '';
     ['abierto', 'vencimiento', 'acabado'].forEach(k => { if (c[k] !== undefined) o[k] = fechaLocal(c[k]); });
     const nueva = !d.comprasAlacena.some(x => x.id === o.id);
     if (c.anotarGasto && nueva && o.precio > 0 && c.movimientoId) {
@@ -6144,6 +6613,7 @@ function registrar(fn, args, msg, despues) {
 /** Datos completos que llegan del script: se les vuelven a aplicar los cambios que aún no han subido. */
 function recibirDatos(d) {
   st.faltaScript = !Array.isArray(d.cargosRapidos); st.faltaV8 = !Array.isArray(d.listas); lsSet('misFinanzas.scriptV8', st.faltaV8 ? 0 : 1);
+  st.faltaMarcas = !(d.config && d.config.conMarcas); lsSet('misFinanzas.scriptMarcas', st.faltaMarcas ? 0 : 1);
   d = asegurar(Object.assign({}, d));   // el script publicado es anterior a la v6
   ['sync', 'precios', 'pasados', 'respaldo', 'huella'].forEach(k => delete d[k]);
   sync.cola.forEach(op => { try { aplicarOp(d, op); } catch (e) { console.warn('No se pudo reaplicar', op, e); } });
@@ -6172,7 +6642,7 @@ async function sincronizarAhora(opc = {}) {
     llamar.keepalive = !!opc.salida;   // al salir de la app, el envío sigue aunque Android la congele
     try {
       const r = await api('sincronizarCambios', lote.map(({ id, fn, args }) => ({ id, fn, args })),
-        { correos: !!opc.correos, huella: opc.completo || !st.d || st.faltaV8 ? '' : sync.huella });
+        { correos: !!opc.correos, huella: opc.completo || !st.d || st.faltaV8 || st.faltaMarcas ? '' : sync.huella });
       procesarRespuesta(lote, r);
       sync.intentos = 0; sync.error = ''; sync.ultima = Date.now(); guardarMeta();
       if (sync.cola.some(op => !op.fallos)) programarSync(400);        // llegaron más cambios mientras tanto
@@ -6388,10 +6858,24 @@ document.addEventListener('click', e => {
     case 'formLetra': formLetra(); break;
     case 'letra': try { localStorage.setItem('misFinanzas.letra', b.dataset.v); } catch (x) {} aplicarTema(); aplicarLetra().then(() => { vRepintar(); toast('Letra cambiada'); }, x => toast('⚠️ ' + x.message)); cerrarSheet(); break;
     case 'alaVista': st.alaVista = b.dataset.v; render(); break;
+    case 'tcMes': st.tcMes = moverMes(st.tcMes, Number(b.dataset.d)); st.tcDia = ''; vRepintar(); break;
+    case 'tcDia': st.tcDia = st.tcDia === b.dataset.v ? '' : b.dataset.v; vRepintar(); break;
+    case 'confApartado': formApartado(); break;
+    case 'guardarApartado': lsSet(APARTADO_CONF, Object.assign(cfgApartado(), { cuenta: $('#apCuenta').value })); cerrarSheet(); vRepintar(); toast('Listo ✓'); break;
+    case 'anotarApartado': { const P = planApartado(st.cuentas[id]), de = st.d.cuentas.find(k => activa(k) && k.tipo === 'Débito' && k.id !== P.k.id) || {};
+      formMov(null, { titulo: 'Anotar apartado', tipo: 'Transferencia', monto: Math.round(conv(P.pasos.length ? P.pasos[0].v : P.falta, 'CRC', P.k.moneda) * 100) / 100, moneda: P.k.moneda, cuenta: de.id || '', cuentaDestino: P.k.id, descripcion: 'Apartado para la tarjeta' }); break; }
     case 'calMes': st.calMes = moverMes(st.calMes, Number(b.dataset.d)); st.calDia = ''; vRepintar(); break;
     case 'calDia': st.calDia = st.calDia === b.dataset.v ? '' : b.dataset.v; vRepintar(); break;
     case 'calSem': { const k = Number(b.dataset.v); st.calSem = (st.calSem == null ? 0 : st.calSem) === k ? -1 : k; vRepintar(); break; }
     case 'aLista': { const n = meterEnLista(b.dataset.ids.split(',').map(p => ({ p, t: ((st.d.productos || []).find(x => x.id === p) || {}).nombre || '' }))); vRepintar(); if (n) toast(n === 1 ? 'Agregado a la lista ✓' : `${n} agregados a la lista ✓`); break; }
+    case 'leerFactura': abrirFactura(); break;
+    case 'facElegir': elegirFactura(filaDe(id), b.dataset.v); break;
+    case 'facCambiar': { const f = filaDe(id); f.abre = true; repintarFila(f); break; }
+    case 'facAgregar': { fac.filas.push({ id: nuevoId(), codigo: '', nombre: '', precio: Math.max(0, cuentaFactura().dif) || null, estado: '', tira: '', k: 1, mano: true }); pintarFactura(); break; }
+    case 'facQuitar': { fac.filas = fac.filas.filter(f => f.id !== id); pintarFactura(); break; }
+    case 'facGuardar': guardarFactura(); break;
+    case 'facBorrar': confirmarBorrado(b, () => { cerrarFactura(); cerrarSheet(); vRepintar(); }); break;
+    case 'olvidarCodigo': { const p = st.d.productos.find(x => x.id === id), l = marcasDe(p), m = l.find(x => x.i === b.dataset.m); m.f = facturasDe(m).filter(f => String(f.c) !== b.dataset.v); ejecutar('guardarProducto', [productoCon(p, l)], 'Código olvidado ✓', b, d => verMarca(d.productos.find(x => x.id === id), m.i)); break; }
     case 'nuevaLista': { if (st.faltaV8) return toast('Primero publica el script nuevo (Code.gs)'); const l = nuevaLista(); st.listaId = l.id; guardarLista(l); st.liMenu = true; vRepintar(); window.scrollTo(0, 0); break; }
     case 'abrirLista': st.listaId = id; if (st.tab !== 'alacena' || st.alaVista !== 'lista') { st.tab = 'alacena'; st.alaVista = 'lista'; render(); } else vRepintar(); break;
     case 'verLista': verLista(id); break;
@@ -6399,14 +6883,14 @@ document.addEventListener('click', e => {
     case 'editLista': formLista(listasActivas().find(l => l.id === id)); break;
     case 'guardarDatosLista': { const x = formLista.leer(), l = listasActivas().find(y => y.id === id); if (x.recordatorio && x.recordatorio <= hoyISO()) return toast('Elige una hora que todavía no haya pasado'); if (x.recordatorio && !x.aviso) return toast('Elige con cuánto tiempo avisarte'); cerrarSheet(); guardarLista(Object.assign(l, x)); toast(x.recordatorio ? 'Guardada ✓ · recordatorio en tu calendario' : 'Guardada ✓'); break; }
     case 'borrarLista': confirmarBorrado(b, () => ejecutar('eliminarLista', [id], 'Lista eliminada', b)); break;
-    case 'repetirLista': { const l = todasListas().find(x => x.id === id); cerrarSheet(); st.listaId = ''; meterEnLista(l.items.map(i => ({ t: i.t, s: i.s, p: i.p, n: i.n, u: i.u })), nuevaLista()); vRepintar(); window.scrollTo(0, 0); break; }
+    case 'repetirLista': { const l = todasListas().find(x => x.id === id); cerrarSheet(); st.listaId = ''; meterEnLista(l.items.map(i => ({ t: i.t, s: i.s, p: i.p, m: i.m, n: i.n, u: i.u })), nuevaLista()); vRepintar(); window.scrollTo(0, 0); break; }
     case 'liMenu': { st.liMenu = !st.liMenu; $('#liMenu').hidden = !st.liMenu; b.setAttribute('aria-expanded', st.liMenu); break; }
     case 'liBloque': abrirBloque(b.dataset.v); break;
     case 'liQuitarBloque': { const l = listaActual(); l.gastos = l.gastos.filter(g => enTokens(g.s) !== enTokens(b.dataset.v)); guardarLista(l); break; }
     case 'liElegir': { const t = b.dataset.t, p = st.d.productos.find(x => x.id === id), xs = b.closest('[data-bloque]').querySelector('.li-linea input').value.split(','), x = entenderItem(xs.pop()); if (xs.length) meterEnLista(entenderLista(xs.join(','), t)); meterEnLista([{ p: id, t: p.nombre, s: t, n: x.n, u: x.u, v: x.v }]); vRepintar(); enfocarBloque(t); break; }
     case 'liCheck': { const i = listaActual().items.find(x => x.i === id); cambiarItem(id, { ok: !i.ok }); break; }
     case 'liEditar': formItem(id); break;
-    case 'guardarItem': { const l = listaActual(), i = l.items.find(x => x.i === id), t = $('#iT').value.trim(); if (!t) return toast('Ponle un nombre'); if (Number($('#iV').value) !== Number(i.v)) i.e = ''; Object.assign(i, { t, n: Number($('#iN').value) || '', u: $('#iU').value, v: Number($('#iV').value) || '', s: $('#iS').value.trim() ? nombreTienda($('#iS').value) : '', p: $('#iP').value }); cerrarSheet(); guardarLista(l); break; }
+    case 'guardarItem': { const l = listaActual(), i = l.items.find(x => x.i === id), t = $('#iT').value.trim(); if (!t) return toast('Ponle un nombre'); if (Number($('#iV').value) !== Number(i.v)) i.e = ''; Object.assign(i, { t, n: Number($('#iN').value) || '', u: $('#iU').value, v: Number($('#iV').value) || '', s: $('#iS').value.trim() ? nombreTienda($('#iS').value) : '', p: $('#iP').value, m: $('#iM') ? $('#iM').value.trim() : i.m || '' }); cerrarSheet(); guardarLista(l); break; }
     case 'quitarItem': { const l = listaActual(); l.items = l.items.filter(x => x.i !== id); cerrarSheet(); guardarLista(l); break; }
     case 'pegarLista': if (st.faltaV8) return toast('Primero publica el script nuevo (Code.gs)'); formPegar(); break;
     case 'guardarPegar': { const t = $('#pgTxt').value; if (!t.trim()) return toast('Pega o escribe tu lista'); cerrarSheet(); agregarTexto(t); break; }
@@ -6762,7 +7246,20 @@ document.addEventListener('click', e => {
       break;
     }
     case 'borrarProducto': confirmarBorrado(b, () => ejecutar('eliminarProducto', [id], 'Etiqueta eliminada', b)); break;
-    case 'nuevaCompraDe': formCompraAlacena(null, { producto: id }); break;
+    case 'nuevaCompraDe': formCompraAlacena(null, { producto: id, marca: b.dataset.m || '' }); break;
+    case 'verMarca': verMarca(st.d.productos.find(p => p.id === id), b.dataset.m); break;
+    case 'editMarca': formMarca(st.d.productos.find(p => p.id === id), b.dataset.m); break;
+    case 'guardarMarca': {
+      const p = st.d.productos.find(x => x.id === id), l = marcasDe(p), m = l.find(x => x.i === b.dataset.m), n = $('#mkN').value.trim(), c = Number($('#mkC').value); if (!n) return toast('Escribe la marca');
+      const ya = marcaPorNombre(l, n); if (ya && ya !== m) return toast('Ya tienes una marca con ese nombre');
+      Object.assign(m, { n, c: c > 0 ? c : '', u: c > 0 ? $('#mkU').value : '' }); ejecutar('guardarProducto', [productoCon(p, l)], 'Marca guardada ✓', b, d => verMarca(d.productos.find(x => x.id === id), m.i)); break;
+    }
+    case 'borrarMarca': confirmarBorrado(b, () => { const p = st.d.productos.find(x => x.id === id); ejecutar('guardarProducto', [productoCon(p, marcasDe(p).filter(m => m.i !== b.dataset.m))], 'Marca quitada', b); }); break;
+    case 'ordenarMarcas': formOrdenar(st.d.productos.find(p => p.id === id)); break;
+    case 'guardarOrden': guardarOrden(st.d.productos.find(p => p.id === id)); break;
+    case 'unirEtiqueta': formUnir(st.d.productos.find(p => p.id === id)); break;
+    case 'confirmarUnir': if (!$('#uP').value) return toast('Elige una etiqueta'); confirmarBorrado(b, () => confirmarUnir(st.d.productos.find(p => p.id === id))); break;
+    case 'marTodas': st.marTodas = true; vRepintar(); break;
     case 'editCompraAla': formCompraAlacena(st.d.comprasAlacena.find(c => c.id === id)); break;
     case 'guardarCompraAla': {
       const c = formCompraAlacena.leer(), otro = b.dataset.v === 'otro';
@@ -6773,8 +7270,17 @@ document.addEventListener('click', e => {
       const n = Number(c.cantidad), k = c.abre; delete c.abre;
       if (c.abierto && c.abierto < c.fecha) return toast('No puede abrirse antes de comprarlo');
       if (k && !(Number.isInteger(k) && k > 0 && k <= n)) return toast(`Abiertos: escribe un número entre 1 y ${n}`);
+      const hermanas = [], txt = c.marcaTxt; delete c.marcaTxt;
+      if (txt != null) {
+        const p = st.d.productos.find(x => x.id === c.producto), l = marcasDe(p), cuantas = l.length, y = c.id && st.d.comprasAlacena.find(x => x.id === c.id), raiz = y ? y.lote || y.id : '';
+        const hs = y ? st.d.comprasAlacena.filter(x => x.id !== y.id && (x.id === raiz || x.lote === raiz)) : [];   // partes separadas de la misma compra
+        c.marca = idMarca(l, txt, hs.reduce((s, x) => s + (Number(x.cantidad) || 0), Number(c.cantidad) || 1), c.unidad);
+        if (l.length > cuantas) encolarSilencioso('guardarProducto', [productoCon(p, l)]);
+        hs.filter(x => (x.marca || '') !== c.marca).forEach(x => hermanas.push(Object.assign(datosCompra(x), { marca: c.marca })));
+      }
       if (!c.id) { c.id = nuevoId(); if (c.anotarGasto) c.movimientoId = nuevoId(); }
       const lista = k && k < n ? [Object.assign({}, c, { estado: 'Sin abrir', abierto: '' }), ...cambiosAbrir(c, k, c.abierto)] : [c];
+      if (hermanas.length) lista.push(...hermanas);
       guardarCompras(lista, `${nombre} guardado ✓`, b, otro ? () => formCompraAlacena(null, { fecha: c.fecha }) : null); break;
     }
     case 'borrarCompraAla': confirmarBorrado(b, () => ejecutar('eliminarCompraAlacena', [id], 'Compra eliminada', b)); break;
