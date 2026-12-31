@@ -1345,12 +1345,12 @@ const AYUDA = {
   },
   lineas(id) {
     const l = lineasDe(st.cuentas[id]).map(q => ({ q, x: calcCuota(q) })).filter(y => y.x.proxima), s = f => l.reduce((t, y) => t + conv(f(y.x), y.q.moneda, 'CRC'), 0);
-    return { t: 'Líneas de financiamiento', n: [['Debes hoy', m0(s(x => x.saldo))], ['Cuota de cada mes', m0(s(x => x.c))], ['Intereses que faltan', m0(s(x => x.interesRestante))]],
-      mide: 'Son préstamos ligados a la tarjeta. De cada cuota, una parte paga intereses y el resto baja lo que debes; al principio pesan más los intereses.', mejora: ['Abonar a capital reduce los intereses que faltan. En Deuda puedes probar cuánto.', 'Empieza por el de mayor costo real, que incluye su seguro.'] };
+    return { t: 'Líneas de financiamiento', n: [['Debes hoy', m0(s(x => x.saldoHoy))], ['Cuota de cada mes', m0(s(x => x.c))], ['Intereses que faltan', m0(s(x => x.ahorroHoy))]],
+      mide: 'Son préstamos ligados a la tarjeta. De cada cuota, una parte paga intereses y el resto baja lo que debes; al principio pesan más los intereses. «Debes hoy» es el saldo restante del banco: sube un poco cada día por los intereses y baja al cobrarse la cuota.', mejora: ['Abonar a capital reduce los intereses que faltan. En Deuda puedes probar cuánto.', 'Empieza por el de mayor costo real, que incluye su seguro.'] };
   },
   cuotas(id) {
     const l = (st.d.cuotas || []).filter(q => q.cuenta === id && q.clase !== 'Línea').map(q => ({ q, x: calcCuota(q) })).filter(y => y.x.proxima), s = f => l.reduce((t, y) => t + conv(f(y.x), y.q.moneda, 'CRC'), 0);
-    return { t: 'Compras a cuotas', n: [['Compras activas', l.length], ['Cuota de cada mes', m0(s(x => x.c))], ['Falta por pagar', m0(s(x => x.restante))], ['De eso, intereses', m0(s(x => x.interesRestante))]],
+    return { t: 'Compras a cuotas', n: [['Compras activas', l.length], ['Cuota de cada mes', m0(s(x => x.c))], ['Debes hoy', m0(s(x => x.saldoHoy))], ['Intereses que faltan', m0(s(x => x.ahorroHoy))]],
       mide: 'Divide cada compra entre su número de cuotas. En Tasa 0 no hay intereses; en las demás se calculan sobre lo que falta.', mejora: ['Suma las cuotas antes de aceptar otra: ocupan tu ingreso de los próximos meses.', 'Tasa 0 conviene si la cuota cabe en tu mes; con intereses, compara contra ahorrar primero.'] };
   },
   contra() {
@@ -2148,7 +2148,7 @@ function vMas() {
     ${it('tarjetas', '💳', 'Tarjeta de Crédito', 'Quick Charges, corte y cuotas', nq)}
     ${it('margen', '📊', 'Margen y proyección', 'Gastos fijos, habituales y patrimonio', 0, 'ir')}
     ${it('laboratorio', '🧪', 'Laboratorio', 'Tu mes normal, sin lo que no se repite', unicosPlan().length, 'ir')}
-    ${it('deuda', '🚀', 'Deuda', (ds => ds.length ? `Debes ${money(ds.reduce((s, d) => s + d.s, 0))}` : 'Sin deudas a plazos 🎉')(deudas()), 0, 'ir')}
+    ${it('deuda', '🚀', 'Deuda', (ds => ds.length ? `Debes ${money(ds.reduce((s, d) => s + d.hoy, 0))}` : 'Sin deudas a plazos 🎉')(deudas()), 0, 'ir')}
     ${it('compuesto', '🌱', 'Interés compuesto', 'Cuánto puede crecer tu inversión', 0, 'ir')}
     ${it('externo', '🤝', 'Externo', ((s => s > 0 ? `Guardas ${money(s)}` : s < 0 ? `Te deben ${money(-s)}` : 'Dinero que no es tuyo')(saldoExterno())), 0, 'ir')}
     ${it('programados', '🗓️', 'Programados', 'Suscripciones, sueldo y pagos fijos', suscripciones().filter(x => x.estado === 'revisar' || x.estado === 'alerta').length)}
@@ -3203,7 +3203,7 @@ function deudas() {
   return (st.d.cuotas || []).map(q => ({ q, x: calcCuota(q) })).filter(d => d.x.proxima).map(({ q, x }) => {
     const seg = (st.d.cargosRapidos || []).filter(c => c.linea === q.id && c.auto), s = conv(x.saldo, q.moneda, 'CRC');
     const seguro = b => b <= 0.5 ? 0 : seg.reduce((t, c) => t + (Number(c.porcentaje) ? b * Number(c.porcentaje) / 100 : enCRC(c)), 0);
-    return { q, x, id: q.id, nombre: q.descripcion, s, c: conv(x.c, q.moneda, 'CRC'), r: x.r, seguro, costo: s ? (x.r * 12 + seguro(s) * 12 / s) * 100 : 0 };
+    return { q, x, id: q.id, nombre: q.descripcion, s, hoy: conv(x.saldoHoy, q.moneda, 'CRC'), c: conv(x.c, q.moneda, 'CRC'), r: x.r, seguro, costo: s ? (x.r * 12 + seguro(s) * 12 / s) * 100 : 0 };
   }).sort((a, b) => b.costo - a.costo);
 }
 /** Simula mes a mes. p = {extra, unico, orden, rodar, com}; sin p, solo las cuotas normales. */
@@ -3243,7 +3243,7 @@ function vDeuda() {
   if (!ds.length) { $('#vista').innerHTML = botonVolver() + `<div class="card"><div class="vacio"><div class="e">🎉</div>No tienes deudas a plazos activas.<br><small>Los préstamos y las compras a cuotas se agregan en Tarjeta de Crédito.</small></div></div>`; return; }
   const p = planDeuda(), base = simularDeuda(ds), sum = f => ds.reduce((s, d) => s + f(d), 0);
   if (!['tasa', 'saldo'].includes(p.orden) && !ds.some(d => d.id === p.orden)) p.orden = 'tasa';
-  const debe = sum(d => d.s), cuota = sum(d => d.c), inte = sum(d => d.s * d.r), seg = sum(d => d.seguro(d.s)), mes = cuota + seg, cap = cuota - inte;
+  const debe = sum(d => d.hoy), cuota = sum(d => d.c), inte = sum(d => d.s * d.r), seg = sum(d => d.seguro(d.s)), mes = cuota + seg, cap = cuota - inte;
   const ya = sum(d => conv(d.x.interesPagado, d.q.moneda, 'CRC')), cost = porc(inte + seg, mes);
   const tramo = (v, c) => `<i style="width:${porc(v, mes).toFixed(1)}%;background:${c}"></i>`, leyenda = (c, t, v) => `<div class="historial-item"><span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px;background:${c}"></i>${t}</span><b>${m0(v)}</b></div>`;
   let h = botonVolver() + `<div class="card"><h3>${conI('Debes hoy', 'debes')}</h3><div class="hero-num neg">${m0(debe)}<small>en ${ds.length} deuda${ds.length === 1 ? '' : 's'} a plazos · sales en ${mesAnio(base.serie.slice(-1)[0].ym)}</small></div>
@@ -3267,7 +3267,7 @@ function vDeuda() {
     <div class="card"><h3>Compara abonos</h3><div id="pTabla"></div></div>`;
 
   h += `<div class="card"><h3>Tus deudas</h3>` + ds.map((d, i) => `<button class="cuota" data-act="verCuota" data-id="${esc(d.id)}">
-      <div class="fila"><span>${i + 1}. ${esc(d.nombre)} <span class="tag ${d.r ? 'rojo' : 'verde'}">${d.r ? d.q.tasa + '% anual' : 'Tasa 0'}</span></span><span>${m0(d.s)}</span></div>
+      <div class="fila"><span>${i + 1}. ${esc(d.nombre)} <span class="tag ${d.r ? 'rojo' : 'verde'}">${d.r ? d.q.tasa + '% anual' : 'Tasa 0'}</span></span><span>${m0(d.hoy)}</span></div>
       <div class="barra"><i style="width:${Math.min(100, (1 - d.x.saldo / (Number(d.q.monto) || 1)) * 100).toFixed(1)}%;--c:var(--green)"></i></div>
       <div class="m">Cuota ${m0(d.c)} · ${m0(d.s * d.r)} son intereses${d.seguro(d.s) ? ` · seguro ${m0(d.seguro(d.s))} (costo real ${fmtPct(d.costo)} anual)` : ''}</div></button>`).join('') +
     `<button class="btn" style="margin-top:10px" data-act="abonarDeuda" data-id="${esc(ds[0].id)}">Registrar un abono que ya hice</button></div>`;
@@ -3319,7 +3319,7 @@ const mesesEntre = (a, b) => (Number(b.slice(0, 4)) - Number(a.slice(0, 4))) * 1
 function formAbono(id) {
   const ds = deudas(), ctas = st.d.cuentas.filter(c => activa(c) && !esCredito(c));
   abrirSheet(`<h2>🚀 Registrar un abono extra</h2><p class="nota" style="margin-top:0">Anótalo cuando el banco ya lo haya aplicado a la deuda.</p>
-    <label class="campo"><span>¿A cuál deuda?</span><select id="aDeuda">${ds.map(d => `<option value="${esc(d.id)}" ${d.id === id ? 'selected' : ''}>${esc(d.nombre)} · ${money(d.x.saldo, d.q.moneda)}</option>`).join('')}</select></label>
+    <label class="campo"><span>¿A cuál deuda?</span><select id="aDeuda">${ds.map(d => `<option value="${esc(d.id)}" ${d.id === id ? 'selected' : ''}>${esc(d.nombre)} · capital ${money(d.x.saldo, d.q.moneda)}</option>`).join('')}</select></label>
     <div class="monto-in"><input id="aMonto" type="number" inputmode="decimal" step="0.01" placeholder="Abono a capital"></div>
     <label class="campo"><span>¿De qué cuenta salió?</span><select id="aCuenta">${ctas.map(c => `<option value="${esc(c.id)}">${esc(c.nombre)}</option>`).join('')}<option value="">Ya está anotado en Movimientos</option></select></label>
     <div class="fila2"><label class="campo"><span>Comisión cobrada (opcional)</span><input id="aCom" type="number" inputmode="decimal" step="0.01" placeholder="0"></label>
@@ -3330,8 +3330,9 @@ function formAbono(id) {
   const leer = () => {
     const d = ds.find(x => x.id === $('#aDeuda').value), x = d.x, monto = v('#aMonto'), mon = d.q.moneda || 'CRC', hoy = hoyISO();
     if (!monto) return { error: 'Escribe cuánto abonaste' };
-    if (monto > x.saldo * 1.02 + 1) return { error: `Es más de lo que debes (${money(x.saldo, mon)})` };
-    const queda = $('#aSaldo').value !== '' ? v('#aSaldo') : Math.max(0, Math.round((x.saldo - monto) * 100) / 100);
+    if (monto > x.saldoHoy * 1.02 + 1) return { error: `Es más de lo que debes (${money(x.saldoHoy, mon)})` };
+    const queda = $('#aSaldo').value !== '' ? Math.round(v('#aSaldo') * (x.saldo / (x.saldoHoy || 1)) * 100) / 100 :   // el banco lo muestra con los intereses al día; se guarda solo el capital
+      Math.max(0, Math.round((x.saldo - monto) * 100) / 100);
     const cuota = Object.assign({}, d.q, queda <= 1 ? { estado: 'Cancelada', fechaCancelacion: hoy.slice(0, 10) }
       : { saldoBanco: queda, saldoCuota: x.k, abonado: Math.round((x.abonado + monto) * 100) / 100, interesPagado: Math.round(x.interesPagado * 100) / 100, cuotaBanco: v('#aCuota') || d.q.cuotaBanco || Math.round(x.c * 100) / 100 });
     delete cuota.cobrada;   // lo lleva el script
@@ -3342,9 +3343,9 @@ function formAbono(id) {
     return { cuota, movs, d, queda };
   };
   const previa = () => { const r = leer(); if (r.error) { $('#aPrevia').textContent = v('#aMonto') ? r.error : 'Escribe el abono para ver cuánto ahorras.'; return; }
-    if (r.cuota.estado === 'Cancelada') { $('#aPrevia').innerHTML = `🎉 Cancelas la deuda y te ahorras <b>${money(r.d.x.interesRestante, r.d.q.moneda)}</b> en intereses.`; return; }
+    if (r.cuota.estado === 'Cancelada') { $('#aPrevia').innerHTML = `🎉 Cancelas la deuda y te ahorras <b>${money(r.d.x.ahorroHoy, r.d.q.moneda)}</b> en intereses.`; return; }
     const y = calcCuota(r.cuota), menos = r.d.x.n - y.n;
-    $('#aPrevia').innerHTML = `Quedas debiendo <b>${money(r.queda, r.d.q.moneda)}</b>. ${menos > 0 ? `Terminas ${enMeses(menos)} antes, en ${mesAnio(y.fechas[y.n - 1])}, y te` : 'Te'} ahorras <b>${money(Math.max(0, r.d.x.interesRestante - y.interesRestante), r.d.q.moneda)}</b> en intereses.`; };
+    $('#aPrevia').innerHTML = `Quedas debiendo <b>${money(r.queda, r.d.q.moneda)}</b> de capital. ${menos > 0 ? `Terminas ${enMeses(menos)} antes, en ${mesAnio(y.fechas[y.n - 1])}, y te` : 'Te'} ahorras <b>${money(Math.max(0, r.d.x.interesRestante - y.interesRestante), r.d.q.moneda)}</b> en intereses.`; };
   ['#aDeuda', '#aMonto', '#aCuota', '#aSaldo'].forEach(s => { $(s).addEventListener('input', previa); $(s).addEventListener('change', previa); }); previa();
   formAbono.leer = leer;
 }
@@ -4357,10 +4358,13 @@ function calcCuota(q) {
   const k = fechas.filter(x => x <= corte).length;
   const B = saldoK(k);
   const restante = suma(k, n), interesRestante = Math.max(0, restante - B);
+  // lo que el banco llama «saldo restante»: el capital más los intereses de los días que van desde la última cuota (año de 360 días)
+  const dias = r && k < n ? Math.min(30, Math.max(0, diasEntre(k ? fechas[k - 1] : String(q.fechaCompra || corte), corte))) : 0;
+  const interesDia = Math.round(B * r * dias / 30 * 100) / 100, saldoHoy = k < n ? B + interesDia : 0, ahorroHoy = Math.max(0, restante - saldoHoy);
   const interesPagado = !r ? 0 : Math.max(0, abonado && k >= k0 ? (Number(q.interesPagado) || 0) + suma(k0, k) - (B0 - B) : c * k - (P - B));
   const interesTotal = abonado ? interesPagado + interesRestante : Math.max(0, r ? c * n - P : 0);
   return { c, n, k, r, fechas, cancelada, terminada: !cancelada && k >= n, proxima: cancelada || k >= n ? null : fechas[k],
-    saldo: B, saldoK, cuotaDe, abonado, interesPagado, restante: cancelada ? 0 : restante, interesTotal, interesRestante, pagado: c * k };
+    saldo: B, interesDia, saldoHoy: cancelada ? 0 : saldoHoy, ahorroHoy, saldoK, cuotaDe, abonado, interesPagado, restante: cancelada ? 0 : restante, interesTotal, interesRestante, pagado: c * k };
 }
 
 function serieCredito(c, dias) {
@@ -4384,7 +4388,7 @@ function itemCuota(q) {
   return `<button class="cuota" data-act="verCuota" data-id="${esc(q.id)}" style="${r.proxima ? '' : 'opacity:.55'}">
     <div class="fila"><span>${esc(q.descripcion)} ${tasa}</span><span>${money(r.c, q.moneda)}<small style="color:var(--muted);font-weight:500">/mes</small></span></div>
     <div class="barra"><i style="width:${(r.cancelada ? 100 : r.k / r.n * 100).toFixed(1)}%;--c:${Number(q.tasa) ? 'var(--red)' : 'var(--green)'}"></i></div>
-    <div class="m">${estado}${r.proxima ? ` · faltan ${money(r.restante, q.moneda)}` : ''}</div></button>`;
+    <div class="m">${estado}${r.proxima ? ` · faltan ${money(r.saldoHoy, q.moneda)}` : ''}</div></button>`;
 }
 
 /** Próximo día de pago de una tarjeta (día configurable en la cuenta; por defecto el 15). */
@@ -4766,8 +4770,8 @@ function vTarjetas() {
     const activas = qs.filter(q => calcCuota(q).proxima);
     const mesActual = hoyISO().slice(0, 7);
     const esteMes = activas.reduce((s, q) => s + (calcCuota(q).fechas.some(f => f.slice(0, 7) === mesActual) ? conv(calcCuota(q).c, q.moneda, c.moneda) : 0), 0);
-    const porPagar = activas.reduce((s, q) => s + conv(calcCuota(q).restante, q.moneda, c.moneda), 0);
-    const intereses = activas.reduce((s, q) => s + conv(calcCuota(q).interesRestante, q.moneda, c.moneda), 0);
+    const porPagar = activas.reduce((s, q) => s + conv(calcCuota(q).saldoHoy, q.moneda, c.moneda), 0);
+    const intereses = activas.reduce((s, q) => s + conv(calcCuota(q).ahorroHoy, q.moneda, c.moneda), 0);
 
     h += `<div class="card"><h3>${lim ? conI(esc(c.nombre), 'uso', c.id) : esc(c.nombre)} <a data-act="editCuenta" data-id="${esc(c.id)}">Editar</a></h3>`;
     const x = aPagar(c);
@@ -4828,14 +4832,15 @@ function verCuota(q) {
     ${Number(q.tasa) ? `<span class="tag rojo">${q.tasa}% anual</span>` : `<span class="tag verde">Tasa 0</span>`}</div>
     <div class="stats">
       <div><small>Monto financiado</small><b>${money(q.monto, m)}</b></div><div><small>Cuota mensual</small><b>${money(r.c, m)}</b></div>
-      <div><small>Pagadas</small><b>${r.cancelada ? 'Cancelada' : r.k + ' de ' + r.n}</b></div><div><small>Falta pagar</small><b>${money(r.restante, m)}</b></div>
+      <div><small>Pagadas</small><b>${r.cancelada ? 'Cancelada' : r.k + ' de ' + r.n}</b></div><div><small>Falta pagar</small><b>${money(r.saldoHoy, m)}</b></div>
       <div><small>Intereses totales</small><b class="${r.interesTotal > 0.5 ? 'neg' : ''}">${money(r.interesTotal, m)}</b></div>
-      <div><small>Intereses pendientes</small><b class="${r.interesRestante > 0.5 ? 'neg' : ''}">${money(r.interesRestante, m)}</b></div>
+      <div><small>Intereses pendientes</small><b class="${r.ahorroHoy > 0.5 ? 'neg' : ''}">${money(r.ahorroHoy, m)}</b></div>
     </div>`;
-  if (r.proxima && r.interesRestante > 0.5) h += `<div class="ahorro">💡 Si la cancelas hoy pagas <b>${money(r.saldo, m)}</b> en vez de ${money(r.restante, m)} y te ahorras <b>${money(r.interesRestante, m)}</b> en intereses.</div>`;
+  if (r.proxima && r.interesDia > 0) h += `<p class="nota" style="margin:-4px 2px 12px">«Falta pagar» es el saldo restante del banco: ${money(r.saldo, m)} de capital más ${money(r.interesDia, m)} de intereses desde la última cuota.</p>`;
+  if (r.proxima && r.ahorroHoy > 0.5) h += `<div class="ahorro">💡 Si la cancelas hoy pagas <b>${money(r.saldoHoy, m)}</b> en vez de ${money(r.restante, m)} y te ahorras <b>${money(r.ahorroHoy, m)}</b> en intereses.</div>`;
   else if (r.proxima) h += `<div class="ahorro">✅ Tasa 0: cancelarla antes no te ahorra intereses. Te conviene mantener las cuotas.</div>`;
   if (r.abonado) h += `<div class="ahorro">🚀 Has abonado <b>${money(r.abonado, m)}</b> extra a capital.</div>`;
-  if (r.cancelada && r.interesRestante > 0.5) h += `<div class="ahorro">🎉 La cancelaste ${elFecha(q.fechaCancelacion)} y te ahorraste ${money(r.interesRestante, m)}.</div>`;
+  if (r.cancelada && r.ahorroHoy > 0.5) h += `<div class="ahorro">🎉 La cancelaste ${elFecha(q.fechaCancelacion)} y te ahorraste ${money(r.ahorroHoy, m)}.</div>`;
   if (r.proxima) h += `<div class="dia" style="margin:4px 2px;text-transform:none">Próximos rebajos</div><div class="chips-mini" style="margin-bottom:14px">` +
     r.fechas.slice(r.k, r.k + 6).map(f => `<span class="chip-mini">${fechaCorta(f)} · ${money(r.c, m)}</span>`).join('') + (r.n - r.k > 6 ? `<span class="chip-mini">+${r.n - r.k - 6} más</span>` : '') + `</div>`;
   h += `<button class="btn pri" data-act="editCuota" data-id="${esc(q.id)}">Editar</button>`;
@@ -7272,7 +7277,7 @@ document.addEventListener('click', e => {
     }
     case 'cancelarCuota': {
       const q = Object.assign({}, st.d.cuotas.find(x => x.id === id), { estado: 'Cancelada', fechaCancelacion: hoyISO().slice(0, 10) });
-      const ahorro = calcCuota(Object.assign({}, q, { estado: 'Activa' })).interesRestante;
+      const ahorro = calcCuota(Object.assign({}, q, { estado: 'Activa' })).ahorroHoy;
       ejecutar('guardarCuota', [q], ahorro > 0.5 ? `🎉 Te ahorraste ${money(ahorro, q.moneda)} en intereses` : 'Marcada como cancelada ✓', b); break;
     }
     case 'borrarCuota': confirmarBorrado(b, () => ejecutar('eliminarCuota', [id], 'Eliminada', b)); break;

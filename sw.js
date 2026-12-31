@@ -1,7 +1,7 @@
- 
-const VERSION = 'mis-finanzas-v8-06';
+
+const VERSION = 'mis-finanzas-v8-07';
 const ARCHIVOS = ['./', 'index.html', 'chart.umd.min.js', 'pdf.min.mjs', 'pdf.worker.min.mjs', 'manifest.webmanifest', 'icono-192.png', 'icono-512.png', 'atajo-efectivo.png', 'atajo-nuevo.png', 'atajo-alacena.png', 'insignia.png'];
- 
+
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS).then(() => Promise.all(['letras.css', 'factura-lector.js'].map(a => c.add(a).catch(() => {}))))).then(() => self.skipWaiting()));
 });
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     }).catch(() => caches.match(e.request).then(r => r || caches.match('index.html')))
   );
 });
- 
+
 /* v6-13: notificaciones. El texto llega cifrado desde tu script; si no llega, se muestra un aviso general. */
 self.addEventListener('push', e => {
   let d = {};
@@ -46,4 +46,3 @@ self.addEventListener('notificationclick', e => {
     return v[0].focus().then(w => (w || v[0]).postMessage({ abrir: d.ir, id: d.id, clave: d.clave }));
   }));
 });
- 
