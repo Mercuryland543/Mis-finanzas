@@ -822,7 +822,8 @@
   .historial-item { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; width: 100%; text-align: left; font-size: 13.5px; }
   .historial-item + .historial-item { border-top: 1px solid var(--line); }
   .historial-item small { display: block; color: var(--muted); font-size: 12px; }
-  body.sin-config nav.tabs, body.sin-config .fab, body.sin-config #btnSync { display: none; }
+  body.sin-config nav.tabs, body.sin-config .fab, body.sin-config #btnSync, body.sin-config #btnCompartir { display: none; }
+  .top-btns { display: flex; gap: 10px; flex: none; }
   .setup { padding-top: 10px; }
   .setup .logo { font-size: 46px; margin-bottom: 4px; }
   .setup h2 { margin: 0 0 6px; font-size: 22px; }
@@ -1131,6 +1132,36 @@
   .ba-v { display: flex; justify-content: space-between; background: var(--soft); border-radius: 30px; padding: 6px; margin: 2px 0 10px; } .ba-v span { flex: 1; height: 42px; display: grid; place-items: center; border-radius: 22px; color: var(--muted); } .ba-v .on { background: var(--accent); color: var(--sobre-accent); } .ba-v svg, .ba-f > svg { width: 24px; height: 24px; }
   .ba-f { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-weight: 600; } .ba-f + .ba-f { border-top: 1px solid var(--line); } .ba-f > svg { color: var(--accent); flex: none; } .ba-f > span { flex: 1; } .ba-f small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; }
   .fl-b { display: flex; gap: 6px; } .fl-b button { width: 42px; height: 42px; border-radius: 14px; background: var(--soft); font-weight: 700; } .ba-i { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ba-i .btn { margin: 0; }
+  /* ==== v8.9: cuatro animaciones. Todos los colores salen del tema ==== */
+  /* 1. El + se convierte en la ventana de agregar (abrirDesdeMas). --fab-piel es el color del + en cada tema */
+  .sheet.morfa, .sheet.morfa.on { transform: none; visibility: visible; transition: none; overflow: hidden; } .sheet.vuelve { pointer-events: none; }
+  .fab.ido { visibility: hidden; }
+  .sheet > .piel { position: absolute; left: 0; width: 100%; z-index: 5; pointer-events: none; } .sheet > .piel span { position: absolute; display: grid; place-items: center; line-height: 1; }
+  /* 2. Cada ícono de la barra con su movimiento (animarIcono pone .anda al tocar) */
+  nav.tabs svg { overflow: visible; } nav.tabs svg :is(path, circle, g) { transform-box: fill-box; transform-origin: center; }
+  .anda .n-techo { animation: n-techo .62s var(--a-curva); } .anda .n-puerta { transform-origin: left; animation: n-puerta .66s .1s ease-in-out; }
+  .anda .n-fila { animation: n-fila .42s var(--a-rebote) backwards; } .anda .n-fila:nth-child(2) { animation-delay: .09s; } .anda .n-fila:nth-child(3) { animation-delay: .18s; }
+  .anda .n-bolsa { transform-origin: bottom; animation: n-bolsa .7s ease-out; } .anda .n-asa { transform-origin: bottom; animation: n-asa .7s ease-out; }
+  .anda .n-linea { animation: a-traza .5s ease-in-out backwards; } .anda .n-punta { transform-origin: top right; animation: n-punta .34s .4s var(--a-rebote) backwards; }
+  .anda .n-bola { animation: n-bola .46s ease-in-out; } .anda .n-bola:nth-child(2) { animation-delay: .09s; } .anda .n-bola:nth-child(3) { animation-delay: .18s; }
+  @keyframes n-techo { 30% { transform: translateY(-4px) rotate(-5deg); } 62% { transform: translateY(1px); } 80% { transform: translateY(-.8px); } }
+  @keyframes n-puerta { 35%, 60% { transform: scaleX(.25); } }
+  @keyframes n-fila { from { opacity: 0; transform: translateX(-9px); } }
+  @keyframes n-bolsa { 18% { transform: scale(1.12, .84); } 42% { transform: translateY(-5px) scale(.93, 1.08); } 64% { transform: scale(1.08, .91); } 82% { transform: translateY(-1.2px); } }
+  @keyframes n-asa { 42% { transform: scaleY(1.3); } 64% { transform: scaleY(.7); } }
+  @keyframes n-punta { from { opacity: 0; transform: scale(0); } }
+  @keyframes n-bola { 40% { transform: translateY(-6px); } 72% { transform: translateY(1.5px); } }
+  @keyframes a-traza { 0% { stroke-dasharray: 1 1; stroke-dashoffset: 1; opacity: 0; } 4% { opacity: 1; } 100% { stroke-dasharray: 1 1; stroke-dashoffset: 0; } }
+  /* 3. Sincronizar y guardar terminan en ✓ */
+  .palomita { flex: none; } .palomita circle { fill: var(--accent); } .palomita path { fill: none; stroke: var(--sobre-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+  :root:is([data-paleta="ciruela"], [data-paleta="farol"])[data-tema="amoled"] .palomita path { stroke: var(--bg); }   /* el blanco no se lee bien sobre su naranja */
+  #btnSync svg { grid-area: 1 / 1; transition: transform .34s var(--a-rebote), opacity .18s; } #btnSync .palomita { width: 27px; height: 27px; opacity: 0; transform: scale(.3); animation: none; }
+  #btnSync.listo .palomita { opacity: 1; transform: none; } #btnSync.listo svg:first-child { opacity: 0; transform: rotate(120deg) scale(.4); }
+  #btnSync.listo .palomita path, .toast.on .palomita path { animation: a-traza .3s .14s ease-out backwards; } .toast.on .palomita { animation: a-check .34s var(--a-rebote); }
+  .toast.con-ok { display: flex; align-items: center; gap: 9px; width: max-content; text-align: left; } .toast .palomita { width: 22px; height: 22px; }
+  :root[data-mov="apagadas"] :is(#btnSync svg, .toast svg) { transition: none !important; } :root[data-mov="apagadas"] .toast svg { animation: none !important; }
+  /* 4. El tema nuevo se abre en círculo desde el dedo (conCirculo) */
+  :root[data-vt]::view-transition-group(root) { animation: none; } :root[data-vt]::view-transition-old(root), :root[data-vt]::view-transition-new(root) { mix-blend-mode: normal; animation: none; }
 </style>
 </head>
 <body>
@@ -1138,9 +1169,15 @@
 <div id="app">
   <header class="top">
     <div><div class="titulo" id="titulo">Mis finanzas</div><div class="sub" id="subtitulo">Cargando…</div></div>
+    <div class="top-btns">
+    <button class="icon-btn" id="btnCompartir" aria-label="Compartir los movimientos de este mes" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.7"/><circle cx="6" cy="12" r="2.7"/><circle cx="18" cy="19" r="2.7"/><path d="M8.400 10.600 15.600 6.400M8.400 13.400l7.200 4.200"/></svg>
+    </button>
     <button class="icon-btn" id="btnSync" aria-label="Sincronizar ahora">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg>
+      <svg class="palomita" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path pathLength="1" d="M7.2 12.5l3.3 3.3 6.4-7"/></svg>
     </button>
+    </div>
   </header>
   <main id="vista"><div class="skel"></div><div class="skel" style="height:90px"></div><div class="skel" style="height:220px"></div></main>
 </div>
@@ -1148,11 +1185,11 @@
 <button class="fab" id="fab" aria-label="Agregar movimiento">+</button>
 
 <nav class="tabs">
-  <button data-tab="inicio" class="on" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></button>
-  <button data-tab="movimientos" aria-label="Movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg></button>
-  <button data-tab="alacena" aria-label="Alacena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg></button>
-  <button data-tab="inversiones" aria-label="Inversiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5.5-5.5 4 4L21 7"/><path d="M15 7h6v6"/></svg></button>
-  <button data-tab="mas" aria-label="Más"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5.5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18.5" cy="12" r="1.6"/></svg></button>
+  <button data-tab="inicio" class="on" aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-9.5" class="n-casa"/><path class="n-techo" d="M3 10.5 12 3l9 7.5"/><path class="n-puerta" d="M9 21v-6h6v6"/></svg></button>
+  <button data-tab="movimientos" aria-label="Movimientos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="n-fila" d="M3.5 6h.01M8 6h13"/><path class="n-fila" d="M3.5 12h.01M8 12h13"/><path class="n-fila" d="M3.5 18h.01M8 18h13"/></svg></button>
+  <button data-tab="alacena" aria-label="Alacena"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><g class="n-bolsa"><path d="M5 7h14l-1.2 12.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9z"/><path class="n-asa" d="M9 7V5a3 3 0 0 1 6 0v2"/></g></svg></button>
+  <button data-tab="inversiones" aria-label="Inversiones"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="n-linea" pathLength="1" d="M3 17l5.5-5.5 4 4L21 7"/><path class="n-punta" d="M15 7h6v6"/></svg></button>
+  <button data-tab="mas" aria-label="Más"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle class="n-bola" cx="5.5" cy="12" r="1.6"/><circle class="n-bola" cx="12" cy="12" r="1.6"/><circle class="n-bola" cx="18.5" cy="12" r="1.6"/></svg></button>
 </nav>
 
 <div class="sheet-bg" id="sheetBg"></div>
@@ -1238,7 +1275,9 @@ function fechaBonita(iso) {
   const dt = new Date(y, m - 1, d);
   return DIAS[dt.getDay()] + ' ' + d + ' de ' + MESES[m - 1];
 }
-function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600); }
+const PALOMITA = '<svg class="palomita" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path pathLength="1" d="M7.2 12.5l3.3 3.3 6.4-7"/></svg>';
+/** Un mensaje que termina en ✓ lleva el check dibujado, con los colores del tema. */
+function toast(msg) { const t = $('#toast'), ok = /\s*✓$/.test(msg); t.textContent = ok ? String(msg).replace(/\s*✓$/, '') : msg; if (ok) t.insertAdjacentHTML('afterbegin', PALOMITA); t.classList.toggle('con-ok', ok); t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 2600); }
 const esCredito = c => c && c.tipo === 'Crédito';
 const activa = c => !(c.activa === false || String(c.activa).toUpperCase() === 'FALSE');
 
@@ -1528,6 +1567,78 @@ document.addEventListener('visibilitychange', despertar);
   window.addEventListener('scroll', () => { if (!espera) { espera = true; requestAnimationFrame(pinta); } if (document.documentElement.classList.contains('reposo') || Date.now() - (despertar.ult || 0) > 2000) { despertar.ult = Date.now(); despertar(); } }, { passive: true });
   $('#topMini').addEventListener('click', () => window.scrollTo({ top: 0, behavior: movActual() === 'apagadas' ? 'auto' : 'smooth' }));
 })();
+/* ---- v8.9 ---- */
+/** Movimiento propio del ícono que se toca en la barra de abajo. Va por pestaña, así que sigue al ícono aunque se reordene. */
+function animarIcono(b) {
+  if (movActual() !== 'completas') return;
+  b.classList.remove('anda'); void b.offsetWidth; b.classList.add('anda'); clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('anda'), 900);
+}
+/** El ⟳ se convierte en ✓ un momento, solo si todo quedó subido. */
+function marcarAlDia() {
+  const b = $('#btnSync'); if (document.hidden) return;
+  b.classList.add('listo'); clearTimeout(marcarAlDia.t); marcarAlDia.t = setTimeout(() => b.classList.remove('listo'), 1700);
+}
+/** Contorno de un rectángulo redondeado en 80 puntos (20 por esquina), para poder pasar de una figura a otra. */
+function contorno(x, y, w, h, r) {
+  const p = [], esq = [[x, y, 1, 1, r[0]], [x + w, y, -1, 1, r[1]], [x + w, y + h, -1, -1, r[2]], [x, y + h, 1, -1, r[3]]];
+  esq.forEach(([cx, cy, sx, sy, q], k) => {
+    for (let i = 0; i < 9; i++) { const a = Math.PI * (1 + k / 2 + i / 16); p.push([cx + sx * q + q * Math.cos(a), cy + sy * q + q * Math.sin(a)]); }
+    const [ax, ay] = p[p.length - 1], s = esq[(k + 1) % 4], a = Math.PI * (1.5 + k / 2), bx = s[0] + s[2] * s[4] + s[4] * Math.cos(a), by = s[1] + s[3] * s[4] + s[4] * Math.sin(a);
+    for (let i = 1; i < 12; i++) p.push([ax + (bx - ax) * i / 12, ay + (by - ay) * i / 12]);
+  });
+  return p;
+}
+/** El mismo contorno para una figura del tema (la galleta de Expresivo): dónde la corta un rayo desde el centro. */
+function contornoFigura(css, x, y, w, h) {
+  const v = [...css.matchAll(/([\d.]+)% ([\d.]+)%/g)].map(m => [(m[1] / 100 - .5) * w, (m[2] / 100 - .5) * h]), p = [];
+  for (let i = 0; i < 80; i++) {
+    const a = -Math.PI * .75 + (i - 4) * Math.PI / 40, dx = Math.cos(a), dy = Math.sin(a); let t = 0;
+    v.forEach(([ax, ay], k) => { const [bx, by] = v[(k + 1) % v.length], ex = bx - ax, ey = by - ay, d = dx * ey - dy * ex; if (Math.abs(d) < 1e-9) return;
+      const u = (ax * dy - ay * dx) / d, q = (ax * ey - ay * ex) / d; if (u >= -1e-6 && u <= 1 + 1e-6 && q > t) t = q; });
+    p.push([x + w / 2 + dx * t, y + h / 2 + dy * t]);
+  }
+  return p;
+}
+/** Figuras de inicio y fin y la capa con el color del +. null si el + no está a la vista. */
+function prepararMorf() {
+  const f = $('#fab'), s = $('#sheet'), a = f.getBoundingClientRect(); if (!a.width || !f.offsetWidth) return null;
+  const c = getComputedStyle(f), c2 = getComputedStyle(f, '::before'), figura = c2.clipPath.startsWith('polygon') ? c2.clipPath : '', o = s.getBoundingClientRect(), cs = getComputedStyle(s);
+  const w = f.offsetWidth, h = f.offsetHeight, x = a.left + (a.width - w) / 2 - o.left, y = a.top + (a.height - h) / 2 - o.top, px = v => v.endsWith('%') ? parseFloat(v) * w / 100 : Math.min(parseFloat(v) || 0, w / 2), R = px(c.borderTopLeftRadius), S = parseFloat(cs.borderTopLeftRadius) || 0;
+  const txt = p => `polygon(${p.map(q => q[0].toFixed(1) + 'px ' + q[1].toFixed(1) + 'px').join(',')})`, piel = document.createElement('div'), mas = document.createElement('span'), de = figura ? c2 : c;
+  piel.className = 'piel'; piel.style.cssText = `top:${s.scrollTop}px;height:${o.height}px`; piel.style.backgroundColor = de.backgroundColor; piel.style.backgroundImage = de.backgroundImage;
+  mas.textContent = '+'; mas.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;font-size:${c.fontSize};font-weight:${c.fontWeight};color:${c.color}`; piel.append(mas);
+  return { s, piel, mas, chico: txt(figura ? contornoFigura(figura, x, y, w, h) : contorno(x, y, w, h, [R, R, R, R])), grande: txt(contorno(0, 0, o.width, o.height, [S, S, 0, 0])) };
+}
+function terminarMorf() {
+  const m = terminarMorf.m; if (!m) return; terminarMorf.m = null;
+  m.anim.forEach(a => a.cancel()); m.piel.remove(); m.s.style.transition = 'none'; m.s.classList.remove('morfa', 'vuelve'); void m.s.offsetWidth; m.s.style.transition = '';
+  if (!m.abre) $('#fab').classList.remove('ido');
+}
+function morfar(abre) {
+  terminarMorf(); const s = $('#sheet'); s.classList.add('morfa');   // primero en su lugar final, para medirla
+  const m = prepararMorf(); if (!m) { s.classList.remove('morfa'); return false; }
+  const ms = abre ? 440 : 280, op = { duration: ms, easing: abre ? 'cubic-bezier(.3,.85,.2,1)' : 'cubic-bezier(.4,0,.2,1)', fill: 'both' }, par = (x, y) => abre ? [x, y] : [y, x];
+  m.abre = abre; m.s.append(m.piel); m.s.classList.toggle('vuelve', !abre); $('#fab').classList.add('ido');
+  m.anim = [m.s.animate({ clipPath: par(m.chico, m.grande) }, op), m.piel.animate({ opacity: abre ? [1, 1, 0] : [0, 1, 1], offset: abre ? [0, .12, .75] : [0, .6, 1] }, { duration: ms, fill: 'both' }),
+    m.mas.animate({ opacity: par(1, 0), transform: par('none', 'rotate(135deg) scale(1.5)') }, { duration: abre ? 170 : 140, delay: abre ? 0 : 140, easing: 'ease-out', fill: 'both' })];
+  terminarMorf.m = m; m.anim[0].onfinish = () => { if (terminarMorf.m === m) terminarMorf(); };
+  return true;
+}
+/** Abre un formulario desde el +. Con animaciones Suaves o Apagadas, la ventana sube como siempre. */
+function abrirDesdeMas(form) {
+  form(); if (movActual() !== 'completas' || !$('#sheet').classList.contains('on')) return;
+  abrirDesdeMas.on = morfar(true);
+}
+/** Cambia el tema abriendo un círculo desde donde se tocó; lo tocado queda en su lugar de la pantalla. */
+function conCirculo(e, b, cambia, aplicar) {
+  const mov = movActual(), q = `#vista [data-act="${b.dataset.act}"][data-v="${b.dataset.v}"]`, a = b.getBoundingClientRect(), raiz = document.documentElement;
+  const hacer = () => { aplicar(); const y = window.scrollY; render(); window.scrollTo(0, y); const n = $(q); if (n) window.scrollBy(0, n.getBoundingClientRect().top - a.top); };
+  if (!cambia || mov === 'apagadas' || !document.startViewTransition) return hacer();
+  const x = e.clientX || a.left + a.width / 2, y = e.clientY || a.top + a.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 2, id = conCirculo.n = (conCirculo.n || 0) + 1;
+  raiz.dataset.vt = '1'; const t = document.startViewTransition(hacer);
+  t.ready.then(() => raiz.animate(mov === 'suaves' ? { opacity: [0, 1] } : { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`] }, { duration: mov === 'suaves' ? 200 : 560, easing: mov === 'suaves' ? 'ease-out' : 'cubic-bezier(.45,.05,.3,1)', fill: 'both', pseudoElement: '::view-transition-new(root)' })).catch(() => {});
+  t.finished.catch(() => {}).then(() => { if (id === conCirculo.n) delete raiz.dataset.vt; });
+}
 aplicarMov(); aplicarLetra().catch(() => {});
 
 function indexar(d) {
@@ -1640,6 +1751,7 @@ function render() {
     revisar: 'Por revisar', alacena: 'Alacena', mas: 'Más', notas: 'Productos por comprar', tarjetas: 'Tarjeta de Crédito', salud: 'Salud financiera', ...SUBVISTAS };
   $('#titulo').textContent = titulos[st.tab];
   $('#titulo').classList.toggle('hola', st.tab === 'inicio');
+  $('#btnCompartir').style.display = st.tab === 'movimientos' ? '' : 'none';
   pintarEstado();
   $('#fab').style.display = (st.tab === 'alacena' && st.alaVista && st.alaVista !== 'marcas') || ['ajustes', 'temas', 'avisos', 'revisar', 'mas', 'salud', ...Object.keys(SUBVISTAS)].includes(st.tab) ? 'none' : '';
   ({ inicio: vInicio, movimientos: vMovimientos, inversiones: vInversiones, programados: vProgramados, ajustes: vAjustes, temas: vTemas, avisos: vAvisos, organizar: vOrganizar, revisar: vRevisar,
@@ -2073,6 +2185,77 @@ function vMovimientos() {
   $('#vista').innerHTML = h;
   pintarMovs(); ajustarTarjetas(); activarTarjetas();
   const b = $('#buscar'); b.addEventListener('input', () => { st.busqueda = b.value; pintarMovs(); });
+}
+
+/* ============ Compartir los movimientos del mes (texto con tablas, fácil de leer para una IA) ============ */
+/** Arma el archivo de la cuenta elegida, o de todas. No usa lo escrito en el buscador: los saldos necesitan el mes completo. */
+function textoMovs() {
+  const sin = st.filtroCuenta === '__sin', c = sin ? null : st.cuentas[st.filtroCuenta], cr = esCredito(c), ym = st.mes, hoy = hoyISO();
+  const num = n => { const t = (Math.round(n * 100) / 100).toFixed(2); return t === '-0.00' ? '0.00' : t; }, mas = n => (n > .004 ? '+' : '') + num(n);
+  // celdas en una sola línea; los teléfonos y números de cuenta se tapan, porque el archivo sale de la app
+  const txt = s => String(s == null ? '' : s).replace(/\b\d{4}-?\d{4}\b|\b\d{9,}\b/g, x => '••••' + x.slice(-4)).replace(/\s+/g, ' ').replace(/\|/g, '/').trim();
+  const fila = l => '| ' + l.join(' | ') + ' |', tabla = (cab, filas) => [fila(cab), fila(cab.map(() => '---'))].concat(filas.map(fila)).join('\n');
+  const nombre = id => st.cuentas[id] ? txt(st.cuentas[id].nombre) : '';
+  const lista = (sin ? st.d.movimientos.filter(huerfano) : delMes(ym).filter(m => !c || m.cuenta === c.id || m.cuentaDestino === c.id)).slice().sort((a, b) => String(a.fecha).localeCompare(String(b.fecha)));
+  /** Cómo empezó, cuánto subió y bajó, y cómo terminó una cuenta en el mes (en crédito: la deuda). */
+  const resumen = k => {
+    let ini = Number(k.saldoInicial) || 0, sube = 0, baja = 0, n = 0;
+    st.d.movimientos.forEach(m => { const mes = String(m.fecha).slice(0, 7), e = efecto(m, k); if (mes < ym) ini += e; else if (mes === ym && (m.cuenta === k.id || m.cuentaDestino === k.id)) { n++; if (e > 0) sube += e; else baja -= e; } });
+    return { ini, sube, baja, n, fin: ini + sube - baja };
+  };
+  const detalles = m => [
+    m.moneda !== (c ? c.moneda : m.moneda) ? `monto original ${num(Number(m.monto) || 0)} ${m.moneda}` : '',
+    extDe(m) ? `Externo ${num(extDe(m))} ${m.moneda}` : '', unDe(m) ? (todoUnico(m) ? 'Único' : `Único ${num(unDe(m))} ${m.moneda}`) : '', esFijo(m) ? 'Fijo' : '', txt(m.nota)].filter(Boolean).join('; ');
+  const comun = m => [txt(m.descripcion) || '(sin descripción)', txt((st.cats[m.categoria] || {}).nombre) || '(sin categoría)'];
+  const dia = m => [String(m.fecha).slice(0, 10), String(m.fecha).slice(11, 16)];
+  const mesTxt = nombreMes(ym), titulo = sin ? 'Movimientos sin cuenta (todos los meses)' : `Movimientos de ${mesTxt}: ${c ? txt(c.nombre) : 'todas las cuentas'}`;
+  const np = (st.d.pendientes || []).length, { g, i } = totales(lista), otra = lista.some(m => m.moneda !== 'CRC') || (c && c.moneda !== 'CRC');
+  const o = [`# ${titulo}`, '', `Exportado de la app Finanzas el ${hoy.slice(0, 10)} a las ${hoy.slice(11, 16)} (hora del dispositivo). Son los movimientos anotados en la app, no un estado de cuenta del banco.`, '', '## Cómo leerlo', '',
+    '- Fechas en formato año-mes-día, del más antiguo al más reciente. Montos sin separador de miles y con punto decimal. CRC = colones, USD = dólares.',
+    '- Transferencia = dinero que se mueve entre cuentas propias o sale a una inversión o a un préstamo. No cuenta como gasto ni como ingreso.',
+    '- Origen: Correo = lo leyó la app del aviso del banco; Manual = escrito a mano; Programado = lo anotó la app sola; Estado de cuenta = copiado del banco.',
+    '- Externo = parte que es dinero de otra persona. Único = gasto o ingreso que no se repite. Fijo = gasto fijo del mes.'];
+  if (c) o.push(cr ? '- Es una tarjeta de crédito: el saldo es la deuda. Un monto con + sube la deuda (compra) y uno con − la baja (pago o devolución).' : '- En la tabla, un monto con + entró a la cuenta y uno con − salió. «Saldo después» es el saldo de la app tras ese movimiento.');
+  else { o.push('- En la tabla, + es un ingreso y − un gasto. Las transferencias van sin signo: salen de «Cuenta» y entran a «Cuenta destino».'); if (!sin) o.push('- En las tarjetas de crédito el saldo es la deuda: las compras la suben y los pagos la bajan.'); }
+  if (otra) o.push(`- Lo que está en otra moneda se convierte con el tipo de cambio actual de la app (1 USD = ${num(tc())} CRC), no con el del día del movimiento.`);
+  if (np) o.push(`- Faltan datos: hay ${np} correo${np === 1 ? '' : 's'} del banco por revisar que no está${np === 1 ? '' : 'n'} en esta lista.`);
+  o.push('', '## Resumen', '');
+  if (c) {
+    const r = resumen(c), q = cr ? 'Deuda' : 'Saldo';
+    o.push(`- Cuenta: ${txt(c.nombre)} (${c.tipo}, ${c.moneda})`, `- ${q} al empezar el mes: ${num(r.ini)}`, `- ${cr ? 'Subió la deuda' : 'Entró'}: ${num(r.sube)}`, `- ${cr ? 'Bajó la deuda' : 'Salió'}: ${num(r.baja)}`,
+      `- ${q} ${ym === hoy.slice(0, 7) ? 'con todo lo anotado este mes' : 'al terminar el mes'}: ${num(r.fin)}`);
+  } else if (!sin) {
+    const ks = st.d.cuentas.map(k => [k, resumen(k)]).filter(([k, r]) => activa(k) || r.n);
+    o.push(tabla(['Cuenta', 'Tipo', 'Moneda', 'Saldo al empezar', 'Subió', 'Bajó', 'Saldo al final'], ks.map(([k, r]) => [txt(k.nombre), k.tipo + (esCredito(k) ? ' (deuda)' : ''), k.moneda, num(r.ini), num(r.sube), num(r.baja), num(r.fin)])), '');
+  }
+  o.push(`- Gastos, sin transferencias ni lo Externo: ${num(g)} CRC`, `- Ingresos, sin transferencias ni lo Externo: ${num(i)} CRC`, `- Cantidad de movimientos: ${lista.length}`, '', '## Movimientos', '');
+  if (!lista.length) o.push('No hay movimientos anotados.');
+  else if (c) {
+    let s = resumen(c).ini;
+    o.push(tabla(['#', 'Fecha', 'Hora', 'Tipo', 'Descripción', 'Categoría', 'Otra cuenta', `Monto (${c.moneda})`, `${cr ? 'Deuda' : 'Saldo'} después`, 'Origen', 'Detalles'], lista.map((m, k) => {
+      const e = efecto(m, c); s += e;
+      return [k + 1, ...dia(m), m.tipo, ...comun(m), m.tipo !== 'Transferencia' ? '' : m.cuenta === c.id ? (m.cuentaDestino ? 'hacia ' + nombre(m.cuentaDestino) : 'hacia fuera de las cuentas de la app') : 'desde ' + (nombre(m.cuenta) || '(sin cuenta)'), mas(e), num(s), m.origen || '', detalles(m)];
+    })));
+  } else o.push(tabla(['#', 'Fecha', 'Hora', 'Tipo', 'Descripción', 'Categoría', 'Cuenta', 'Cuenta destino', 'Monto', 'Moneda', 'Origen', 'Detalles'], lista.map((m, k) => {
+    const v = Number(m.monto) || 0;
+    return [k + 1, ...dia(m), m.tipo, ...comun(m), nombre(m.cuenta) || '(sin cuenta)', m.tipo === 'Transferencia' ? nombre(m.cuentaDestino) || '(fuera de las cuentas de la app)' : '', m.tipo === 'Ingreso' ? mas(v) : m.tipo === 'Gasto' ? mas(-v) : num(v), m.moneda || 'CRC', m.origen || '', detalles(m)];
+  })));
+  const corto = sin ? 'sin-cuenta' : ym + '-' + (c ? c.nombre.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'cuenta' : 'todas');
+  return { nombre: `movimientos-${corto}.txt`, texto: o.join('\n').replace(/−/g, '-') + '\n' };
+}
+/** Abre el menú Compartir del celular. Va como .txt porque Chrome no deja compartir archivos .md; donde no se pueda, lo descarga. */
+async function compartirMovs() {
+  if (!st.d || compartirMovs.abierto) return;
+  const a = textoMovs(), f = new File([a.texto], a.nombre, { type: 'text/plain' });
+  if (navigator.canShare && navigator.canShare({ files: [f] })) {
+    compartirMovs.abierto = true;
+    try { await navigator.share({ files: [f] }); return; }
+    catch (e) { if (e.name === 'AbortError') return; }   // Andy cerró el menú sin elegir
+    finally { compartirMovs.abierto = false; }
+  }
+  const url = URL.createObjectURL(f), l = document.createElement('a');
+  l.href = url; l.download = a.nombre; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(url), 60000);
+  toast('Archivo descargado ✓');
 }
 
 function itemProg(p) {
@@ -6390,11 +6573,14 @@ function unirLista(id, k, v) {
 
 /* ============ Hoja inferior ============ */
 function abrirSheet(html) {
+  terminarMorf();
   $('#sheet').innerHTML = '<div class="asa"></div>' + html;
   $('#sheet').scrollTop = 0; ajustarNumeros($('#sheet'));
   $('#sheet').classList.add('on'); $('#sheetBg').classList.add('on');
 }
 function cerrarSheet() {
+  const vuelve = abrirDesdeMas.on && $('#sheet').classList.contains('on') && movActual() === 'completas' && morfar(false); abrirDesdeMas.on = false;   // si salió del +, vuelve al +
+  if (!vuelve) { terminarMorf(); $('#fab').classList.remove('ido'); }
   $('#sheet').classList.remove('on'); $('#sheetBg').classList.remove('on');
   if (st.renderPendiente && st.d) { st.renderPendiente = false; const y = window.scrollY; render(); window.scrollTo(0, y); } // llegaron datos nuevos mientras estaba abierto
 }
@@ -6987,14 +7173,14 @@ async function sincronizarAhora(opc = {}) {
   if (!lsGet(LS_CFG)) return null;
   if (sync.enCurso) { try { await sync.enCurso; } catch (e) { } return sincronizarAhora(opc); }
   clearTimeout(sync.timer);
-  const lote = sync.cola.slice(0, 150);
+  const lote = sync.cola.slice(0, 150); let bien = false;
   sync.enCurso = (async () => {
     llamar.keepalive = !!opc.salida;   // al salir de la app, el envío sigue aunque Android la congele
     try {
       const r = await api('sincronizarCambios', lote.map(({ id, fn, args }) => ({ id, fn, args })),
         { correos: !!opc.correos, huella: opc.completo || !st.d || st.faltaV8 || st.faltaMarcas ? '' : sync.huella });
       procesarRespuesta(lote, r);
-      sync.intentos = 0; sync.error = ''; sync.ultima = Date.now(); guardarMeta();
+      sync.intentos = 0; sync.error = ''; sync.ultima = Date.now(); guardarMeta(); bien = !sync.cola.length && !sync.fallidos.length;
       if (sync.cola.some(op => !op.fallos)) programarSync(400);        // llegaron más cambios mientras tanto
       else if (sync.cola.length) programarSync(30000);                  // reintento de lo que dio error
       return r;
@@ -7005,7 +7191,7 @@ async function sincronizarAhora(opc = {}) {
       throw e;
     } finally {
       llamar.keepalive = false;
-      sync.enCurso = null; pintarEstado();
+      sync.enCurso = null; pintarEstado(); if (bien) marcarAlDia();
     }
   })();
   pintarEstado();
@@ -7063,7 +7249,7 @@ function haceCuanto(t) {
 function pintarEstado() {
   const b = $('#btnSync'), sub = $('#subtitulo');
   if (!b || !sub) return;
-  b.classList.toggle('girando', !!sync.enCurso);
+  b.classList.toggle('girando', !!sync.enCurso); if (sync.enCurso) b.classList.remove('listo');
   const n = sync.cola.length, f = sync.fallidos.length;
   let badge = b.querySelector('.badge');
   if (!badge) { badge = document.createElement('span'); badge.className = 'badge'; b.appendChild(badge); }
@@ -7198,7 +7384,7 @@ async function importarCorreos(b) {
 
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-act], nav.tabs button'); if (!b) return;
-  if (b.dataset.tab && !b.dataset.act) { st.tab = b.dataset.tab; render(); return; }
+  if (b.dataset.tab && !b.dataset.act) { st.tab = b.dataset.tab; render(); animarIcono(b); return; }
   const id = b.dataset.id;
   if (accionPersonalizar(b.dataset.act, id, b.dataset.v, b)) return;
   switch (b.dataset.act) {
@@ -7456,8 +7642,8 @@ document.addEventListener('click', e => {
       break;
     }
     case 'descartarFallido': confirmarBorrado(b, () => { sync.fallidos.splice(Number(b.dataset.k), 1); guardarCola(); render(); }); break;
-    case 'tema': aplicarTema(b.dataset.v); render(); break;
-    case 'paleta': elegirPaleta(b.dataset.v); render(); toast('Tema cambiado'); break;
+    case 'tema': { const v = b.dataset.v, osc = v === 'amoled' || (v === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches); conCirculo(e, b, !paletaActual().solo && document.documentElement.dataset.tema !== (osc ? 'amoled' : 'claro'), () => aplicarTema(v)); break; }
+    case 'paleta': conCirculo(e, b, b.dataset.v !== paletaActual().id, () => { elegirPaleta(b.dataset.v); toast('Tema cambiado ✓'); }); break;
     /* --- Tarjetas y cuotas --- */
     case 'verCuota': verCuota(st.d.cuotas.find(q => q.id === id)); break;
     case 'nuevaCuota': formCuota(null, { cuenta: id }); break;
@@ -7658,8 +7844,9 @@ document.addEventListener('click', e => {
     case 'desconectar': confirmarBorrado(b, async () => { await apagarAvisos(); [LS_CFG, LS_DATOS, LS_COLA, LS_SYNC, LS_FALLIDOS, LS_VISTOS].forEach(k => lsSet(k, null)); location.reload(); }); break;
   }
 });
-$('#fab').addEventListener('click', () => ({ inversiones: formOperacion, alacena: formCompraAlacena, notas: formNota, tarjetas: formCuota, programados: formProg })[st.tab] ? ({ inversiones: formOperacion, alacena: formCompraAlacena, notas: formNota, tarjetas: formCuota, programados: formProg })[st.tab]() : formMov());
+$('#fab').addEventListener('click', () => { const f = { inversiones: formOperacion, alacena: formCompraAlacena, notas: formNota, tarjetas: formCuota, programados: formProg }[st.tab] || formMov; abrirDesdeMas(() => f()); });
 $('#btnSync').addEventListener('click', () => sincronizarManual());
+$('#btnCompartir').addEventListener('click', compartirMovs);
 // Mantener presionado fuera de un campo de texto no abre ningún menú del navegador
 document.addEventListener('contextmenu', e => { if (!e.target.closest('input, textarea, .texto-correo')) e.preventDefault(); });
 
